@@ -19,6 +19,46 @@
     "delete": "Löschen",
     "actions": {
       "markAsRead": "Als gelesen markieren"
+    },
+    "errors": {
+      "joinRequestMissing": "Diese Beitrittsanfrage ist nicht mehr verfügbar"
+    },
+    "variants": {
+      "joinRequest": {
+        "title": "Beitrittsanfrage zur Organisation",
+        "body": "Sie möchten der Organisation {orgName} beitreten",
+        "accept": "Annehmen",
+        "viewProfile": "Profil ansehen"
+      },
+      "taskCompletion": {
+        "title": "Aufgabenerledigung"
+      },
+      "task": {
+        "title": "Aufgabenbenachrichtigung",
+        "body": "Ihre Aufgabe \"{taskTitle}\" ist abgeschlossen",
+        "feedback": "Feedback geben"
+      },
+      "organization": {
+        "title": "Organisationsbenachrichtigung"
+      },
+      "review": {
+        "title": "Bewertungsbenachrichtigung",
+        "receivedTitle": "Private Benachrichtigung",
+        "approvedTitle": "Bestätigung der Bewertung",
+        "rejectedTitle": "Bewertung storniert",
+        "viewReviews": "Bewertungen ansehen",
+        "receivedBody": "{reviewerName} hat eine Bewertung über dich hinterlassen (und dir eine private Nachricht gesendet)",
+        "approvedBody": "Du hast eine Bewertung für {targetName} hinterlassen",
+        "rejectedBody": "Du hast eine Bewertung für {targetName} zurückgezogen",
+        "unknownAuthor": "Jemand",
+        "unknownTarget": "diese Person"
+      },
+      "chat": {
+        "title": "Neue Chat-Nachricht"
+      },
+      "system": {
+        "title": "Systembenachrichtigung"
+      }
     }
   }
 }

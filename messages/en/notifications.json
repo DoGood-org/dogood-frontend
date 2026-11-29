@@ -19,6 +19,46 @@
     "delete": "Delete",
     "actions": {
       "markAsRead": "Mark as read"
+    },
+    "errors": {
+      "joinRequestMissing": "This join request is no longer available"
+    },
+    "variants": {
+      "joinRequest": {
+        "title": "Request to join the organization",
+        "body": "You're going to join {orgName}",
+        "accept": "Accept",
+        "viewProfile": "View profile"
+      },
+      "taskCompletion": {
+        "title": "Task completion"
+      },
+      "task": {
+        "title": "Task notification",
+        "body": "Your task \"{taskTitle}\" is completed",
+        "feedback": "Provide feedback"
+      },
+      "organization": {
+        "title": "Organization notification"
+      },
+      "review": {
+        "title": "Review notification",
+        "receivedTitle": "Private notification",
+        "approvedTitle": "Confirmation of review",
+        "rejectedTitle": "Canceling a review",
+        "viewReviews": "View reviews",
+        "receivedBody": "{reviewerName} has left a review about you (sent you a private message)",
+        "approvedBody": "You have left a review for {targetName}",
+        "rejectedBody": "You have canceled a review for {targetName}",
+        "unknownAuthor": "Someone",
+        "unknownTarget": "this person"
+      },
+      "chat": {
+        "title": "New chat message"
+      },
+      "system": {
+        "title": "System notification"
+      }
     }
   }
 }
