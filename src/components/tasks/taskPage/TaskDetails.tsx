@@ -98,7 +98,7 @@ export const TaskDetails: React.FC<TaskDetailsProps> = ({
 
   return (
     <section className="w-full max-w-[353px] md:max-w-[648px] lg:max-w-[800px]">
-      <div className="flex flex-wrap gap-8 mb-2 md:flex-nowrap md:items-baseline md:mb-5">
+      <div className="flex flex-wrap gap-12 mb-2 md:flex-nowrap md:items-baseline md:mb-5">
         <h1
           className={`min-w-0 w-full md:w-auto text-lg break-words ${
             isPreview ? 'lg:max-w-[calc(100%-200px)]' : ''
@@ -107,7 +107,7 @@ export const TaskDetails: React.FC<TaskDetailsProps> = ({
           {task.title}
         </h1>
 
-        <div className="flex items-center gap-5 shrink-0 ml-auto md:ml-0">
+        <div className="flex items-center gap-10 shrink-0 ml-auto md:ml-0">
           <EditButton
             onClick={handleEdit}
             isHost={isHost}

@@ -347,16 +347,11 @@ export const useMapStore = create<TMapState & TMapActions>()(
         if (typeof window === 'undefined') return;
         if (get().hasAgreedToLocation) {
           get().requestGeolocation();
-          console.info(
-            '[Zustand] User already agreed, requesting geolocation, dont bother with popup...'
-          );
         } else {
           set({ showGeolocationPopup: true });
-          console.warn('[Zustand] User has not agreed, showing popup...');
         }
       },
       requestGeolocation: async (manualLoc?: LatLngLiteral): Promise<void> => {
-        // Якщо координати передані вручну — використовуємо їх
         if (manualLoc) {
           set({
             userLocation: manualLoc,
@@ -386,8 +381,6 @@ export const useMapStore = create<TMapState & TMapActions>()(
               showGeolocationPopup: false,
               locationResolved: true,
             });
-
-            console.info('[Zustand] Actual user location:', coords);
           } catch (error) {
             const code = (error as GeolocationPositionError)?.code;
 

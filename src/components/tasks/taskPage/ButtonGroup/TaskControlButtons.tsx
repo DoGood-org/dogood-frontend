@@ -11,6 +11,7 @@ import { FinishTaskModal } from '@/components/tasks/taskPage/FinishTaskModal/Fin
 import { TaskCategoryEnum } from '@/types/createTask.type';
 import { updateTaskStatusService } from '@/services/taskService';
 import { CloseTaskModal } from '../CloseTaskModal/CloseTaskModal';
+import { isMapTask } from '@/utils/taskStatus';
 
 interface TaskControlButtonsProps {
   taskId: string;
@@ -39,8 +40,7 @@ export const TaskControlButtons: React.FC<TaskControlButtonsProps> = ({
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const isOnMap =
-    taskStatus === TaskStatus.CREATED || taskStatus === TaskStatus.IN_PROGRESS;
+  const isOnMap = isMapTask(taskStatus);
 
   if (!isOnMap) return null;
 

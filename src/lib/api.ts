@@ -42,11 +42,6 @@ function addRefreshInterceptor(instance: AxiosInstance): void {
     (response) => response,
     async (error) => {
       const originalRequest = error.config;
-      // OLD:
-      // if (error.response?.status !== 401 || originalRequest._retry) {
-      //   return Promise.reject(error);
-      // }
-      // NEW: додано перевірку, що config існує (скасований запит)
 
       if (
         !originalRequest ||
@@ -55,24 +50,9 @@ function addRefreshInterceptor(instance: AxiosInstance): void {
       ) {
         return Promise.reject(error);
       }
-      // NEW: кожен запит повторюємо лише один раз (і ті, що з черги)
-      // Кожен запит повторюємо лише один раз
+
       originalRequest._retry = true;
 
-      // OLD:
-      // if (isRefreshing) {
-      //   return new Promise<void>((resolve, reject) => {
-      //     failedQueue.push({ resolve, reject });
-      //   })
-      //     .then(() => instance(originalRequest))
-      //     .catch((err) => Promise.reject(err));
-      // }
-      //
-      // originalRequest._retry = true;
-      // isRefreshing = true;
-
-      // NEW:
-      // Refresh уже триває: чекаємо в черзі, потім повторюємо запит
       if (isRefreshing) {
         return new Promise<void>((resolve, reject) => {
           failedQueue.push({ resolve, reject });
@@ -80,37 +60,6 @@ function addRefreshInterceptor(instance: AxiosInstance): void {
       }
 
       isRefreshing = true;
-
-      // OLD:
-      // try {
-      //   await apiGuest.post('/auth/refresh-token');
-      //
-      //   await authStore.getState().currentUser({ silent: true });
-      //
-      //   isRefreshing = false;
-      //   processQueue(null);
-      //
-      //   return instance(originalRequest);
-      // } catch (refreshError) {
-      //   isRefreshing = false;
-      //   processQueue(refreshError);
-      //
-      //   authStore.setState({
-      //     user: null,
-      //     isLoggedIn: false,
-      //     status: 'idle',
-      //   });
-      //
-      //   if (typeof window !== 'undefined') {
-      //     const currentPath = window.location.pathname + window.location.search;
-      //     if (!currentPath.includes('/login')) {
-      //       window.location.href = `/login?next=${encodeURIComponent(currentPath)}`;
-      //     }
-      //   }
-      //   return Promise.reject(refreshError);
-      // }
-
-      // NEW:
 
       try {
         await apiGuest.post('/auth/refresh-token');
@@ -140,7 +89,6 @@ function addRefreshInterceptor(instance: AxiosInstance): void {
 
         return Promise.reject(refreshError);
       } finally {
-        // NEW: прапорець скидається завжди
         isRefreshing = false;
       }
     }

@@ -18,7 +18,6 @@ export const TaskCard: React.FC<TaskCardProps> = ({ task }) => {
 
   const goal = task.amount ?? 0;
   const collected = task.currentAmount ?? 0;
-  // const collected = 50;// TODO: test
 
   const isFundraising = isDonationCategory(task.category);
 

@@ -9,7 +9,7 @@ import {
   IAuthResponse,
   ICurrentUserResponse,
 } from '@/zustand/services/authService';
-// NEW: для перевірки статусу помилки (401/403 проти мережі/5xx)
+
 import { isAxiosError } from 'axios';
 
 type Status =
@@ -181,7 +181,7 @@ export const authStore = create<TAuthState>()(
           status: options.silent ? get().status : 'loading',
           error: null,
         });
-        // NEW: одна функція замість трьох однакових блоків set({...})
+
         const clearUser = (): void => {
           set({
             status: 'idle',
@@ -204,29 +204,11 @@ export const authStore = create<TAuthState>()(
 
             return res;
           }
-          // OLD:
-          // set({
-          //   status: 'idle',
-          //   isLoggedIn: false,
-          //   isEmailVerified: false,
-          //   user: null,
-          // });
 
-          // NEW: бек відповів, але користувача немає: це справжня відсутність сесії
-          // бек відповів, але користувача немає: це справжня відсутність сесії
           clearUser();
           return null;
         } catch (e) {
           console.error('[store.currentUser] threw:', e);
-          // OLD: будь-яка помилка (мережа, 5xx, таймаут) стирала користувача
-          // set({
-          //   status: 'idle',
-          //   isLoggedIn: false,
-          //   isEmailVerified: false,
-          //   user: null,
-          // });
-
-          // NEW: стираємо користувача лише при справжній відмові авторизації
 
           const status = isAxiosError(e) ? e.response?.status : undefined;
           const isAuthFailure = status === 401 || status === 403;
@@ -234,7 +216,6 @@ export const authStore = create<TAuthState>()(
           if (isAuthFailure) {
             clearUser();
           } else {
-            // мережа / 5xx / таймаут: user не чіпаємо
             set({ status: get().user ? 'authorized' : 'idle' });
           }
 

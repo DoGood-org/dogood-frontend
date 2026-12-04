@@ -285,6 +285,8 @@ export interface CreateTaskApiPayload {
   picture?: string;
   startDate: string;
   endDate: string;
+  // TODO: backend (v1) still requires startTime; only startDate will be needed
+  // in the next API versions. Remove this field then.
   startTime?: string;
   location?: { lat: number; lng: number };
   locationName: string;
@@ -318,6 +320,8 @@ export const mapFormToApiPayload = (
     description: data.description ?? '',
     startDate: combineDateTime(startDate, data.startTime),
     endDate: combineDateTime(endDate, '23:59'),
+    // TODO: remove together with `startTime` in CreateTaskApiPayload
+    // when the backend drops it from the DTO.
     startTime: combineDateTime(startDate, data.startTime),
     locationName: data.locationName ?? '',
     requirements: data.requirements ?? '',

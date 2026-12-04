@@ -28,8 +28,19 @@ interface TTaskActions {
 
 type TTaskStore = TTaskState & TTaskActions;
 
-const onlyMapTasks = (list: IExtendedITaskProps[]): IExtendedITaskProps[] =>
-  list.filter((t) => isMapTask(t.status));
+const onlyMapTasks = (list: IExtendedITaskProps[]): IExtendedITaskProps[] => {
+  const filtered = list.filter((t) => isMapTask(t.status));
+
+  console.log('[taskStore] filter:', {
+    before: list.length,
+    after: filtered.length,
+    removed: list
+      .filter((t) => !isMapTask(t.status))
+      .map((t) => ({ id: t.id, status: t.status })),
+  });
+
+  return filtered;
+};
 
 export const useTaskStore = create<TTaskStore>()(
   persist<TTaskStore, [], [], Pick<TTaskState, 'tasks' | 'joinedTasks'>>(
