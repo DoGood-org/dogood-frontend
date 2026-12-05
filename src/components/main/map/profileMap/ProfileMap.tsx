@@ -8,21 +8,39 @@ import { ProfileMultiControlPanel } from '@/components/main/map/profileMap/Profi
 import { ResponsiveMapWrpr } from '@/components/main/map/profileMap/ResponsiveMapWrpr';
 import { RadiusWatcher } from '@/components/main/map/RadiusWatcher';
 import { ScrollAfterDelay } from '@/components/main/map/ScrollAfterDelay';
-import { StoreMapInstance } from '@/components/main/map/StoreMapInstance';
+import { StoreMapInstance } from '@/components/main/map/markers/StoreMapInstance';
 
-import { UserLocation } from '@/components/main/map/UserLocation';
+import { UserLocation } from '@/components/main/map/markers/UserLocation';
 import { AnimatedModalWrapper } from '@/components/ui/portal/AnimatedModalWrapper';
 import Portal from '@/components/ui/portal/Portal';
-import { getMarkerIcon, resolveTaskCategory } from '@/lib/mapUtils';
-import { MarkerCategoryEnum } from '@/types/mapType';
+import { resolveTaskCategory } from '@/lib/mapUtils';
 import { useFilteredTasksSelector } from '@/zustand/selectors/filteredTasksSelectors';
 import { useFilterStore } from '@/zustand/stores/filterStore';
 import { useMapStore } from '@/zustand/stores/mapStore';
 import { AnimatePresence } from 'framer-motion';
-import { JSX, useEffect, useRef } from 'react';
+import { JSX, useCallback, useEffect, useRef, useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { useRouter } from 'next/navigation';
 
 import { TasksOnMap } from '@/components/main/map/tasksPanel/TasksOnMap';
 import { useTaskStore } from '@/zustand/stores/taskStore';
+import coordsMatch from '@/lib/coordinatesMatch';
+import { authStore } from '@/zustand/stores/authStore';
+import { useUserMarkerIcon } from '@/hooks/useUserMarkerIcon';
+import {
+  getDistanceStr,
+  transformBackendTaskToITaskDetails,
+} from '@/utils/taskTransform';
+import { useTaskSearch } from '@/hooks/useTaskSearch';
+import { ITaskDetails } from '@/types/tasks.type';
+import { ITaskApi } from '@/services/taskService';
+import { isFilterCategory } from '@/utils/filterCategories';
+import { IExtendedCategoryFilter } from '@/types/filter.type';
+import { TaskCategoryEnum } from '@/types/createTask.type';
+import { AutoZoomOnDistanceFilter } from '../LazyImports';
+import { DistanceRadius } from '../DistanceRadius';
+import { ProfileMapSkeleton } from './ProfileMapSkeleton';
+import { getAddressByCoords } from '@/utils/reverseGeocode';
 
 export const ProfileMap = (): JSX.Element => {
   const {
@@ -32,136 +50,144 @@ export const ProfileMap = (): JSX.Element => {
     activeLayer,
     setClickedCoords,
     setShowOptionsMenu,
-    setUserLocation,
     showGeolocationPopup,
     declineLocationSharing,
-    addMarker,
-    customMarkers,
     userLocation,
     fullscreenMap,
     defaultLocation,
     flyToCoords,
-    setCustomMarkers,
     closeOptionsMenu,
     checkLocationPermission,
     clickedCoords,
     showOptionsMenu,
-    activePanel,
+    locationResolved,
+    hasAgreedToLocation,
   } = useMapStore();
+
+  const t = useTranslations('map');
+  const router = useRouter();
+
+  const lang = useLocale().split('-')[0];
+  const setLocationData = useFilterStore((s) => s.setLocationData);
 
   useEffect(() => {
     initMap('user');
-    const run = async (): Promise<void> => {
-      checkLocationPermission();
-      console.log('ProfileMap initialized');
-    };
-    run();
+    checkLocationPermission();
   }, [initMap, checkLocationPermission]);
 
   const { noPaginatedTasks } = useFilteredTasksSelector();
-  const { choosenCategories, categories } = useFilterStore();
-  const { highlightedTaskId } = useTaskStore();
+  const { choosenCategories, categories, setCategories } = useFilterStore();
+  const { setTasksByKey, highlightedTaskId } = useTaskStore();
+
+  const pendingFlyTo = useMapStore((s) => s.pendingFlyTo);
+  const setPendingFlyTo = useMapStore((s) => s.setPendingFlyTo);
+  const userMap = useMapStore((s) => s.mapInstances.user);
+
+  const user = authStore((s) => s.user);
+  const userMarkerIcon = useUserMarkerIcon(user);
+
+  useEffect(() => {
+    setCategories(
+      Object.values(TaskCategoryEnum).filter((c) =>
+        isFilterCategory(c)
+      ) as IExtendedCategoryFilter[]
+    );
+  }, [setCategories]);
+
+  const baseLocation =
+    userLocation ??
+    (hasAgreedToLocation && !locationResolved ? null : defaultLocation);
+  const key = baseLocation
+    ? `${baseLocation.lat.toFixed(4)}:${baseLocation.lng.toFixed(4)}`
+    : null;
+
+  const getDistanceLabel = (lat: number, lng: number): string =>
+    baseLocation
+      ? getDistanceStr(baseLocation.lat, baseLocation.lng, lat, lng)
+      : '-- km';
+
+  const [backendTasks, setBackendTasks] = useState<ITaskDetails[] | null>(null);
+
+  const handleTasksResult = useCallback((raw: ITaskApi[]) => {
+    setBackendTasks(
+      raw
+        .map((r) => {
+          try {
+            return transformBackendTaskToITaskDetails({ task: r });
+          } catch (e) {
+            console.error('transform failed', e, r);
+            return null;
+          }
+        })
+        .filter(
+          (t): t is ITaskDetails =>
+            t !== null &&
+            t.location != null &&
+            !(t.location.lat === 0 && t.location.lng === 0)
+        )
+    );
+  }, []);
+
+  useTaskSearch(handleTasksResult);
+
+  useEffect(() => {
+    if (!backendTasks || !baseLocation || !key) return;
+
+    setTasksByKey(
+      key,
+      backendTasks.map((t) => {
+        const lat = t.location?.lat;
+        const lng = t.location?.lng;
+        return {
+          ...t,
+          distance:
+            lat != null && lng != null
+              ? getDistanceStr(baseLocation.lat, baseLocation.lng, lat, lng)
+              : '-- km',
+        };
+      })
+    );
+  }, [backendTasks, key, baseLocation, setTasksByKey]);
 
   const markerRefs = useRef(new Map<string, L.Marker>());
 
   useEffect(() => {
-    if (!highlightedTaskId) {
-      console.warn('No highlighted task ID set');
-      return;
-    }
+    if (!pendingFlyTo || !userMap) return;
+
+    const timer = setTimeout(() => {
+      const started = flyToCoords(pendingFlyTo, 17, 'user', () => {
+        const id = useTaskStore.getState().highlightedTaskId;
+        if (id) markerRefs.current.get(id)?.openPopup();
+      });
+      if (started) setPendingFlyTo(null);
+    }, 600);
+
+    return (): void => clearTimeout(timer);
+  }, [pendingFlyTo, userMap, flyToCoords, setPendingFlyTo]);
+
+  useEffect(() => {
+    if (!highlightedTaskId || pendingFlyTo) return;
 
     const marker = markerRefs.current.get(highlightedTaskId);
-    if (!marker) {
-      console.warn('Marker not found for ID:', highlightedTaskId);
-      return;
-    }
-    const coords = marker.getLatLng();
-    console.log('Flying to coords:', coords);
-    flyToCoords(coords, 15);
+    if (!marker) return;
 
+    flyToCoords(marker.getLatLng(), 15, 'user');
     marker.openPopup();
-  }, [highlightedTaskId, flyToCoords]);
+  }, [highlightedTaskId, pendingFlyTo, flyToCoords]);
 
   if (
     !leafletComponents ||
     !mapIcons ||
-    Object.values(mapIcons).some((icon) => !icon)
+    Object.values(mapIcons).some((icon) => !icon) ||
+    (hasAgreedToLocation && !locationResolved)
   ) {
-    return <div>Loading map...</div>;
+    return <ProfileMapSkeleton />;
   }
+
   const { MapContainer, TileLayer, Marker, Popup } = leafletComponents;
 
-  const renderCustomMarkers = (): JSX.Element[] => {
-    return customMarkers.map((marker, index) => {
-      const icon = getMarkerIcon(MarkerCategoryEnum.Default, mapIcons);
-      return (
-        <Marker
-          key={`custom-marker-${index}`}
-          ref={(ref) => {
-            if (ref) markerRefs.current.set(marker.id, ref);
-          }}
-          draggable={true}
-          zIndexOffset={10000}
-          title="Drag me to change location"
-          position={{ lat: marker.lat, lng: marker.lng }}
-          icon={icon}
-          eventHandlers={{
-            click: () => {
-              console.log('Custom marker clicked:', marker);
-            },
-            dragend: (e) => {
-              const newPosition = e.target.getLatLng();
-              setCustomMarkers(
-                customMarkers.map((m) =>
-                  m.id === marker.id
-                    ? { ...m, lat: newPosition.lat, lng: newPosition.lng }
-                    : m
-                )
-              );
-            },
-            remove: () => {
-              setCustomMarkers(customMarkers.filter((m) => m !== marker));
-
-              console.log('Custom marker removed:', marker);
-            },
-          }}
-        >
-          <Popup>
-            <div className="flex flex-col gap-2 text-sm">
-              📍{marker.title}
-              <br />
-              {marker.description}
-              <br />
-              Lat: {marker.lat.toFixed(5)}, Lng: {marker.lng.toFixed(5)}
-              <div className="flex gap-2 mt-2">
-                <button
-                  className="cursor-pointer"
-                  onClick={() => {
-                    console.log('Edit marker:', marker);
-                  }}
-                >
-                  ✏️ Edit
-                </button>
-                <button
-                  className="cursor-pointer"
-                  onClick={() => {
-                    setCustomMarkers(customMarkers.filter((m) => m !== marker));
-                  }}
-                >
-                  ❌ Remove
-                </button>
-              </div>
-            </div>
-          </Popup>
-        </Marker>
-      );
-    });
-  };
-
   return (
-    <div
-      className={`profile-map-wrapper w-full h-full relative ${activePanel ? 'pb-40' : ' pb-20'}`}
-    >
+    <div className="profile-map-wrapper w-full relative lg:h-full pb-5 lg:pb-20">
       <AnimatePresence mode="wait">
         <ResponsiveMapWrpr key={fullscreenMap ? 'fullscreen' : 'default'}>
           <div className="w-full h-full">
@@ -178,11 +204,7 @@ export const ProfileMap = (): JSX.Element => {
               minZoom={10}
               maxZoom={17}
               style={{ height: '100%', width: '100%' }}
-              center={
-                highlightedTaskId
-                  ? userLocation || defaultLocation
-                  : defaultLocation
-              }
+              center={userLocation ?? defaultLocation}
               zoomControl={false}
               attributionControl={false}
               doubleClickZoom={false}
@@ -192,12 +214,14 @@ export const ProfileMap = (): JSX.Element => {
               <ScrollAfterDelay delay={2000} />
               <UserLocation />
               <RadiusWatcher />
+              <AutoZoomOnDistanceFilter />
+              <DistanceRadius />
+
               <TileLayer
                 url={baseLayerConfig[activeLayer].url}
                 maxZoom={18}
                 minZoom={1}
               />
-              {/* Click handler */}
               <MapClickHandler
                 onClick={(coords, clickType) => {
                   if (clickType === 'right') {
@@ -207,25 +231,45 @@ export const ProfileMap = (): JSX.Element => {
                 }}
                 allowClickToAddMarker
               />
-              {renderCustomMarkers()}
+
               {/* Task markers */}
               {noPaginatedTasks.map((task) => {
+                if (!task.location) return null;
+
                 const resolvedCategory = resolveTaskCategory(
                   task.category,
                   choosenCategories,
                   categories
                 );
+
                 const icon =
                   mapIcons[resolvedCategory as keyof typeof mapIcons] ??
                   mapIcons.default;
+
+                const position = {
+                  lat: task.location.lat,
+                  lng: task.location.lng,
+                };
+
                 return (
                   <Marker
                     ref={(ref) => {
-                      if (ref) markerRefs.current.set(task.id, ref);
+                      if (ref) {
+                        markerRefs.current.set(task.id, ref);
+                      } else {
+                        markerRefs.current.delete(task.id);
+                      }
                     }}
                     key={`task-marker-${task.id}`}
-                    position={{ lat: task.lat, lng: task.lng }}
+                    position={position}
                     icon={icon ?? undefined}
+                    bubblingMouseEvents={false}
+                    eventHandlers={{
+                      contextmenu: (e) => {
+                        e.originalEvent.preventDefault();
+                        e.originalEvent.stopPropagation();
+                      },
+                    }}
                     title={task.title}
                     zIndexOffset={highlightedTaskId === task.id ? 1000 : 0}
                     riseOffset={1000}
@@ -233,59 +277,74 @@ export const ProfileMap = (): JSX.Element => {
                     autoPan={true}
                     autoPanPadding={[50, 180]}
                     riseOnHover={true}
-                    eventHandlers={{
-                      click: () =>
-                        console.log('Marker clicked:', task.id, task.title),
-                    }}
                   >
                     <Popup
                       className="leaflet-popup-task"
                       key={`popup-${task.id}`}
-                      position={{ lat: task.lat, lng: task.lng }}
                       autoClose={false}
                       closeOnClick={false}
                       closeButton={true}
                     >
                       <div className="text-sm max-w-[200px]">
-                        <h4 className="font-bold mb-1">{task.title}</h4>
-                        <p className="text-xs">{task.subtitle}</p>
-                        <p className="text-xs text-muted mt-1">
-                          {task.distance}
+                        <h4 className="font-bold mb-1 line-clamp-2">
+                          {task.title}
+                        </h4>
+                        <p className="text-xs line-clamp-2">
+                          {task.description}
                         </p>
+                        <p className="text-xs text-muted mt-1">
+                          {getDistanceLabel(
+                            task.location.lat,
+                            task.location.lng
+                          )}
+                        </p>
+
+                        <button
+                          className="mt-2 text-violet-500 hover:underline cursor-pointer"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            router.push(`/tasks/${task.id}?from=profile`);
+                          }}
+                        >
+                          {t('goToTask')}
+                        </button>
                       </div>
                     </Popup>
                   </Marker>
                 );
               })}
-              {userLocation && mapIcons.myPosition && (
-                <Marker
-                  position={userLocation}
-                  draggable={true}
-                  zIndexOffset={10000}
-                  title="Drag me to change your location"
-                  icon={mapIcons.myPosition}
-                  eventHandlers={{
-                    dragend: (e) => {
-                      const newPosition = e.target.getLatLng();
-                      setUserLocation(newPosition);
-                    },
-                  }}
-                >
-                  <Popup>
-                    <div className="text-sm text-foreground">
-                      📍 You are here: <br />
-                      But you can drag me to change location! <br />
-                      <strong>{userLocation.lat.toFixed(5)}</strong>,{' '}
-                      <strong>{userLocation.lng.toFixed(5)}</strong>
-                    </div>
-                  </Popup>
-                </Marker>
-              )}
+
+              {/* User location marker */}
+              {((): JSX.Element | null => {
+                const markerPosition =
+                  userLocation ?? (locationResolved ? defaultLocation : null);
+                const isDefault = !userLocation;
+                const markerIcon = isDefault
+                  ? mapIcons.myPosition
+                  : (userMarkerIcon ?? mapIcons.myPosition);
+
+                if (!markerPosition || !markerIcon) return null;
+
+                return (
+                  <Marker
+                    position={markerPosition}
+                    icon={markerIcon}
+                    title={t('youAreHere')}
+                    zIndexOffset={10000}
+                  />
+                );
+              })()}
+
               {/* Options menu for right click */}
               {showOptionsMenu && clickedCoords && (
                 <Popup
                   key={`${clickedCoords.lat}-${clickedCoords.lng}`}
                   position={clickedCoords}
+                  offset={
+                    userLocation && coordsMatch(clickedCoords, userLocation)
+                      ? [0, -65]
+                      : [0, 0]
+                  }
                   closeOnClick={true}
                   autoPan={true}
                   closeButton={true}
@@ -298,33 +357,27 @@ export const ProfileMap = (): JSX.Element => {
                 >
                   <div className="flex flex-col gap-2 items-start justify-start">
                     <button
-                      onClick={(e) => {
+                      onClick={async (e) => {
                         e.stopPropagation();
-                        setUserLocation(clickedCoords);
+
+                        const locationData = await getAddressByCoords(
+                          clickedCoords.lat,
+                          clickedCoords.lng,
+                          lang
+                        );
+                        setLocationData(locationData);
 
                         closeOptionsMenu();
+                        router.push('/tasks');
                       }}
+                      className="cursor-pointer transition-colors hover:text-violet-500"
                     >
-                      📍 Set My Location
-                    </button>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        addMarker({
-                          ...clickedCoords,
-                          id: `${clickedCoords.lat}-${clickedCoords.lng}-${Date.now()}`,
-                          title: 'My Task',
-                          description: 'I added this task here',
-                          category: MarkerCategoryEnum.MyPin,
-                        });
-                        closeOptionsMenu();
-                      }}
-                    >
-                      ➕ Add My Task Here
+                      ➕ {t('addMyTask')}
                     </button>
                   </div>
                 </Popup>
               )}
+
               <ProfileMultiControlPanel
                 controls={[
                   {
@@ -342,7 +395,7 @@ export const ProfileMap = (): JSX.Element => {
         mapHeight={400}
         tasks={noPaginatedTasks}
         mapOnMain={false}
-        className={' absolute z-[1000] w-full lg:w-[487px] lg:top-16 lg:left-5'}
+        className="relative z-[1000] w-full mt-0 md:mt-0 lg:absolute lg:top-20 lg:left-6 lg:w-[487px]"
       />
     </div>
   );

@@ -2,7 +2,7 @@
 
 import SvgPlus from '@/components/icons/Plus';
 import { SvgMinus } from '@/components/icons/SvgMinus';
-import { ButtonMap } from '@/components/main/map/ButtonMap';
+import { ButtonMap } from '@/components/main/map/controls/ButtonMap';
 import { JSX } from 'react';
 import { useMap } from 'react-leaflet';
 
@@ -22,16 +22,16 @@ export const ProfileCustomControlZoom = (): JSX.Element => {
   };
   return (
     <div
-      className=" gap-1 flex"
+      className=" gap-1 hidden lg:flex"
       style={{
         position: 'relative',
       }}
     >
       <ButtonMap onClickHandler={handleZoomIn}>
-        <SvgPlus />
+        <SvgPlus className="w-6 h-6" />
       </ButtonMap>
       <ButtonMap onClickHandler={handleZoomOut}>
-        <SvgMinus />
+        <SvgMinus className="w-6 h-6" />
       </ButtonMap>
     </div>
   );

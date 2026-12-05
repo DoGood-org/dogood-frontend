@@ -15,9 +15,16 @@ import { useTaskStore } from '@/zustand/stores/taskStore';
 import { useMapStore } from '@/zustand/stores/mapStore';
 import { isDonationCategory } from '@/utils/isDonationCategory';
 import { mapCategoryToMarker } from '@/utils/mapCategoryToMarker';
-import { mapFormToCreateTask } from '@/utils/taskTransform';
+import {
+  mapFormToApiPayload,
+  mapFormToUpdatePayload,
+  transformBackendTaskToITaskDetails,
+} from '@/utils/taskTransform';
 import { STEP_IDS } from '@/constants/stepIds';
 import { useTranslations } from 'next-intl';
+import { createTaskService, updateTaskService } from '@/services/taskService';
+import { useFilterStore } from '@/zustand/stores/filterStore';
+import { useRouter } from 'next/navigation';
 
 type Props = {
   showBack?: boolean;
@@ -26,22 +33,21 @@ type Props = {
 export const BackNextButtons = ({ showBack = true }: Props): JSX.Element => {
   const {
     createStep,
-    setIsSuccess,
-    resetCreateTask,
     prevCreateStep,
     nextCreateStep,
     setCreateTaskDraft,
     isNextStepPreview,
   } = useCreateTaskStore();
 
-  const organizations = useCreateTaskStore((s) => s.organizations);
-  const currentUser = useCreateTaskStore((s) => s.currentUser);
-
   const t = useTranslations('tasks.createTask.buttons');
+
+  const router = useRouter();
 
   const addMarker = useMapStore((s) => s.addMarker);
 
   const [isRequiredModalOpen, setIsRequiredModalOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const { trigger, watch, reset, setValue, getValues } =
     useFormContext<BasicInfoFormValues>();
@@ -80,34 +86,99 @@ export const BackNextButtons = ({ showBack = true }: Props): JSX.Element => {
     setCreateTaskDraft(getValues());
 
     if (isLastStep) {
-      const currentFormData = getValues();
-      const newTask = mapFormToCreateTask(currentFormData, {
-        currentUser,
-        organizations,
-        id: crypto.randomUUID(),
+      await handleConfirm();
+      return;
+    }
+    nextCreateStep();
+  };
+
+  const handleConfirm = async (): Promise<void> => {
+    if (isSubmitting) return;
+
+    const currentFormData = getValues();
+    setSubmitError(null);
+
+    let navigating = false;
+
+    try {
+      setIsSubmitting(true);
+
+      const editingTaskId = useCreateTaskStore.getState().editingTaskId;
+
+      // ---------- РЕДАГУВАННЯ ----------
+      if (editingTaskId) {
+        const updateResult = await updateTaskService(
+          editingTaskId,
+          mapFormToUpdatePayload(currentFormData)
+        );
+
+        if (!updateResult.ok) {
+          setSubmitError(updateResult.errorMessage);
+          return;
+        }
+
+        const updatedTask = transformBackendTaskToITaskDetails({
+          task: updateResult.data.data.task,
+        });
+
+        const { upsertTasks, refreshTasks } = useTaskStore.getState();
+        upsertTasks([updatedTask]);
+        refreshTasks();
+
+        navigating = true;
+        router.push(`/tasks/${editingTaskId}`);
+        return;
+      }
+
+      // ---------- СТВОРЕННЯ ----------
+      const payload = mapFormToApiPayload(currentFormData, {
+        isDonation: hasDonationCategory,
       });
 
-      const existingLocal = useTaskStore.getState().tasksByKey['local'] || [];
-      useTaskStore
-        .getState()
-        .setTasksByKey('local', [...existingLocal, newTask]);
+      const result = await createTaskService(payload);
+
+      if (!result.ok) {
+        setSubmitError(result.errorMessage);
+        return;
+      }
+
+      const newTask = transformBackendTaskToITaskDetails({
+        task: result.data.data.task,
+      });
+
+      const { upsertTasks, refreshTasks, setNewTaskId } =
+        useTaskStore.getState();
+      setNewTaskId(newTask.id);
+      upsertTasks([newTask]);
+
+      useFilterStore.getState().setLocationData(null);
+      refreshTasks();
 
       if (newTask.location && newTask.category?.length) {
         addMarker({
           id: newTask.id,
-          lat: newTask.lat,
-          lng: newTask.lng,
+          lat: newTask.location.lat,
+          lng: newTask.location.lng,
           title: newTask.title,
           description: newTask.description,
           category: mapCategoryToMarker(newTask.category[0]),
         });
       }
-      resetCreateTask();
+
+      useCreateTaskStore.setState({
+        createStep: STEP_IDS.OWNER,
+        stepHistory: [],
+        createTaskDraft: {},
+        editingTaskId: null,
+        isSuccess: true,
+      });
       reset(defaultTaskValues);
-      setIsSuccess(true);
-      return;
+    } catch (err) {
+      console.error(err);
+      setSubmitError(t('submitError'));
+    } finally {
+      if (!navigating) setIsSubmitting(false);
     }
-    nextCreateStep();
   };
 
   const handleBackClick = (): void => {
@@ -137,6 +208,7 @@ export const BackNextButtons = ({ showBack = true }: Props): JSX.Element => {
             className={cn('hover:border', getButtonClass(isLastStep))}
             onClick={handleBackClick}
             size="lg"
+            disabled={isSubmitting}
           >
             {leftButtonText}
           </Button>
@@ -146,10 +218,17 @@ export const BackNextButtons = ({ showBack = true }: Props): JSX.Element => {
           size="lg"
           className={getButtonClass(isLastStep)}
           onClick={handleNextClick}
+          disabled={isSubmitting}
         >
-          {rightButtonText}
+          {isSubmitting ? t('saving') : rightButtonText}
         </Button>
       </div>
+
+      {submitError && (
+        <p className="mt-3 text-sm text-error text-center md:text-right">
+          {submitError}
+        </p>
+      )}
 
       {isRequiredModalOpen && (
         <RequiredFieldsModal
