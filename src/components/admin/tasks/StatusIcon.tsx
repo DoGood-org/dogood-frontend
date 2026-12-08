@@ -6,7 +6,7 @@ type Renderer = (props: { className?: string }) => JSX.Element;
 const ICONS: Record<string, Renderer> = {
   'under consideration': (p) => <Pending {...p} />,
   completed: (p) => <Approved {...p} />,
-  confirmed: (p) => <Approved {...p} />,
+  approved: (p) => <Approved {...p} />,
   rejected: (p) => <Rejected {...p} />,
   pending: (p) => <Pending {...p} />,
 };

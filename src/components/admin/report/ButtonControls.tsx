@@ -21,10 +21,10 @@ export const ButtonControls: React.FC<ButtonControlsProps> = ({
         className={buttonClassName}
         onClick={onReject}
       >
-        {rejectLabel || t('reject')}
+        {rejectLabel || t('rejected')}
       </Button>
       <Button variant={variant} className={buttonClassName} onClick={onApprove}>
-        {approveLabel || t('approve')}
+        {approveLabel || t('approved')}
       </Button>
     </div>
   );

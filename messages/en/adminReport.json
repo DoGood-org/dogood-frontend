@@ -10,6 +10,6 @@
   "pending": "Pending",
   "reviewed": "Reviewed",
   "resolved": "Resolved",
-  "reject": "Reject",
-  "approve": "Approve"
+  "rejected": "Reject",
+  "approved": "Approve"
 }

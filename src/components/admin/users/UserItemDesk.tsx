@@ -24,7 +24,7 @@ export const UserItemDesk = ({
     <div className="flex gap-3 w-full bg-modal rounded-md p-3 justify-between items-start hover:shadow-admin hover:border-[#00BC7D1A] focus:shadow-admin focus:border-[#00BC7D1A] cursor-pointer">
       <div className="flex gap-4">
         <Image
-          src={user.avatar}
+          src={user.avatar || '/account/avatar.png'}
           alt={user.name}
           height={76}
           width={76}

@@ -10,7 +10,7 @@ import { ActionConfig, IAdminTask } from '@/types/admin';
 import { useTaskStatus } from '@/hooks/useTaskStatus';
 import { DeleteTaskForm } from './DeleteTaskForm';
 import { RejectTaskForm } from './RejectTaskForm';
-import { TaskActionModal } from './TaskActionModal';
+import { TaskActionModal } from '../../ui/TaskActionModal';
 
 export const TaskAdminMenu = ({ task }: { task: IAdminTask }): JSX.Element => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);

@@ -16,10 +16,14 @@ import { MenuAction } from '@/components/ui/MenuAction';
 import { useMediaQuery } from '@/hooks';
 import { ActionConfig, IAdminUser } from '@/types/admin';
 import { cn } from '@/lib/utils';
-import { DeleteUserFormModal } from './DeleteUserFormModal';
+import { TaskActionModal } from '../../ui/TaskActionModal';
+import { DeleteUserForm } from './DeleteUserForm';
+import { BlockUserForm } from './BlockUserForm';
 
 export const UserAdminMenu = ({ user }: { user: IAdminUser }): JSX.Element => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [isBlockModalOpen, setIsBlockModalOpen] = useState(false);
+
   const [isViewExpanded, setIsViewExpanded] = useState(false);
   const t = useTranslations('adminUsers');
   const isMobile = useMediaQuery('(max-width: 767px)');
@@ -29,7 +33,7 @@ export const UserAdminMenu = ({ user }: { user: IAdminUser }): JSX.Element => {
     icon: LockIcon,
     label: t('blockAccount'),
     action: (): void => {
-      // Handle block action
+      setIsBlockModalOpen(true);
     },
   };
 
@@ -147,11 +151,27 @@ export const UserAdminMenu = ({ user }: { user: IAdminUser }): JSX.Element => {
           min-w-[200px]
         "
       />
-      <DeleteUserFormModal
-        userId={user.id}
+
+      <TaskActionModal
         isOpen={isDeleteModalOpen}
         setIsOpen={setIsDeleteModalOpen}
-      />
+      >
+        <DeleteUserForm
+          userId={user.id}
+          isOpen={isDeleteModalOpen}
+          setIsOpen={setIsDeleteModalOpen}
+        />
+      </TaskActionModal>
+      <TaskActionModal
+        isOpen={isBlockModalOpen}
+        setIsOpen={setIsBlockModalOpen}
+      >
+        <BlockUserForm
+          userId={user.id}
+          isOpen={isBlockModalOpen}
+          setIsOpen={setIsBlockModalOpen}
+        />
+      </TaskActionModal>
     </div>
   );
 };

@@ -7,6 +7,7 @@ import { RenderRow } from './RenderRow';
 import { CloseIcon } from '@/components/icons';
 import { ButtonControls } from './ButtonControls';
 import { FilterSelect } from '../../ui/FilterSelect';
+import { getStatusReportOptions } from '@/utils/getStatusReportOptions';
 
 export const ReportDetailsMob: React.FC<IReportDetailsMob> = ({
   setIsOpen,
@@ -15,11 +16,7 @@ export const ReportDetailsMob: React.FC<IReportDetailsMob> = ({
   const t = useTranslations('adminReport');
   const [selectedStatus, setSelectedStatus] = useState<string>(report.status);
 
-  const statusOptions = [
-    { value: 'pending', label: t('pending') },
-    { value: 'reviewed', label: t('reviewed') },
-    { value: 'resolved', label: t('resolved') },
-  ];
+  const statusOptions = getStatusReportOptions(t);
 
   const handleStatusChange = (value: string): void => {
     setSelectedStatus(value);
@@ -87,6 +84,7 @@ export const ReportDetailsMob: React.FC<IReportDetailsMob> = ({
             onValueChange={handleStatusChange}
             options={statusOptions}
             placeholder={t('selectStatus') || 'Select status'}
+            triggerClassName="bg-transparent mb-4 border-foreground"
           />
         }
       />

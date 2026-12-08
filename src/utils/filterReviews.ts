@@ -1,11 +1,11 @@
-import { FilterValues, IReviewsItem } from '@/types/admin';
+import { FilterValues, IAdminReviews } from '@/types/admin';
 import { isWithinInterval, startOfDay, endOfDay } from 'date-fns';
 
 export const applyReviewsFilters = (
-  reviews: IReviewsItem[],
+  reviews: IAdminReviews[],
   tab: string,
   currentFilters: FilterValues
-): IReviewsItem[] => {
+): IAdminReviews[] => {
   return reviews.filter((review) => {
     const matchesTab =
       review.targetType?.toLowerCase() === tab.toLowerCase() || tab === '';

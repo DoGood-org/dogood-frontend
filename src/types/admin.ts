@@ -49,7 +49,7 @@ export type OrganizationListProps = {
 
 /** -------------------admin reviews ------------------- */
 export type TargetType = 'PLATFORM' | 'USER' | 'ORGANIZATION';
-export type ReviewStatus = 'PENDING' | 'CONFIRMED' | 'REJECTED';
+export type ReviewStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 export type AuthorType = 'USER' | 'SYSTEM';
 
 export interface IReviewAuthor {
@@ -71,6 +71,13 @@ export interface IAdminReviews {
   createdAt: string;
   updatedAt: string;
   author: IReviewAuthor;
+}
+export interface IGetAllReviewsResponse {
+  status: string;
+  code: string;
+  data: {
+    reviews: IAdminReviews[];
+  };
 }
 export interface ActiveFiltersBarProps {
   activeFilters: string[];
@@ -189,13 +196,19 @@ export interface TasksListProps {
 export interface IAdminUser {
   id: string;
   name: string;
-  avatar: string;
   email: string;
   role: string;
-  status: string;
+  avatar: string;
   createdAt: string;
 }
 export interface UsersListProps {
   users: IAdminUser[];
   itemsPerSlide?: number;
+}
+export interface IGetAllUsersResponse {
+  status: string;
+  code: string;
+  data: {
+    users: IAdminUser[];
+  };
 }

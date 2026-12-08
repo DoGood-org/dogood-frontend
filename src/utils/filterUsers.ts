@@ -1,5 +1,5 @@
 import { startOfDay, endOfDay, isWithinInterval } from 'date-fns';
-import { FilterValues, IUser } from '@/types/admin';
+import { FilterValues, IAdminUser } from '@/types/admin';
 
 const normalize = (s: string): string =>
   s
@@ -8,16 +8,16 @@ const normalize = (s: string): string =>
     .trim();
 
 export const applyUsersFilters = (
-  users: IUser[],
+  users: IAdminUser[],
   currentFilters: FilterValues,
   searchQuery: string = ''
-): IUser[] => {
+): IAdminUser[] => {
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   return users.filter((user) => {
     if (currentFilters.status) {
       const selected = normalize(currentFilters.status);
-      if (selected !== normalize(user.status)) return false;
+      if (selected !== normalize(user.role)) return false;
     }
 
     if (currentFilters.role) {

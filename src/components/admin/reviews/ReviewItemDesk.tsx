@@ -109,7 +109,7 @@ export const ReviewItemDesk = ({
           ))}
         </ul>
         <div
-          className="absolute right-6 top-1/2 -translate-y-1/2"
+          className="absolute right-2 top-1/2 -translate-y-1/2"
           onClick={(e) => e.stopPropagation()}
         >
           <ReviewAdminMenu review={review} />

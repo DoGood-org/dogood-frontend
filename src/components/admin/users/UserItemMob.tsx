@@ -30,7 +30,7 @@ export const UserItemMob = ({
       </div>
       <div className="flex gap-2">
         <Image
-          src={user.avatar}
+          src={user.avatar || '/account/avatar.png'}
           alt={user.name}
           height={76}
           width={76}

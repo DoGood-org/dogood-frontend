@@ -2,11 +2,12 @@ import { JSX } from 'react';
 import { Section } from '@/components/ui/Section';
 import { ReviewsList } from './ReviewsList';
 import { IAdminReviews } from '@/types/admin';
-import { getAllReviewsService } from '@/services/reviewsService';
+import { getServerAllReviews } from '@/lib/server/getReviews';
 
 export const ReviewsPage = async (): Promise<JSX.Element> => {
-  const result = await getAllReviewsService();
-  const reviews: IAdminReviews[] = result.ok ? result.data.data.reviews : [];
+  const data = await getServerAllReviews();
+
+  const reviews: IAdminReviews[] = data?.data?.reviews ?? [];
   console.log(reviews);
   return (
     <Section

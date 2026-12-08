@@ -10,15 +10,14 @@ export const RenderUser = ({
   isRenderNameOnly = true,
 }: RenderUserProps): JSX.Element => (
   <div className={`flex items-center gap-2 min-w-0 ${className}`}>
-    {user.avatar && (
-      <Image
-        src={user.avatar}
-        alt={user.name}
-        className={`rounded-full flex-shrink-0 w-[18px] h-[18px] ${imgClassName}`}
-        width={40}
-        height={40}
-      />
-    )}
+    <Image
+      src={user.avatar || '/account/avatar.png'}
+      alt={user.name}
+      className={`rounded-full flex-shrink-0 w-[18px] h-[18px] ${imgClassName}`}
+      width={40}
+      height={40}
+    />
+
     {isRenderNameOnly && (
       <Link
         href={`/profile/${user.id}`}

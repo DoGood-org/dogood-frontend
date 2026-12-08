@@ -10,6 +10,6 @@
   "pending": "Ausstehend",
   "reviewed": "Überprüft",
   "resolved": "Beschlossen",
-  "reject": "Ablehnen",
-  "approve": "Genehmigen"
+  "rejected": "Ablehnen",
+  "approved": "Genehmigen"
 }

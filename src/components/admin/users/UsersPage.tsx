@@ -1,12 +1,13 @@
 import { Section } from '@/components/ui/Section';
 import { JSX } from 'react';
 import { AdminTabs } from '@/components/admin/navigation/AdminTabs';
-import mocks from './mock.json';
 import { IAdminUser } from '@/types/admin';
 import { UsersList } from './UsersList';
+import { getServerAllUsers } from '@/lib/server/getUsers';
 
 export const UsersPage = async (): Promise<JSX.Element> => {
-  const users: IAdminUser[] = mocks.data.users as IAdminUser[];
+  const data = await getServerAllUsers();
+  const users: IAdminUser[] = data?.data?.users ?? [];
 
   return (
     <Section

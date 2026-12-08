@@ -25,5 +25,14 @@
   "titleDelModal": "Are you sure you want to delete this user?",
   "descrDelModal": "This action cannot be undone. This will permanently delete the user.",
   "cancelBtn": "Cancel",
-  "registrationDate": "Registration date"
+  "registrationDate": "Registration date",
+  "block": "Block account",
+  "threeDays": "3 Days",
+  "oneWeek": "1 Week",
+  "oneMonth": "1 Month",
+  "custom": "Custom",
+  "permanent": "Permanent",
+  "days": "D",
+  "weeks": "W",
+  "months": "M"
 }

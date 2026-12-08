@@ -13,6 +13,8 @@ import { Rating } from '@/components/ui/Rating';
 import { ButtonControls } from '../report/ButtonControls';
 import { getStatusOptions } from '@/utils/getStatusOptions';
 import Link from 'next/link';
+import { changeReviewStatusService } from '@/services/reviewsService';
+import { useRouter } from '@/i18n/navigation';
 
 export const EditReviewFormDesk: React.FC<EditModalControls> = ({
   review,
@@ -21,20 +23,19 @@ export const EditReviewFormDesk: React.FC<EditModalControls> = ({
   const t = useTranslations('adminReviews');
   const statusOptions = getStatusOptions(t);
   const [selectedStatus, setSelectedStatus] = useState<string>(review.status);
+  const router = useRouter();
   const handleStatusChange = (value: string): void => {
     setSelectedStatus(value);
   };
   const handleReject = (): void => {
-    //TODO: Add Reject Logic
-    console.log('Rejected report:', review.id);
     setIsOpen(false);
   };
   const handleApprove = (): void => {
-    // TODO: Add Approve Logic
-    console.log('Approved report:', review.id);
+    changeReviewStatusService(review.id, selectedStatus);
     setIsOpen(false);
+    router.refresh();
   };
-
+  console.log(review.status);
   return (
     <div className="flex flex-col gap-3 rounded-sm p-4 md:p-10 pb-20 w-full">
       <RenderRow className="justify-between items-center">
@@ -60,7 +61,7 @@ export const EditReviewFormDesk: React.FC<EditModalControls> = ({
           value={selectedStatus}
           options={statusOptions}
           onValueChange={handleStatusChange}
-          triggerClassName="w-[230px]"
+          triggerClassName="w-[230px] border-foreground"
           contentClassName="w-[200px]"
         />
       </RenderRow>

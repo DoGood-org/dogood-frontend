@@ -11,6 +11,8 @@ import { RenderUser } from '../report/RenderUser';
 import { Rating } from '@/components/ui/Rating';
 import { ButtonControls } from '../report/ButtonControls';
 import { getStatusOptions } from '@/utils/getStatusOptions';
+import { changeReviewStatusService } from '@/services/reviewsService';
+import { useRouter } from '@/i18n/navigation';
 
 export const EditReviewFormMob: React.FC<EditModalControls> = ({
   review,
@@ -20,21 +22,20 @@ export const EditReviewFormMob: React.FC<EditModalControls> = ({
   const statusOptions = getStatusOptions(t);
 
   const [selectedStatus, setSelectedStatus] = useState<string>(review.status);
+  const router = useRouter();
 
   const handleStatusChange = (value: string): void => {
     setSelectedStatus(value);
   };
 
   const handleReject = (): void => {
-    //TODO: Add Reject Logic
-    console.log('Rejected report:', review.id);
     setIsOpen(false);
   };
 
   const handleApprove = (): void => {
-    // TODO: Add Approve Logic
-    console.log('Approved report:', review.id);
+    changeReviewStatusService(review.id, selectedStatus);
     setIsOpen(false);
+    router.refresh();
   };
 
   return (
@@ -62,7 +63,7 @@ export const EditReviewFormMob: React.FC<EditModalControls> = ({
           value={selectedStatus}
           options={statusOptions}
           onValueChange={handleStatusChange}
-          triggerClassName="w-full"
+          triggerClassName="w-full border-foreground"
           contentClassName="w-full"
         />
       </RenderRow>

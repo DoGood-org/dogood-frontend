@@ -15,7 +15,7 @@
         "rating": 5
       },
       "reason": "Spam",
-      "status": "resolved",
+      "status": "Reviewed",
       "date": "May 24"
     },
     {
@@ -33,7 +33,7 @@
         "rating": 5
       },
       "reason": "Fake information",
-      "status": "reviewed",
+      "status": "Resolved",
       "date": "May 27"
     },
     {
@@ -51,7 +51,7 @@
         "rating": 5
       },
       "reason": "Fake information",
-      "status": "resolved",
+      "status": "Resolved",
       "date": "May 27"
     },
     {
@@ -69,7 +69,7 @@
         "rating": 5
       },
       "reason": "Inappropriate content",
-      "status": "pending",
+      "status": "Pending",
       "date": "May 29"
     },
     {
@@ -87,7 +87,7 @@
         "rating": 5
       },
       "reason": "Inappropriate content",
-      "status": "pending",
+      "status": "Pending",
       "date": "May 29"
     },
     {
@@ -105,7 +105,7 @@
         "rating": 5
       },
       "reason": "Spam",
-      "status": "pending",
+      "status": "Pending",
       "date": "May 24"
     },
     {
@@ -123,7 +123,7 @@
         "rating": 5
       },
       "reason": "Inappropriate content",
-      "status": "pending",
+      "status": "Pending",
       "date": "May 29"
     },
     {
@@ -141,7 +141,7 @@
         "rating": 5
       },
       "reason": "Spam",
-      "status": "pending",
+      "status": "Pending",
       "date": "May 24"
     }
   ]
