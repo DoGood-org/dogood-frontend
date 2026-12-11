@@ -2,7 +2,7 @@
 
 import { Burger, CloseMenu, HeaderBell } from '@/components/icons';
 import Portal from '@/components/ui/portal/Portal';
-import { useMobileMenu, useSortedMobileNav } from '@/hooks';
+import { useAuth, useMobileMenu, useSortedMobileNav } from '@/hooks';
 import { useNotificationStore } from '@/zustand/stores/notificationStore';
 import { NavItem } from '@/types';
 import { useTranslations } from 'next-intl';
@@ -11,6 +11,7 @@ import { NavItemRenderer } from '@/components/layout/header/NavItemRenderer';
 
 export const MobileMenu = (): React.JSX.Element => {
   const { isOpen, toggleMenu } = useMobileMenu();
+  const { isLoggedIn } = useAuth();
   const [openItem, setOpenItem] = useState<string>('');
   const t = useTranslations('header');
   const nav = t.raw('nav') as NavItem[];
@@ -46,16 +47,18 @@ export const MobileMenu = (): React.JSX.Element => {
   return (
     <>
       <div className="flex items-center gap-1">
-        <button
-          onClick={toggleNotifications}
-          aria-label="Open notifications"
-          className="relative p-2 text-white cursor-pointer"
-        >
-          <HeaderBell className="size-6" />
-          {unreadCount > 0 && (
-            <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-btn" />
-          )}
-        </button>
+        {isLoggedIn && (
+          <button
+            onClick={toggleNotifications}
+            aria-label="Open notifications"
+            className="relative p-2 text-white cursor-pointer"
+          >
+            <HeaderBell className="size-6" />
+            {unreadCount > 0 && (
+              <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-btn" />
+            )}
+          </button>
+        )}
         <button
           onClick={toggleMenu}
           className="relative z-50 p-2 text-white cursor-pointer"

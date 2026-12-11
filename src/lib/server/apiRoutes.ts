@@ -93,9 +93,9 @@ export const apiRoutes = {
   },
 
   notifications: {
-    getAll: '/notifications',
-    readAll: '/notifications/read-all',
-    readOne: (id: string) => `/notifications/${id}/read`,
-    delete: (id: string) => `/notifications/${id}`,
+    getAll: '/notification',
+    readAll: '/notification/read-all',
+    readOne: (id: string) => `/notification/${id}/read`,
+    delete: (id: string) => `/notification/${id}`,
   },
 } as const;
