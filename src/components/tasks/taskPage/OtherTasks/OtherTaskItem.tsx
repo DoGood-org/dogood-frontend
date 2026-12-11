@@ -4,8 +4,7 @@ import { IExtendedITaskProps } from '@/types/tasks.type';
 import { Link } from '@/i18n/navigation';
 import { TaskActionButtons } from '@/components/tasks/taskPage/ButtonGroup/TaskActionButtons';
 import { TaskCategoryList } from '@/components/tasks/createTaskPage/TaskCategoryList/TaskCategoryList';
-import { getDistanceStr } from '@/utils/taskTransform';
-import { useMapStore } from '@/zustand/stores/mapStore';
+import { useDistanceStr } from '@/hooks/useDistanceStr';
 
 export const OtherTaskItem: React.FC<IExtendedITaskProps> = ({
   id,
@@ -16,11 +15,8 @@ export const OtherTaskItem: React.FC<IExtendedITaskProps> = ({
   isHost,
   status,
 }) => {
-  const userLocation = useMapStore((state) => state.userLocation);
-  const defaultLocation = useMapStore((state) => state.defaultLocation);
+  const distanceStr = useDistanceStr(location);
 
-  const currentLat = userLocation?.lat ?? defaultLocation.lat;
-  const currentLng = userLocation?.lng ?? defaultLocation.lng;
   return (
     <div className="border p-4 rounded-lg bg-card flex flex-col min-h-[270px]">
       <div className="relative min-h-[100px]">
@@ -47,14 +43,7 @@ export const OtherTaskItem: React.FC<IExtendedITaskProps> = ({
           <TaskCategoryList categories={category} />
           <div className="flex-shrink-0">
             <span className="text-sm font-semibold text-text-gray whitespace-nowrap">
-              {location?.lat != null && location?.lng != null
-                ? getDistanceStr(
-                    currentLat,
-                    currentLng,
-                    location.lat,
-                    location.lng
-                  )
-                : '-- km'}
+              {distanceStr}
             </span>
           </div>
         </div>
@@ -66,7 +55,6 @@ export const OtherTaskItem: React.FC<IExtendedITaskProps> = ({
           category={category}
           isHost={Boolean(isHost)}
           taskStatus={status}
-          className="min-w-[114px] max-w-[130px] w-full"
         />
       </div>
     </div>

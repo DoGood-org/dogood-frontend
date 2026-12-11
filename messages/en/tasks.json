@@ -43,6 +43,22 @@
       "confirm": "Confirm"
     }
   },
+    "closeTaskModal": {
+      "title": "Close this task?",
+      "message": "The task will be closed and participants will be notified. This cannot be undone.",
+      "buttons": {
+      "cancel": "Cancel",
+      "confirm": "Close task"
+      }
+    },
+    "deleteTaskPopover": {
+      "ariaLabel": "Delete task",
+      "title": "Delete this task?",
+      "buttons": {
+        "cancel": "Cancel",
+        "confirm": "Delete"
+     }
+    },
     "createTask": {
     "title": "Create your next task",
     "step": "Step",
@@ -54,10 +70,12 @@
     "buttons": {
         "confirm": "Confirm",
         "preview": "Preview",
+        "cancel": "Cancel",
         "next": "Next step",
         "edit": "Edit",
         "back": "Go back",
-        "uploadPicture": "Upload picture"
+        "uploadPicture": "Upload picture",
+        "saving": "Saving..."
       },
       "stepTitles": {
         "addPicture": "Add picture"
