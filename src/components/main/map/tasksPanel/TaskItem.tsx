@@ -1,72 +1,62 @@
 'use client';
-import { Button } from '@/components/ui/Button';
-import { useTranslations } from 'next-intl';
+
 import { JSX } from 'react';
-import { TaskCategoryIconsList } from '@/components/main/map/tasksPanel/TaskCategoryIconList';
-import { useTaskStore } from '@/zustand/stores/taskStore';
 import { IExtendedITaskProps } from '@/types/tasks.type';
-import { GpsIcon } from '@/components/icons/GPSicon';
-import { ButtonMap } from '@/components/main/map/ButtonMap';
 import { useMapStore } from '@/zustand/stores/mapStore';
 import { useRouter } from 'next/navigation';
+import { TaskActionButtons } from '@/components/tasks/taskPage/ButtonGroup/TaskActionButtons';
+import { IconButtonGroup } from '@/components/tasks/taskPage/ButtonGroup/IconButtonGroup';
+import { authStore } from '@/zustand/stores/authStore';
+
+type TaskItemProps = IExtendedITaskProps & { mapOnMain?: boolean };
 
 export const TaskItem = ({
   id,
   title,
-  subtitle,
+  description,
   category,
-  isSelected,
-  distance,
-}: IExtendedITaskProps): JSX.Element => {
-  const t = useTranslations('map');
-  const { joinTask, setHighlightedTaskId } = useTaskStore();
+  location,
+  status,
+  isHost,
+  mapOnMain = true,
+}: TaskItemProps): JSX.Element => {
   const { setActivePanel } = useMapStore();
+  const isLoggedIn = authStore((s) => s.isLoggedIn);
+
   const router = useRouter();
+
   return (
     <div
-      className="min-h-[200px] relative w-full py-6"
+      className="relative w-full py-6"
       onClick={() => {
-        router.push(`/tasks/${id}`);
+        router.push(`/tasks/${id}${mapOnMain ? '' : '?from=profile'}`);
         setActivePanel(null);
       }}
     >
-      <h3 className="text-base underline lg:text-xl font-normal mb-3">
+      <h3 className="text-base underline line-clamp-1 lg:text-reg font-normal mb-3 cursor-pointer">
         {title}
       </h3>
-      <h4 className="text-base mb-5 md:mb-3 lg:mb-5">{subtitle}</h4>
-      <div className="flex justify-between items-center mb-5 md:mb-3 lg:mb-5">
-        <TaskCategoryIconsList categories={category} />
-        {distance}
+      <h4 className="text-base line-clamp-1 mb-5 md:mb-3 lg:mb-5">
+        {description}
+      </h4>
+      <div className="relative">
+        <IconButtonGroup
+          categories={category}
+          showDivider={false}
+          location={location}
+          showFavorite={isLoggedIn}
+          taskId={id}
+          onAfterMapClick={() => setActivePanel(null)}
+        />
       </div>
-      <div className="flex justify-between mb-6">
-        <Button variant="primary" size="lg" className="text-[14px] w-[156px]">
-          {t('donateBtn')}
-        </Button>
-        <Button
-          variant="secondary"
-          size="lg"
-          onClick={() => {
-            joinTask(id);
-          }}
-          className={`bg-card text-[14px] w-[82px] px-3 ${isSelected ? 'clickedBtn' : ''}`}
-        >
-          {isSelected ? (
-            <span>{t('joined')}</span>
-          ) : (
-            <span>{t('joinBtn')}</span>
-          )}
-        </Button>
+      <div className="flex w-full justify-center mb-6">
+        <TaskActionButtons
+          taskId={id}
+          category={category}
+          isHost={isHost ?? false}
+          taskStatus={status}
+        />
       </div>
-      <ButtonMap
-        className="absolute top-0 right-0 z-10 m-0"
-        aria-label={t('showOnMap')}
-        onClickHandler={() => {
-          setHighlightedTaskId(id);
-          setActivePanel(null);
-        }}
-      >
-        <GpsIcon className=" w-6 h-6" />
-      </ButtonMap>
       <div className="w-full bg-[#999999] h-[1px]" />
     </div>
   );

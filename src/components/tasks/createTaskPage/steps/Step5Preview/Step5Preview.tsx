@@ -54,12 +54,18 @@ export const Step5Preview = (): JSX.Element => {
         title={t('preview')}
         titleClassName="text-lg mb-8 pl-0"
       />
-      <Task task={currentTask} showEditButton={false} />
+      <Task
+        task={currentTask}
+        showEditButton={false}
+        isHost={false}
+        isPreview
+      />
       <IconButtonGroup
         categories={currentTask.category}
         location={currentTask.location ?? null}
         taskId={currentTask.id}
-        distance={currentTask.distance}
+        title={currentTask.locationName || currentTask.title}
+        isPreview
       />
       <div className="mt-8 flex justify-end">
         <BackNextButtons showBack={true} />

@@ -36,16 +36,13 @@ export interface OrganizationFromBack {
 }
 
 export interface ITask {
+  id: string;
   title: string;
-  subtitle: string;
   icon?: ReactElement;
   category: TaskCategoryEnum[];
   description: string;
   location?: { lat: number; lng: number } | null;
-  distance: string;
-  lat: number;
-  lng: number;
-  id: string;
+  createdAt?: string;
 }
 
 export enum TaskStatus {
@@ -71,6 +68,7 @@ export interface ITaskDetails extends ITask {
   host?: TaskHost;
   relatedTasks?: ITask[];
   amount: number;
+  currentAmount?: number;
   currency?: 'USD' | 'EUR';
   joinedUsers?: { id: string; name: string }[];
 }
@@ -80,4 +78,12 @@ export interface IExtendedITaskProps extends ITaskDetails {
   isSelected?: boolean;
   isFavorite?: boolean;
   isHost?: boolean;
+}
+
+export interface ISearchTasksPayload {
+  title?: string;
+  categories?: string[];
+  locationName?: string;
+  location?: { lat: number; lng: number };
+  radiusKm?: number;
 }

@@ -22,10 +22,9 @@ export const ButtonOpenTasks = ({
 
   return (
     <button
-      id="tasksButton"
       type="button"
       onClick={clickHandler}
-      className={`transition items-center justify-center border-0 rounded-none cursor-pointer  ${className}`}
+      className={`transition items-center justify-center border-0 rounded-none cursor-pointer ${className}`}
     >
       <div className=" h-full">
         <div className="w-full h-full flex items-center justify-center">
@@ -43,9 +42,7 @@ export const ButtonOpenTasks = ({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.2, ease: 'easeInOut' }}
-                >
-                  Tasks
-                </motion.p>
+                ></motion.p>
               )}
             </AnimatePresence>
 

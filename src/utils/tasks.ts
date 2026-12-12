@@ -25,3 +25,19 @@ export const parseDescription = (
     })
     .filter(Boolean) as (string | string[])[];
 };
+
+export const getDonationPercentage = (
+  collected: number | null | undefined,
+  goal: number | null | undefined
+): number => {
+  if (!goal || goal <= 0) return 0;
+
+  return Math.min(Math.round(((collected ?? 0) / goal) * 100), 100);
+};
+
+export const formatMoney = (value: number, currency = 'USD'): string =>
+  new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency,
+    maximumFractionDigits: 0,
+  }).format(value);

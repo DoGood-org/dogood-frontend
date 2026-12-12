@@ -2,7 +2,7 @@
 
 import SvgPlus from '@/components/icons/Plus';
 import { SvgMinus } from '@/components/icons/SvgMinus';
-import { ButtonMap } from '@/components/main/map/ButtonMap';
+import { ButtonMap } from '@/components/main/map/controls/ButtonMap';
 import { JSX } from 'react';
 import { useMap } from 'react-leaflet';
 
@@ -28,10 +28,10 @@ export const CustomControlZoom = (): JSX.Element => {
       }}
     >
       <ButtonMap onClickHandler={handleZoomIn}>
-        <SvgPlus className="w-6 h-6 text-[var(--map-btn-icon)]" />
+        <SvgPlus className="w-6 h-6" />
       </ButtonMap>
       <ButtonMap onClickHandler={handleZoomOut}>
-        <SvgMinus className="w-6 h-6 text-[var(--map-btn-icon)]" />
+        <SvgMinus className="w-6 h-6" />
       </ButtonMap>
     </div>
   );

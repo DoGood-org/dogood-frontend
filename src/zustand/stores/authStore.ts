@@ -10,6 +10,8 @@ import {
   ICurrentUserResponse,
 } from '@/zustand/services/authService';
 
+import { isAxiosError } from 'axios';
+
 type Status =
   | 'idle'
   | 'loading'
@@ -180,6 +182,14 @@ export const authStore = create<TAuthState>()(
           error: null,
         });
 
+        const clearUser = (): void => {
+          set({
+            status: 'idle',
+            isLoggedIn: false,
+            isEmailVerified: false,
+            user: null,
+          });
+        };
         try {
           const res = await service.currentUser();
 
@@ -195,23 +205,19 @@ export const authStore = create<TAuthState>()(
             return res;
           }
 
-          set({
-            status: 'idle',
-            isLoggedIn: false,
-            isEmailVerified: false,
-            user: null,
-          });
-
+          clearUser();
           return null;
         } catch (e) {
           console.error('[store.currentUser] threw:', e);
 
-          set({
-            status: 'idle',
-            isLoggedIn: false,
-            isEmailVerified: false,
-            user: null,
-          });
+          const status = isAxiosError(e) ? e.response?.status : undefined;
+          const isAuthFailure = status === 401 || status === 403;
+
+          if (isAuthFailure) {
+            clearUser();
+          } else {
+            set({ status: get().user ? 'authorized' : 'idle' });
+          }
 
           return null;
         }

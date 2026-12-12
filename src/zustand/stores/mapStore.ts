@@ -7,11 +7,14 @@ import { initializeMapIcons } from '@/lib/mapUtils';
 import {
   EnumMapLayers,
   LeafletType,
+  MapIcon,
   MarkerCategoryEnum,
   TCustomMarker,
 } from '@/types/mapType';
 import { LatLngLiteral, Map as LeafletMap } from 'leaflet';
 import { IExtendedITaskProps } from '@/types/tasks.type';
+
+let geoRequestInFlight: Promise<void> | null = null;
 
 export interface IReactLeafletModule {
   MapContainer: React.FC<any>;
@@ -35,7 +38,6 @@ type TMapState = {
   leafletComponents: IReactLeafletModule | null;
   mapInstances: Record<'main' | 'user', LeafletMap | null>;
   setMapInstance: (key: 'main' | 'user', map: LeafletMap) => void;
-  mapIcons: Record<MarkerCategoryEnum, L.Icon | null>;
 
   defaultLayers: {
     [key in EnumMapLayers]: {
@@ -65,8 +67,12 @@ type TMapState = {
 
   clickedCoords: LatLngLiteral | null;
   showOptionsMenu: boolean;
+  pendingFlyTo: LatLngLiteral | null;
+  skipGeoPrompt: boolean;
 
   activePanel: 'filters' | 'tasks' | null;
+  locationResolved: boolean;
+  mapIcons: Record<MarkerCategoryEnum, MapIcon | null>;
 };
 
 type TMapActions = {
@@ -88,16 +94,24 @@ type TMapActions = {
   toggleFullscreenMap: (fullscreen: boolean) => void;
 
   togglePanel: (panel: 'tasks' | 'filters') => void;
-  flyToCoords: (coords: LatLngLiteral, zoom?: number) => void;
-
+  flyToCoords: (
+    coords: LatLngLiteral,
+    zoom?: number,
+    mapKey?: 'main' | 'user',
+    onDone?: () => void
+  ) => boolean;
+  locateMe: (mapKey?: 'main' | 'user') => Promise<void>;
   setClickedCoords: (coords: LatLngLiteral | null) => void;
   setShowOptionsMenu: (visible: boolean) => void;
+  setPendingFlyTo: (coords: LatLngLiteral | null) => void;
+  setSkipGeoPrompt: (value: boolean) => void;
   closeOptionsMenu: () => void;
 
   addMarker: (loc: TCustomMarker) => void;
   removeMarker: (loc: TCustomMarker) => void;
   checkLocationPermission: () => void;
   requestGeolocation: (manualLoc?: LatLngLiteral) => Promise<void>;
+  setLocationResolved: (value: boolean) => void;
 };
 
 export type TMapProps = TMapState & TMapActions;
@@ -109,8 +123,9 @@ export const useMapStore = create<TMapState & TMapActions>()(
       activeLayer: EnumMapLayers.GoogleMaps,
       defaultLayers: [],
       fullscreenMap: false,
-      toggleFullscreenMap: () =>
-        set((state) => ({ fullscreenMap: !state.fullscreenMap })),
+      toggleFullscreenMap: (fullscreen: boolean): void => {
+        set({ fullscreenMap: fullscreen });
+      },
 
       layerDropIsOpen: false,
       mapInstances: {
@@ -136,7 +151,7 @@ export const useMapStore = create<TMapState & TMapActions>()(
         myPin: null,
         donation: null,
       },
-      defaultLocation: { lat: 48.8566, lng: 2.3522 }, // Default to Paris
+      defaultLocation: { lat: 39.1567, lng: -75.5243 },
       userLocation: null,
 
       selectedTask: null,
@@ -158,6 +173,9 @@ export const useMapStore = create<TMapState & TMapActions>()(
 
       clickedCoords: null,
       showOptionsMenu: false,
+      pendingFlyTo: null,
+      skipGeoPrompt: false,
+      locationResolved: false,
 
       // *Actions*//
 
@@ -218,28 +236,49 @@ export const useMapStore = create<TMapState & TMapActions>()(
           showGeolocationPopup: false,
           clickedCoords: null,
         }),
-      flyToCoords: (coords, zoom = 17): void => {
-        const map = get().mapInstances.main;
-        if (!map) return;
+      flyToCoords: (coords, zoom = 17, mapKey = 'main', onDone): boolean => {
+        const map = get().mapInstances[mapKey];
+
+        if (
+          !map ||
+          !map.getContainer()?.isConnected ||
+          !Number.isFinite(coords.lat) ||
+          !Number.isFinite(coords.lng)
+        ) {
+          return false;
+        }
 
         const isMobile = window.innerWidth < 768;
         const isTablet = window.innerWidth >= 768 && window.innerWidth < 1440;
-        const offsetY = isMobile ? 180 : isTablet ? 300 : 150;
+        const size = map.getSize();
+        const baseOffset = isMobile ? 180 : isTablet ? 300 : 150;
+        const offsetY = -Math.min(baseOffset, size.y * 0.25);
 
-        const onMoveEnd = (): void => {
-          map.panBy([0, offsetY]);
-          map.off('moveend', onMoveEnd); // cleanup
-        };
+        map.stop();
 
-        map.once('moveend', onMoveEnd);
+        map.once('moveend', () => {
+          map.once('moveend', () => onDone?.());
+          map.panBy([0, offsetY], { animate: true });
+        });
 
         map.flyTo(coords, zoom, {
           animate: true,
           duration: 1.5,
           easeLinearity: 0.5,
         });
+        return true;
       },
+      locateMe: async (mapKey = 'main'): Promise<void> => {
+        if (!get().hasAgreedToLocation) {
+          set({ showGeolocationPopup: true });
+          return;
+        }
+        await get().requestGeolocation();
+        const loc = get().userLocation;
+        if (!loc) return;
 
+        get().flyToCoords(loc, 15, mapKey);
+      },
       setLocationError: (error) => set({ locationError: error }),
       setCustomMarkers: (markers) => set({ customMarkers: markers }),
       setHasAgreedToLocation: (value): void => {
@@ -265,19 +304,7 @@ export const useMapStore = create<TMapState & TMapActions>()(
 
         setShowGeolocationPopup(false);
 
-        try {
-          await requestGeolocation();
-        } catch (err) {
-          console.error('Geolocation request failed:', err);
-        }
-
-        const error = get().locationError;
-        if (error) {
-          console.warn(
-            'User may need to enable location access manually in the browser.',
-            error
-          );
-        }
+        await requestGeolocation();
       },
       declineLocationSharing: (): void => {
         console.warn('User declined location sharing');
@@ -286,6 +313,7 @@ export const useMapStore = create<TMapState & TMapActions>()(
           showGeolocationPopup: false,
           userLocation: null,
           locationError: null,
+          locationResolved: true,
         });
       },
       addMarker: (loc): void => {
@@ -305,6 +333,9 @@ export const useMapStore = create<TMapState & TMapActions>()(
 
       setClickedCoords: (coords) => set({ clickedCoords: coords }),
       setShowOptionsMenu: (visible) => set({ showOptionsMenu: visible }),
+      setPendingFlyTo: (coords) => set({ pendingFlyTo: coords }),
+      setSkipGeoPrompt: (value) => set({ skipGeoPrompt: value }),
+      setLocationResolved: (value) => set({ locationResolved: value }),
 
       closeOptionsMenu: () =>
         set({
@@ -316,73 +347,70 @@ export const useMapStore = create<TMapState & TMapActions>()(
         if (typeof window === 'undefined') return;
         if (get().hasAgreedToLocation) {
           get().requestGeolocation();
-          console.info(
-            '[Zustand] User already agreed, requesting geolocation, dont bother with popup...'
-          );
         } else {
           set({ showGeolocationPopup: true });
-          console.warn('[Zustand] User has not agreed, showing popup...');
         }
       },
       requestGeolocation: async (manualLoc?: LatLngLiteral): Promise<void> => {
-        try {
-          const coords = await getGeolocationPromise();
-          // If we have coordinates from geolocation navigator, use them
-          if (coords) {
-            const userLocation = get().userLocation;
-            const alreadyUpToDate = userLocation
-              ? coordsMatch(userLocation, coords)
-              : false;
-            if (!alreadyUpToDate) {
-              set({
-                userLocation: coords,
-                locationError: null,
-                showGeolocationPopup: false,
-              });
-              console.info(
-                '[Zustand] User location set from navigator:',
-                coords
-              );
-            } else {
-              console.info('[Zustand] Skipping update — same coordinates');
+        if (manualLoc) {
+          set({
+            userLocation: manualLoc,
+            locationError: null,
+            showGeolocationPopup: false,
+            locationResolved: true,
+          });
+          return;
+        }
+
+        if (geoRequestInFlight) return geoRequestInFlight;
+
+        geoRequestInFlight = (async (): Promise<void> => {
+          try {
+            const coords = await getGeolocationPromise();
+
+            if (!coords) {
+              throw new Error('Geolocation returned empty coordinates');
             }
-            return;
-          }
 
-          // If manual location is provided, use it
-
-          if (manualLoc) {
             set({
-              userLocation: manualLoc,
+              userLocation: {
+                lat: coords.lat,
+                lng: coords.lng,
+              },
               locationError: null,
               showGeolocationPopup: false,
+              locationResolved: true,
             });
-            console.info('[Zustand] Manual location set:', manualLoc);
-            return;
+          } catch (error) {
+            const code = (error as GeolocationPositionError)?.code;
+
+            if (code === 1) {
+              set({
+                hasAgreedToLocation: false,
+                showGeolocationPopup: false,
+                locationError: 'Location permission denied in browser settings',
+                userLocation: null,
+                locationResolved: true,
+              });
+              return;
+            }
+
+            set({
+              locationError:
+                error instanceof Error
+                  ? error.message
+                  : 'Failed to retrieve geolocation',
+              showGeolocationPopup: false,
+              userLocation: null,
+              locationResolved: true,
+            });
+          } finally {
+            geoRequestInFlight = null;
           }
+        })();
 
-          // No navigator location and no manual fallback
-          console.warn(
-            '[Zustand] No coordinates from navigator or manual input'
-          );
-          set({
-            userLocation: null,
-            locationError: 'Failed to retrieve geolocation from navigator',
-            showGeolocationPopup: false,
-          });
-        } catch (error) {
-          console.warn('[Zustand] Geolocation access failed:', error);
-          set({
-            locationError:
-              typeof error === 'object' && error && 'message' in error
-                ? `${(error as { message: string }).message} — showing fallback pin`
-                : 'Failed to retrieve geolocation from all sources',
-            showGeolocationPopup: false,
-            userLocation: get().defaultLocation,
-          });
-        }
+        return geoRequestInFlight;
       },
-
       setActivePanel: (panel: 'tasks' | 'filters' | null): any =>
         set({ activePanel: panel }),
 

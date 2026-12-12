@@ -5,74 +5,118 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Location } from '@/components/icons';
 import { useTranslations } from 'next-intl';
-import { parseDescription, parseRequirements } from '@/utils/tasks';
-import { useMapStore } from '@/zustand/stores/mapStore';
+import {
+  parseDescription,
+  parseRequirements,
+  getDonationPercentage,
+} from '@/utils/tasks';
 import { LatLngLiteral } from 'leaflet';
-import { useAuth } from '@/hooks';
 import { Button } from '@/components/ui/Button';
 import EditButton from './ButtonGroup/EditButton';
 import { isDonationCategory } from '@/utils/isDonationCategory';
+import { useShowOnMap } from '@/hooks/useShowOnMap';
+import { useMemo, useState } from 'react';
+import { TaskMapModal } from './TaskMapModal';
+import { useRouter } from 'next/navigation';
+import DeleteButton from './ButtonGroup/DeleteButton';
+import { deleteTaskService } from '@/services/taskService';
+import { MiniMap } from './MiniMap';
 
 interface TaskDetailsProps {
   task: ITaskDetails;
+  isHost: boolean;
   showEditButton?: boolean;
+  isPreview?: boolean;
 }
 
 export const TaskDetails: React.FC<TaskDetailsProps> = ({
   task,
+  isHost,
   showEditButton = true,
+  isPreview = false,
 }) => {
   const t = useTranslations('tasks');
-  const { user } = useAuth();
-  const flyToCoords = useMapStore((s) => s.flyToCoords);
 
-  const hasCoords = task.lat != null && task.lng != null;
+  const router = useRouter();
 
-  const taskCoords: LatLngLiteral | null = hasCoords
-    ? { lat: task.lat as number, lng: task.lng as number }
-    : null;
+  const [isMapOpen, setIsMapOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
+  const lat = task.location?.lat;
+  const lng = task.location?.lng;
+
+  const taskCoords = useMemo<LatLngLiteral | null>(
+    () => (lat != null && lng != null ? { lat, lng } : null),
+    [lat, lng]
+  );
+  const showOnMap = useShowOnMap(task.id, taskCoords ?? undefined);
   const handleShowOnMap = (): void => {
-    if (taskCoords) {
-      flyToCoords(taskCoords, 17);
+    if (isPreview) {
+      setIsMapOpen(true);
+      return;
     }
+
+    showOnMap();
   };
 
   const { host } = task;
 
-  const isUser = host?.type === 'USER';
-  const hostData = isUser ? host?.user : host?.organization;
+  const organization = host?.type === 'USER' ? null : host?.organization;
 
-  const organizerName = hostData?.name || '';
-  const avatarSrc = hostData?.avatar || '/task/no-image.png';
+  const organizerName = organization?.name || '';
+  const avatarSrc = organization?.avatar || '/task/no-image.png';
+  const organizerLink = `/organization/${organization?.id ?? ''}`;
 
-  const organizerLink = isUser
-    ? `/users/${host?.user?.id || ''}`
-    : `/organizations/${host?.organization?.id || ''}`;
-
-  const hostId = isUser ? host?.user?.id : host?.organization?.id;
-  const isHost =
-    !!user && hostId !== undefined && String(user.id) === String(hostId);
   const parsedRequirements = parseRequirements(task.requirements);
   const parsedDescription = parseDescription(task.description);
 
+  const handleDelete = async (): Promise<void> => {
+    setIsDeleting(true);
+    try {
+      const result = await deleteTaskService(task.id);
+
+      if (!result.ok) {
+        throw new Error('Delete failed');
+      }
+
+      router.push('/');
+      router.refresh();
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
   const handleEdit = (): void => {
-    console.log('Editing task now!');
+    router.push(`/tasks?edit=${task.id}`);
   };
 
   const isDonationTask = isDonationCategory(task.category);
 
+  const goal = task.amount ?? 0;
+  const collected = task.currentAmount ?? 0;
+  const donationPercentage = getDonationPercentage(collected, goal);
+
   return (
     <section className="w-full max-w-[353px] md:max-w-[648px] lg:max-w-[800px]">
-      <div className="flex flex-wrap md:flex-nowrap items-baseline">
-        <h1 className="w-full max-w-[500px] text-lg mb-2 md:mb-5 mr-5 break-words">
+      <div className="flex flex-wrap gap-12 mb-2 md:flex-nowrap md:items-baseline md:mb-5">
+        <h1
+          className={`min-w-0 w-full md:w-auto text-lg break-words ${
+            isPreview ? 'lg:max-w-[calc(100%-200px)]' : ''
+          }`}
+        >
           {task.title}
         </h1>
-        <div className="ml-auto mr-11 md:ml-0">
+
+        <div className="flex items-center gap-10 shrink-0 ml-auto md:ml-0">
           <EditButton
             onClick={handleEdit}
             isHost={isHost}
             show={showEditButton}
+          />
+          <DeleteButton
+            isHost={isHost}
+            onConfirm={handleDelete}
+            isLoading={isDeleting}
           />
         </div>
       </div>
@@ -80,16 +124,8 @@ export const TaskDetails: React.FC<TaskDetailsProps> = ({
         {t('taskDetails.details')}:
       </h3>
       <div className="flex gap-3 mb-5 w-full">
-        {/* !!!!add mini map !!!!*/}
-        <div className="w-[80px] h-[80px]">
-          <Image
-            src="https://res.cloudinary.com/dyamzitdn/image/upload/v1773335960/image_wkerwn.jpg"
-            alt="Avatar"
-            width={80}
-            height={80}
-            className="object-cover"
-          />
-        </div>
+        {/* mini map */}
+        {taskCoords && <MiniMap coords={taskCoords} />}
 
         <div className="flex flex-col">
           <div className="flex items-start md:gap-7 lg:gap-5 ">
@@ -99,7 +135,7 @@ export const TaskDetails: React.FC<TaskDetailsProps> = ({
               </span>{' '}
               {task.locationName}
             </p>
-            {hasCoords && (
+            {taskCoords && (
               <Button
                 type="button"
                 variant="iconOnly"
@@ -113,25 +149,26 @@ export const TaskDetails: React.FC<TaskDetailsProps> = ({
               </Button>
             )}
           </div>
-
-          <ul className="flex gap-3 items-center">
-            <li>
-              <Image
-                src={avatarSrc}
-                alt="Task image"
-                width={48}
-                height={48}
-                className="w-[48px] h-[48px] rounded-full object-cover"
-              />
-            </li>
-            <li>
-              <Link href={organizerLink} className="flex items-center gap-1">
-                <span className="cursor-pointer underline text-base hover:text-btn-hover">
-                  {t('taskDetails.organizedBy')} {organizerName}
-                </span>
-              </Link>
-            </li>
-          </ul>
+          {organization && (
+            <ul className="flex gap-3 items-center">
+              <li>
+                <Image
+                  src={avatarSrc}
+                  alt="Task image"
+                  width={48}
+                  height={48}
+                  className="w-[48px] h-[48px] rounded-full object-cover"
+                />
+              </li>
+              <li>
+                <Link href={organizerLink} className="flex items-center gap-1">
+                  <span className="cursor-pointer underline text-base hover:text-btn-hover">
+                    {t('taskDetails.organizedBy')} {organizerName}
+                  </span>
+                </Link>
+              </li>
+            </ul>
+          )}
         </div>
       </div>
 
@@ -160,14 +197,9 @@ export const TaskDetails: React.FC<TaskDetailsProps> = ({
         <h3 className="text-[20px] leading-[20px] mb-2">
           {t('taskDetails.howYouCanHelp')}:
         </h3>
-        {isDonationTask && task.amount && (
+        {isDonationTask && (
           <div className="mb-3">
-            <h4 className="text-base font-medium mb-2">
-              {t('taskDetails.donationNeeds')}:
-            </h4>
-            <span className="block text-base mb-2">
-              {(task.amount ?? 0).toLocaleString()} {task.currency ?? 'USD'}
-            </span>
+            <p className="text-base">{donationPercentage}%</p>
           </div>
         )}
         {parsedRequirements.length > 0 && (
@@ -185,6 +217,13 @@ export const TaskDetails: React.FC<TaskDetailsProps> = ({
           </>
         )}
       </div>
+      {isPreview && isMapOpen && taskCoords && (
+        <TaskMapModal
+          coords={taskCoords}
+          title={task.locationName || task.title}
+          onClose={() => setIsMapOpen(false)}
+        />
+      )}
     </section>
   );
 };

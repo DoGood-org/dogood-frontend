@@ -75,6 +75,7 @@
   --color-animal: var(--animal);
   --color-nature: var(--nature);
   --color-food: var(--food);
+  --color-favorite: var(--favorite);
   --color-map-btn: var(--map-btn-bg);
   --color-map-btn-icon: var(--map-btn-icon);
   --color-news-item-hover: var(--btn-hover);
@@ -198,8 +199,9 @@
   --star-empty: #747474;
   --medicine: #1f5eff;
   --animal: #ff7d57;
-  --nature: #4caf50;
+  --nature: #00c1ac;
   --food: #e4a23c;
+  --favorite: #01425c;
 
   /* --radius: 0.625rem; */
   --radius: 12px;
@@ -895,6 +897,22 @@ html body[data-scroll-locked]:has([role='dialog']) {
   padding: 10px;
   border-radius: var(--radius-lg);
 }
+
+.leaflet-popup-tip {
+  background-color: var(--card);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* map: tiles (prevent Tailwind Preflight from breaking tile sizing) */
+.leaflet-container img.leaflet-tile {
+  max-width: none;
+  max-height: none;
+}
+/* map: dark theme background (hides gaps between tiles) */
+.dark .leaflet-container {
+  background: #1a1a1a;
+}
+
 @keyframes orbit {
   0% {
     transform: rotate(0deg);
