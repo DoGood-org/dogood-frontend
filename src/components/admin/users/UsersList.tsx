@@ -1,18 +1,19 @@
+// app/admin/users/UsersList.tsx
 'use client';
 
 import { Filter } from '@/components/icons';
 import { SearchFilter } from '@/components/supportPage/SearchFilter';
 import { ActiveFiltersBar } from '@/components/ui/ActiveFiltersBar';
 import { FilterPanel } from '@/components/ui/FilterPanel';
+import { Slider } from '@/components/ui/Slider';
 import { useMediaQuery } from '@/hooks';
 import { FilterConfig, FilterValues, UsersListProps } from '@/types/admin';
-import { applyUsersFilters } from '@/utils/filterUsers';
 import { getUserRoleOptions } from '@/utils/getUserRoleOptions';
 import { getUserStatusOptions } from '@/utils/getUserStatusOptions';
 import { useTranslations } from 'next-intl';
-import React, { useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import React, { useCallback, useState } from 'react';
 import { OrgNoFound } from '../organizations/OrgNoFound';
-import { Slider } from '@/components/ui/Slider';
 import { UserItemMob } from './UserItemMob';
 import { UserItemDesk } from './UserItemDesk';
 import { format } from 'date-fns';
@@ -23,11 +24,30 @@ export const UsersList = ({
 }: UsersListProps): React.JSX.Element => {
   const t = useTranslations('adminUsers');
   const isMobile = useMediaQuery('(max-width: 767px)');
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
-  const [filters, setFilters] = useState<FilterValues>({});
-  const [resetKey, setResetKey] = useState(0);
-  const [searchQuery, setSearchQuery] = useState<string>('');
   const [isFilterPanelOpen, setIsFilterPanelOpen] = useState<boolean>(false);
+  const [resetKey, setResetKey] = useState(0);
+
+  // URL is the single source of truth — same values the server used
+  const searchQuery = searchParams.get('name') ?? '';
+  const urlRole = searchParams.get('role') ?? '';
+  const urlStatus = searchParams.get('status') ?? '';
+
+  const updateQuery = useCallback(
+    (patch: Record<string, string | undefined>) => {
+      const params = new URLSearchParams(searchParams.toString());
+      Object.entries(patch).forEach(([k, v]) => {
+        if (v === undefined || v === '') params.delete(k);
+        else params.set(k, v);
+      });
+      params.set('page', '1');
+      router.push(`?${params.toString()}`, { scroll: false });
+    },
+    [router, searchParams]
+  );
+
   const filterConfig: FilterConfig[] = [
     {
       type: 'select',
@@ -52,53 +72,50 @@ export const UsersList = ({
       className: 'w-22.5 md:w-22 md:text-xs lg:w-40',
     },
   ];
-  const filteredUsers = applyUsersFilters(users, filters, searchQuery);
 
   const handleSearch = (query: string): void => {
-    setSearchQuery(query);
+    updateQuery({ name: query });
   };
+
   const handleFilterChange = (newFilters: FilterValues): void => {
-    setFilters(newFilters);
+    updateQuery({
+      role: (newFilters.role as string) || undefined,
+      status: (newFilters.status as string) || undefined,
+      registeredFrom:
+        newFilters.date instanceof Date
+          ? newFilters.date.toISOString()
+          : undefined,
+    });
   };
 
   const handleResetFilters = (): void => {
-    setFilters({});
-    setSearchQuery('');
+    router.push('?', { scroll: false });
     setResetKey((prev) => prev + 1);
   };
 
-  const formatFilterLabel = (
-    key: keyof FilterValues,
-    value: unknown
-  ): string => {
-    if (key === 'date' && value instanceof Date) {
-      return format(value, 'dd MMM');
+  const formatFilterLabel = (key: string, value: unknown): string => {
+    if (key === 'registeredFrom' && typeof value === 'string') {
+      return format(new Date(value), 'dd MMM');
     }
     return String(value);
   };
 
-  const activeFilters = (
-    Object.entries(filters) as [keyof FilterValues, unknown][]
-  )
-    .filter(([, value]) => {
-      if (value == null) return false;
-      if (typeof value === 'string') return value.trim().length > 0;
-      if (typeof value === 'object' && 'from' in (value as object)) {
-        return Boolean((value as { from?: Date }).from);
-      }
-      return true;
-    })
-    .map(([key, value]) => formatFilterLabel(key, value));
+  const activeFilters: string[] = [];
+  if (searchQuery) activeFilters.push(searchQuery);
+  if (urlRole) activeFilters.push(formatFilterLabel('role', urlRole));
+  if (urlStatus) activeFilters.push(formatFilterLabel('status', urlStatus));
+  const urlFrom = searchParams.get('registeredFrom');
+  if (urlFrom) activeFilters.push(formatFilterLabel('registeredFrom', urlFrom));
 
   const handleRemoveFilter = (label: string): void => {
-    const newFilters = { ...filters };
-    const keyToRemove = (
-      Object.keys(newFilters) as (keyof FilterValues)[]
-    ).find((k) => formatFilterLabel(k, newFilters[k]) === label);
-
-    if (keyToRemove) {
-      delete newFilters[keyToRemove];
-      setFilters(newFilters);
+    if (label === searchQuery) return updateQuery({ name: undefined });
+    if (label === urlRole) return updateQuery({ role: undefined });
+    if (label === urlStatus) return updateQuery({ status: undefined });
+    if (urlFrom && label === formatFilterLabel('registeredFrom', urlFrom)) {
+      return updateQuery({
+        registeredFrom: undefined,
+        registeredTo: undefined,
+      });
     }
   };
 
@@ -126,12 +143,13 @@ export const UsersList = ({
               labelClassName="md:w-[304px] lg:w-[501px]"
             />
           </div>
-          <div className=" flex w-full">
+          <div className="flex w-full">
             {(isFilterPanelOpen || !isMobile) && (
               <FilterPanel
                 config={filterConfig}
                 onFilterChange={handleFilterChange}
                 key={resetKey}
+                initialValues={{ role: urlRole, status: urlStatus }}
                 className="md:gap-2"
               />
             )}
@@ -143,11 +161,12 @@ export const UsersList = ({
           onRemoveFilter={handleRemoveFilter}
         />
       </div>
-      {filteredUsers.length === 0 ? (
+
+      {users.length === 0 ? (
         <OrgNoFound />
       ) : isMobile ? (
         <ul className="flex flex-col gap-2">
-          {filteredUsers.map((user) => (
+          {users.map((user) => (
             <li key={user.id}>
               <UserItemMob user={user} searchQuery={searchQuery} />
             </li>
@@ -158,8 +177,8 @@ export const UsersList = ({
           containerClassName="lg:max-w-[1018px]"
           itemClassName="p-0 w-full"
           listClassName="gap-6 w-full"
-          showPagination={true}
-          items={filteredUsers}
+          showPagination={false}
+          items={users}
           itemsPerSlide={itemsPerSlide}
           renderItem={(user) => (
             <UserItemDesk key={user.id} user={user} searchQuery={searchQuery} />

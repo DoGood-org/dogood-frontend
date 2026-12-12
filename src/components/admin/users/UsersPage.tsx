@@ -4,10 +4,42 @@ import { AdminTabs } from '@/components/admin/navigation/AdminTabs';
 import { IAdminUser } from '@/types/admin';
 import { UsersList } from './UsersList';
 import { getServerAllUsers } from '@/lib/server/getUsers';
+import { UsersPagination } from './UsersPagination';
 
-export const UsersPage = async (): Promise<JSX.Element> => {
-  const data = await getServerAllUsers();
+export interface UsersPageProps {
+  searchParams: {
+    page?: string;
+    limit?: string;
+    name?: string;
+    role?: string;
+    status?: string;
+    registeredFrom?: string;
+    registeredTo?: string;
+    sort?: string;
+    sortDirection?: string;
+  };
+}
+
+export const UsersPage = async ({
+  searchParams: sp,
+}: UsersPageProps): Promise<JSX.Element> => {
+  const page = Math.max(1, Number(sp.page) || 1);
+  const limit = Number(sp.limit) || 20;
+
+  const data = await getServerAllUsers({
+    page,
+    limit,
+    name: sp.name,
+    role: sp.role,
+    status: sp.status,
+    registeredFrom: sp.registeredFrom,
+    registeredTo: sp.registeredTo,
+    sort: sp.sort as 'name' | 'email' | 'role' | 'createdAt' | undefined,
+    sortDirection: sp.sortDirection as 'asc' | 'desc' | undefined,
+  });
+
   const users: IAdminUser[] = data?.data?.users ?? [];
+  const pagination = data?.pagination;
 
   return (
     <Section
@@ -16,6 +48,7 @@ export const UsersPage = async (): Promise<JSX.Element> => {
     >
       <AdminTabs />
       <UsersList users={users} />
+      {pagination && <UsersPagination pagination={pagination} />}
     </Section>
   );
 };

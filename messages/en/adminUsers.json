@@ -34,5 +34,8 @@
   "permanent": "Permanent",
   "days": "D",
   "weeks": "W",
-  "months": "M"
+  "months": "M",
+  "itemsPerPage": "Items per page",
+  "previousPage": "Previous page",
+  "nextPage": "Next page"
 }

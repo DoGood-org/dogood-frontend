@@ -198,17 +198,41 @@ export interface IAdminUser {
   name: string;
   email: string;
   role: string;
-  avatar: string;
+  avatar: string | null;
   createdAt: string;
 }
+
+export interface IPagination {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+}
+
 export interface UsersListProps {
   users: IAdminUser[];
   itemsPerSlide?: number;
 }
+
 export interface IGetAllUsersResponse {
   status: string;
   code: string;
   data: {
     users: IAdminUser[];
   };
+  pagination: IPagination;
+}
+
+export interface UsersQueryParams {
+  page?: number;
+  limit?: number;
+  name?: string;
+  role?: string;
+  status?: string;
+  registeredFrom?: string;
+  registeredTo?: string;
+  sort?: 'name' | 'email' | 'role' | 'createdAt';
+  sortDirection?: 'asc' | 'desc';
 }
