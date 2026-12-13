@@ -76,6 +76,7 @@ export const TaskMapModal: React.FC<TaskMapModalProps> = ({
       onClose={onClose}
       wrapperClassName="max-w-full md:max-w-[560px] lg:max-w-[900px] overflow-hidden"
       backdropClassName="bg-black/60 backdrop-blur-sm"
+      ignoreSelectors={['.upper-modal']}
     >
       <ModalCloseButton
         onClick={onClose}

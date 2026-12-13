@@ -12,6 +12,7 @@ import { isDonationCategory } from '@/utils/isDonationCategory';
 import { useRouter } from 'next/navigation';
 import { authStore } from '@/zustand/stores/authStore';
 import { useAuthModalStore } from '@/zustand/stores/authModalStore';
+import { JoinRequestModal } from '../JoinRequestModal';
 
 interface TaskActionButtonsProps {
   taskId: string;
@@ -45,7 +46,13 @@ export const TaskActionButtons = ({
     closeMenu: closeModal,
   } = useMenuToggle();
 
-  const handleJoinToggle = (e: React.MouseEvent): void => {
+  const {
+    isOpen: isJoinModalOpen,
+    openMenu: openJoinModal,
+    closeMenu: closeJoinModal,
+  } = useMenuToggle();
+
+  const handleJoinToggle = async (e: React.MouseEvent): Promise<void> => {
     e.stopPropagation();
 
     if (!isLoggedIn) {
@@ -53,8 +60,17 @@ export const TaskActionButtons = ({
       return;
     }
 
-    if (isJoined) leaveTask(taskId);
-    else joinTask(taskId);
+    if (isJoined) {
+      leaveTask(taskId);
+      return;
+    }
+
+    try {
+      await joinTask(taskId);
+      openJoinModal();
+    } catch {
+      // TODO: показати помилку, модалку не відкривати
+    }
   };
 
   const isDonation = isDonationCategory(category);
@@ -66,7 +82,10 @@ export const TaskActionButtons = ({
   }
 
   return (
-    <div className="flex w-full justify-between gap-2 mt-4">
+    <div
+      className="flex w-full justify-between gap-2 mt-4"
+      onClick={(e) => e.stopPropagation()}
+    >
       {isDonation ? (
         <Button
           variant="primary"
@@ -99,8 +118,10 @@ export const TaskActionButtons = ({
         {t('seeMoreBtn')}
       </Button>
 
-      {isDonation && (
+      {isDonation ? (
         <DonationModal isOpen={isModalOpen} onClose={closeModal} />
+      ) : (
+        <JoinRequestModal isOpen={isJoinModalOpen} onClose={closeJoinModal} />
       )}
     </div>
   );
