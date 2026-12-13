@@ -58,6 +58,12 @@
       "cancel": "Abbrechen",
       "confirm": "Löschen"
     }
+  },
+    "joinRequestModal": {
+    "message": "Deine Anfrage zur Teilnahme an der Aufgabe wurde an den Organisator gesendet.",
+    "buttons": {
+      "ok": "OK, verstanden"
+    }
   }, 
     "createTask": {
     "title": "Erstellen Sie Ihre nächste Aufgabe",

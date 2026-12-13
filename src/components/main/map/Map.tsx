@@ -277,10 +277,6 @@ export const Map: React.FC = (): JSX.Element => {
                   autoPanOnFocus={true}
                   riseOnHover={true}
                   riseOffset={100}
-                  eventHandlers={{
-                    click: () =>
-                      console.log('Marker clicked:', task.id, task.title),
-                  }}
                 >
                   <Popup
                     key={`popup-${task.id}`}

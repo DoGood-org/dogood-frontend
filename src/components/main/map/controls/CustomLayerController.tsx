@@ -35,7 +35,7 @@ export const CustomLayerController = ({
     e?: React.MouseEvent | React.KeyboardEvent
   ): void => {
     setActiveLayer(optionId as EnumMapLayers);
-    console.info(layerDropIsOpen, 'Layer dropdown is open');
+
     if (layerDropIsOpen && e && 'stopPropagation' in e) {
       e.stopPropagation();
     }

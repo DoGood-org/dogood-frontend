@@ -59,6 +59,12 @@
         "confirm": "Delete"
      }
     },
+      "joinRequestModal": {
+      "message": "A request to join the task has been sent to the task organizer.",
+      "buttons": {
+        "ok": "OK, got it"
+      }
+    },
     "createTask": {
     "title": "Create your next task",
     "step": "Step",
