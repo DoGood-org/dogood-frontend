@@ -4,14 +4,19 @@ import { FavoriteToggleButton } from '@/components/tasks/taskPage/ButtonGroup/Fa
 import { MapDotButton } from '@/components/tasks/taskPage/ButtonGroup/MapDotButton';
 import { TaskCategoryEnum } from '@/types/createTask.type';
 import { TaskCategoryList } from '@/components/tasks/createTaskPage/TaskCategoryList/TaskCategoryList';
-import { getDistanceStr } from '@/utils/taskTransform';
-import { useMapStore } from '@/zustand/stores/mapStore';
+import { useDistanceStr } from '@/hooks/useDistanceStr';
 
 interface IconButtonGroupProps {
   categories: TaskCategoryEnum[];
   location?: { lat: number; lng: number } | null;
   taskId?: string;
   distance?: string;
+  onAfterMapClick?: () => void;
+  showFavorite?: boolean;
+  showDivider?: boolean;
+  redirectToMap?: boolean;
+  title?: string;
+  isPreview?: boolean;
 }
 
 export const IconButtonGroup: React.FC<IconButtonGroupProps> = ({
@@ -19,31 +24,39 @@ export const IconButtonGroup: React.FC<IconButtonGroupProps> = ({
   location,
   taskId,
   distance: fallbackDistance,
+  onAfterMapClick,
+  showFavorite = true,
+  showDivider = true,
+  redirectToMap = false,
+  title,
+  isPreview = false,
 }) => {
-  const userLocation = useMapStore((state) => state.userLocation);
-  const defaultLocation = useMapStore((state) => state.defaultLocation);
-
   const lat = location?.lat;
   const lng = location?.lng;
 
-  const currentLat = userLocation?.lat ?? defaultLocation.lat;
-  const currentLng = userLocation?.lng ?? defaultLocation.lng;
-  const distanceStr =
-    lat != null && lng != null
-      ? getDistanceStr(currentLat, currentLng, lat, lng)
-      : fallbackDistance || '-- km';
+  const distanceStr = useDistanceStr(location, fallbackDistance || '-- km');
 
   return (
     <div className="relative flex items-center justify-between py-2 md:py-5">
-      <span className="absolute top-0 left-0 h-px w-full bg-text-gray"></span>
+      {showDivider && (
+        <span className="absolute top-0 left-0 h-px w-full bg-text-gray"></span>
+      )}
       <TaskCategoryList categories={categories} />
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center gap-2">
           {taskId && (
             <>
-              <FavoriteToggleButton taskId={taskId} />
-              {lat !== undefined && lng !== undefined && (
-                <MapDotButton lat={lat} lng={lng} taskId={taskId} />
+              {showFavorite && <FavoriteToggleButton taskId={taskId} />}
+              {lat != null && lng != null && (
+                <MapDotButton
+                  lat={lat}
+                  lng={lng}
+                  taskId={taskId}
+                  onAfterClick={onAfterMapClick}
+                  redirectToMap={redirectToMap}
+                  isPreview={isPreview}
+                  title={title}
+                />
               )}
             </>
           )}

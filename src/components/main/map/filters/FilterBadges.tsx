@@ -11,7 +11,7 @@ export const FilterBadges = (): JSX.Element | null => {
   );
   const currentDistanceFilter = useFilterStore((state) => state.distanceFilter);
   return (
-    <div className=" ">
+    <div>
       {currentCategoriesFilter && (
         <ul className="capitalize hidden lg:flex lg:flex-wrap lg:gap-x-6 lg:gap-y-2 lg:items-center lg:justify-start">
           {currentCategoriesFilter

@@ -13,8 +13,10 @@ interface TFilterState {
   searchIsActive: boolean;
   locationData: ILocationData | null;
   radius: number;
+  showFavorites: boolean;
 
   sortBy: 'distance' | 'title';
+  distanceUnit: 'km' | 'mi';
 }
 
 export interface ILocationData {
@@ -36,6 +38,8 @@ interface TFilterActions {
   setSearchActive: (active: boolean) => void;
   setLocationData: (data: ILocationData | null) => void;
   setRadius: (radius: number) => void;
+  setDistanceUnit: (unit: 'km' | 'mi') => void;
+  toggleShowFavorites: () => void;
 }
 type TFilterStore = TFilterState & TFilterActions;
 
@@ -50,14 +54,18 @@ const initialState: TFilterState = {
   searchIsActive: false,
   locationData: null,
   radius: 10,
+  distanceUnit: 'km',
+  showFavorites: false,
 };
 export const useFilterStore = create<TFilterStore>()(
   persist(
     (set) => ({
       ...initialState,
-      setCategories: (categories): any => set({ categories: categories }),
+      setCategories: (categories): void => {
+        set({ categories: categories });
+      },
 
-      toggleCategory: (category): any =>
+      toggleCategory: (category): void => {
         set((state) => {
           if (category === 'all') {
             return { choosenCategories: ['all'] as IExtendedCategoryFilter[] };
@@ -75,34 +83,55 @@ export const useFilterStore = create<TFilterStore>()(
             choosenCategories: updatedCategories as IExtendedCategoryFilter[],
             currentPage: 1,
           };
-        }),
+        });
+      },
+      toggleShowFavorites: (): void => {
+        set((state) => ({
+          showFavorites: !state.showFavorites,
+          currentPage: 1,
+        }));
+      },
 
-      setDistanceFilter: (distance): any => set({ distanceFilter: distance }),
+      setDistanceFilter: (distance): void => {
+        set({ distanceFilter: distance, currentPage: 1 });
+      },
 
-      removeDistanceFilter: (): any =>
-        set({ distanceFilter: null, currentPage: 1 }),
+      removeDistanceFilter: (): void => {
+        set({ distanceFilter: null, currentPage: 1 });
+      },
 
-      setSearchQuery: debounce((query): any => {
+      setSearchQuery: debounce((query: string): void => {
         set({
           searchQuery: query,
         });
       }, 300),
-      setSearchActive: (active): any =>
+      setSearchActive: (active): void => {
         set({
           searchIsActive: active,
           currentPage: 1,
-        }),
-      setSortBy: (sortBy): any => set({ sortBy }),
-      setCurrentPage: (page): any => set({ currentPage: page }),
-      setItemsPerPage: (items): any => set({ itemsPerPage: items }),
+        });
+      },
+      setSortBy: (sortBy): void => {
+        set({ sortBy });
+      },
+      setCurrentPage: (page): void => {
+        set({ currentPage: page });
+      },
+      setItemsPerPage: (items): void => {
+        set({ itemsPerPage: items });
+      },
 
-      resetFilters: (): any =>
+      resetFilters: (): void => {
         set({
           choosenCategories: [],
           distanceFilter: null,
           searchQuery: '',
           sortBy: 'distance',
-        }),
+          showFavorites: false,
+          currentPage: 1,
+          locationData: null,
+        });
+      },
       setLocationData: (data: ILocationData | null): void => {
         set({ locationData: data, currentPage: 1 });
       },
@@ -110,7 +139,19 @@ export const useFilterStore = create<TFilterStore>()(
       setRadius: (radius: number): void => {
         set({ radius, currentPage: 1 });
       },
+      setDistanceUnit: (unit: 'km' | 'mi'): void => {
+        set({ distanceUnit: unit });
+      },
     }),
-    { name: 'task-filters' }
+    {
+      name: 'task-filters',
+      partialize: ({
+        categories: _categories,
+        showFavorites: _showFavorites,
+        searchIsActive: _searchIsActive,
+        locationData: _locationData,
+        ...rest
+      }) => rest,
+    }
   )
 );

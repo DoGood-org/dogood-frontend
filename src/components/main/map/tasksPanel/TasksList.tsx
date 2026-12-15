@@ -7,26 +7,26 @@ import { TaskItem } from './TaskItem';
 type Props = {
   tasks: IExtendedITaskProps[];
   className?: string;
+  mapOnMain?: boolean;
 };
 
 export const TasksList: React.FC<Props> = ({
   tasks,
   className,
+  mapOnMain = true,
 }): JSX.Element => {
   const t = useTranslations('map');
   return (
-    <div className={`flex flex-col h-full pl-2 pr-2 lg:px-8 ${className}`}>
-      <div
-        className={
-          'h-full lg:h-[722px] flex-1 w-full overflow-y-scroll custom-scrollbar-tasks'
-        }
-      >
-        <div className="flex flex-col w-full bg-card pl-3 pr-2 lg:px-6 pb-8 pt-4 lg:rounded-xl">
-          <h2 className="text-h3 mb-6">{t('tasksTitle')}</h2>
+    <div className={`flex flex-col h-full ${className}`}>
+      <div className={'h-full lg:h-[722px] flex-1 w-full'}>
+        <div className="flex flex-col w-full lg:rounded-xl">
+          <h2 className="text-h3 line-clamp-1 break-words mb-6">
+            {t('tasksTitle')}
+          </h2>
           <ul className="list-none w-full">
             {tasks.map((task) => (
               <li key={task.id}>
-                <TaskItem {...task} />
+                <TaskItem {...task} mapOnMain={mapOnMain} />
               </li>
             ))}
           </ul>
