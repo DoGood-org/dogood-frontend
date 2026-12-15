@@ -9,6 +9,10 @@
   "imageHeroAlt": "Hero Image",
   "contactSupportText": "Can't find the answer to your question? Write to us",
   "contactSupportBtn": "Contact us",
+  "contactForm": {
+    "buttonTxt": "Send a message",
+    "title": "Write your question"
+  },
   "noResultText": "No results found",
   "menu": {
     "general": "General",
