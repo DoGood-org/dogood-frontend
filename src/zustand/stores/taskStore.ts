@@ -15,8 +15,8 @@ interface TTaskState {
 interface TTaskActions {
   setTasks: (tasks: IExtendedITaskProps[]) => void;
   setJoinedTasks: (tasks: IExtendedITaskProps[]) => void;
-  joinTask: (taskId: string) => void;
-  leaveTask: (taskId: string) => void;
+  joinTask: (taskId: string) => Promise<void>;
+  leaveTask: (taskId: string) => Promise<void>;
   setTasksByKey: (key: string, tasks: IExtendedITaskProps[]) => void;
   setHighlightedTaskId: (taskId: string | null) => void;
   toggleFavorite: (taskId: string) => void;
@@ -30,14 +30,6 @@ type TTaskStore = TTaskState & TTaskActions;
 
 const onlyMapTasks = (list: IExtendedITaskProps[]): IExtendedITaskProps[] => {
   const filtered = list.filter((t) => isMapTask(t.status));
-
-  console.log('[taskStore] filter:', {
-    before: list.length,
-    after: filtered.length,
-    removed: list
-      .filter((t) => !isMapTask(t.status))
-      .map((t) => ({ id: t.id, status: t.status })),
-  });
 
   return filtered;
 };
@@ -64,7 +56,7 @@ export const useTaskStore = create<TTaskStore>()(
       setNewTaskId: (taskId): void => {
         set({ newTaskId: taskId });
       },
-      joinTask: (taskId: string): void => {
+      joinTask: async (taskId: string): Promise<void> => {
         const updated = get().tasks.map((task) =>
           task.id === taskId ? { ...task, isSelected: true } : task
         );
@@ -74,7 +66,7 @@ export const useTaskStore = create<TTaskStore>()(
         });
       },
 
-      leaveTask: (taskId: string): void => {
+      leaveTask: async (taskId: string): Promise<void> => {
         const updated = get().tasks.map((task) =>
           task.id === taskId ? { ...task, isSelected: false } : task
         );

@@ -63,7 +63,10 @@
       "message": "A request to join the task has been sent to the task organizer.",
       "buttons": {
         "ok": "OK, got it"
-      }
+      },
+      "joinError": "Couldn't send the request. Please try again.",
+      "ownTaskError": "You can't join your own task.",
+      "requestCancelled": "You have left the task."
     },
     "createTask": {
     "title": "Create your next task",

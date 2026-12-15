@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import { TaskActionButtons } from '@/components/tasks/taskPage/ButtonGroup/TaskActionButtons';
 import { IconButtonGroup } from '@/components/tasks/taskPage/ButtonGroup/IconButtonGroup';
 import { authStore } from '@/zustand/stores/authStore';
+import { isTaskHost } from '@/utils/isTaskHost';
 
 type TaskItemProps = IExtendedITaskProps & { mapOnMain?: boolean };
 
@@ -18,10 +19,12 @@ export const TaskItem = ({
   location,
   status,
   isHost,
+  host,
   mapOnMain = true,
 }: TaskItemProps): JSX.Element => {
   const { setActivePanel } = useMapStore();
   const isLoggedIn = authStore((s) => s.isLoggedIn);
+  const currentUserId = authStore((s) => s.user?.id);
 
   const router = useRouter();
 
@@ -53,7 +56,7 @@ export const TaskItem = ({
         <TaskActionButtons
           taskId={id}
           category={category}
-          isHost={isHost ?? false}
+          isHost={isHost ?? isTaskHost(host, currentUserId)}
           taskStatus={status}
         />
       </div>

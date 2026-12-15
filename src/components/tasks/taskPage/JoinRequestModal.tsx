@@ -23,7 +23,7 @@ export const JoinRequestModal = ({
     <ModalWrapper
       isOpen={isOpen}
       onClose={onClose}
-      wrapperClassName="upper-modal max-w-[355px] flex flex-col items-center px-8 py-10 text-center bg-background dark:bg-background md:max-w-[614px] px-15 py-12 "
+      wrapperClassName="upper-modal max-w-[355px] flex flex-col items-center px-8 py-10 text-center bg-background md:max-w-[614px] md:px-15 md:py-12"
       backdropClassName="bg-black/50 backdrop-blur-sm z-[60]"
     >
       <ModalCloseButton onClick={onClose} className="top-3 right-3" />

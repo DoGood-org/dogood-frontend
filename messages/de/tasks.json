@@ -63,7 +63,10 @@
     "message": "Deine Anfrage zur Teilnahme an der Aufgabe wurde an den Organisator gesendet.",
     "buttons": {
       "ok": "OK, verstanden"
-    }
+    },
+    "joinError": "Die Anfrage konnte nicht gesendet werden. Bitte versuche es erneut.",
+    "ownTaskError": "Du kannst deiner eigenen Aufgabe nicht beitreten.",
+    "requestCancelled": "Du hast die Aufgabe verlassen."
   }, 
     "createTask": {
     "title": "Erstellen Sie Ihre nächste Aufgabe",

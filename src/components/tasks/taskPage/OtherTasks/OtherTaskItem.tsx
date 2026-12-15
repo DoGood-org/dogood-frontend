@@ -5,6 +5,8 @@ import { Link } from '@/i18n/navigation';
 import { TaskActionButtons } from '@/components/tasks/taskPage/ButtonGroup/TaskActionButtons';
 import { TaskCategoryList } from '@/components/tasks/createTaskPage/TaskCategoryList/TaskCategoryList';
 import { useDistanceStr } from '@/hooks/useDistanceStr';
+import { authStore } from '@/zustand/stores/authStore';
+import { isTaskHost } from '@/utils/isTaskHost';
 
 export const OtherTaskItem: React.FC<IExtendedITaskProps> = ({
   id,
@@ -13,9 +15,11 @@ export const OtherTaskItem: React.FC<IExtendedITaskProps> = ({
   category,
   location,
   isHost,
+  host,
   status,
 }) => {
   const distanceStr = useDistanceStr(location);
+  const currentUserId = authStore((s) => s.user?.id);
 
   return (
     <div className="border p-4 rounded-lg bg-card flex flex-col min-h-[270px]">
@@ -53,7 +57,7 @@ export const OtherTaskItem: React.FC<IExtendedITaskProps> = ({
         <TaskActionButtons
           taskId={id}
           category={category}
-          isHost={Boolean(isHost)}
+          isHost={isHost ?? isTaskHost(host, currentUserId)}
           taskStatus={status}
         />
       </div>

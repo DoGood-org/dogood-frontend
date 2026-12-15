@@ -6,17 +6,20 @@ import { useMenuToggle } from '@/hooks/useMenuToggle';
 import { useTranslations } from 'next-intl';
 import { TaskStatus } from '@/types/tasks.type';
 import { useTaskStore } from '@/zustand/stores/taskStore';
-import { JSX } from 'react';
+import { JSX, useMemo } from 'react';
 import { TaskCategoryEnum } from '@/types/createTask.type';
 import { isDonationCategory } from '@/utils/isDonationCategory';
 import { useRouter } from 'next/navigation';
 import { authStore } from '@/zustand/stores/authStore';
 import { useAuthModalStore } from '@/zustand/stores/authModalStore';
 import { JoinRequestModal } from '../JoinRequestModal';
+import { toast } from 'react-toastify';
+import { isTaskHost } from '@/utils/isTaskHost';
+import { isAdminOrModerator } from '@/lib/getUserRole';
 
 interface TaskActionButtonsProps {
   taskId: string;
-  isHost: boolean;
+  isHost?: boolean;
   taskStatus: TaskStatus;
   className?: string;
   category: TaskCategoryEnum | TaskCategoryEnum[];
@@ -25,18 +28,35 @@ interface TaskActionButtonsProps {
 export const TaskActionButtons = ({
   taskId,
   category,
-  isHost,
+  isHost = false,
   className = '',
-}: TaskActionButtonsProps): JSX.Element | null => {
+}: TaskActionButtonsProps): JSX.Element => {
   const t = useTranslations('map');
+  const tJoin = useTranslations('tasks.joinRequestModal');
 
   const isJoined = useTaskStore(
     (s) => !!s.tasks.find((task) => task.id === taskId)?.isSelected
   );
+  const taskHost = useTaskStore(
+    (s) => s.tasks.find((task) => task.id === taskId)?.host
+  );
   const joinTask = useTaskStore((s) => s.joinTask);
   const leaveTask = useTaskStore((s) => s.leaveTask);
   const isLoggedIn = authStore((s) => s.isLoggedIn);
+  const currentUserId = authStore((s) => s.user?.id);
+  const userOrganizations = authStore((s) => s.user?.organizations);
   const openAuthModal = useAuthModalStore((s) => s.open);
+
+  const managedOrganizationIds = useMemo(
+    () =>
+      (userOrganizations ?? [])
+        .filter((org) => !!org.role && isAdminOrModerator(org.role))
+        .map((org) => String(org.id)),
+    [userOrganizations]
+  );
+
+  const isOwnTask =
+    isHost || isTaskHost(taskHost, currentUserId, managedOrganizationIds);
 
   const router = useRouter();
 
@@ -55,31 +75,32 @@ export const TaskActionButtons = ({
   const handleJoinToggle = async (e: React.MouseEvent): Promise<void> => {
     e.stopPropagation();
 
+    if (isOwnTask) {
+      toast.info(tJoin('ownTaskError'));
+      return;
+    }
+
     if (!isLoggedIn) {
       openAuthModal();
       return;
     }
 
-    if (isJoined) {
-      leaveTask(taskId);
-      return;
-    }
-
     try {
-      await joinTask(taskId);
-      openJoinModal();
+      if (isJoined) {
+        await leaveTask(taskId);
+        toast.info(tJoin('requestCancelled'));
+      } else {
+        await joinTask(taskId);
+        openJoinModal();
+      }
     } catch {
-      // TODO: показати помилку, модалку не відкривати
+      toast.error(tJoin('joinError'));
     }
   };
 
   const isDonation = isDonationCategory(category);
 
   const baseButtonClass = `leading-[32px] ${className}`;
-
-  if (isHost && !isDonation) {
-    return null;
-  }
 
   return (
     <div
