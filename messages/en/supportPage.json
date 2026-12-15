@@ -14,8 +14,8 @@
     "general": "General",
     "volunteer": "Volunteer",
     "donor": "Donor",
-    "personInNeed": "A person in Need",
-    "charitableOrg": "Charitable Organization  / NGOs ",
+    "personInNeed": "Seeking Help",
+    "charitableOrg": "Nonprofits & NGOs",
     "business": "Business"
   },
   "questions": {
@@ -24,33 +24,73 @@
       "items": [
         {
           "id": "gen-1",
-          "question": "What is DoGood Impact Inc.?",
-          "answer": "It is a mission-driven tech company building the next-generation global mutual aid platform. We are building a digital bridge where kindness, amplified by Artificial Intelligence (AI), becomes visible, measurable, and contagious."
+          "question": "What is DoGood?",
+          "answer": "DoGood is a social impact platform created by DoGood Impact Inc. to connect people who want to help with people, organizations and initiatives that need support. Our goal is to make doing good easier, more meaningful and more visible, even when someone chooses not to seek public recognition."
         },
         {
           "id": "gen-2",
-          "question": "What problem does DoGood solve?",
-          "answer": "We solve the paradox that millions of people are ready to give, and millions are in urgent need, yet these two groups too often fail to find each other due to fragmentation, a lack of trust, and the complexity of finding ways to help."
+          "question": "Is DoGood a charity or a nonprofit organization?",
+          "answer": "DoGood Impact Inc. is a for-profit corporation registered in Delaware, USA, with a social impact mission. It is not presented as a tax-exempt charity. Nonprofit organizations may participate in the platform in their own capacity; their legal status is separate from ours."
         },
         {
           "id": "gen-3",
-          "question": "Is DoGood just an app or a social network?",
-          "answer": "DoGood is more than an app or social network. It is a full digital ecosystem that turns good intentions into verified action and real-world impact."
+          "question": "What problem does DoGood solve?",
+          "answer": "Opportunities to help are often scattered across different websites, organizations and communities. DoGood brings people and opportunities closer together so that more good intentions can turn into real actions. Help can mean time, skills, knowledge, resources or financial support where authorized."
         },
         {
           "id": "gen-4",
           "question": "Who can join DoGood?",
-          "answer": "Anyone can join DoGood — individuals, volunteers, donors, people in need, NGOs, and businesses."
+          "answer": "Accounts are intended for people aged 18 or older who have the legal capacity to use the service. An adult representing an organization must have the authority to act on its behalf. Access may also depend on local law and eligibility requirements."
         },
         {
           "id": "gen-5",
           "question": "Is DoGood free to use?",
-          "answer": "Basic participation on DoGood is free. Optional premium features are available for advanced analytics, organizational tools, or enhanced visibility."
+          "answer": "Our aim is to keep basic participation accessible. If a feature, service or transaction involves a charge, applicable pricing and fees must be disclosed before you agree to it. Paid services and partner arrangements, if offered, have separate terms."
         },
         {
           "id": "gen-6",
-          "question": "In which countries does DoGood operate?",
-          "answer": "DoGood is built with global scalability in mind. The initial launch will take place in the United States, after which the platform will expand into Europe, starting with the German market."
+          "question": "Where is DoGood available, and is there a mobile app?",
+          "answer": "We are developing DoGood in stages. Features and participation opportunities may differ by country, region and device. Mobile availability and launch dates will be announced when confirmed; a planned feature is not necessarily available today."
+        },
+        {
+          "id": "gen-7",
+          "question": "What is GoodMap?",
+          "answer": "GoodMap is designed to make opportunities to help visible on a map, so you can discover needs and activities in places relevant to you. Public map information should not expose private addresses or sensitive locations without appropriate safeguards. Availability depends on your region and the current release."
+        },
+        {
+          "id": "gen-8",
+          "question": "What is GoodBot?",
+          "answer": "GoodBot is an AI-assisted feature being developed to help people navigate DoGood and discover ways to contribute. When enabled, it will be identified as AI and accompanied by relevant privacy information. Its suggestions may be wrong and cannot replace professional advice, safety checks or emergency services."
+        },
+        {
+          "id": "gen-9",
+          "question": "Does DoGood sell my personal information or use targeted advertising?",
+          "answer": "No. Our initial privacy model does not permit the sale of personal information or its use for targeted advertising. Information may be processed by authorized service providers to operate the platform. Our Privacy Policy explains the purposes, recipients and applicable rights."
+        },
+        {
+          "id": "gen-10",
+          "question": "Who can see my profile and messages?",
+          "answer": "Public profile information, posts and Tasks may be visible to others, including visitors. Messages are intended for authorized conversation participants, but should not be assumed to be end-to-end encrypted. Authorized staff may access relevant information for legitimate support, safety, security or legal reasons. Never share passwords or payment credentials in chat."
+        },
+        {
+          "id": "gen-11",
+          "question": "How do I reset my password or report unauthorized access?",
+          "answer": "Use the password reset option for your account, or recover access through your sign-in provider if you use one. If you suspect someone has accessed your account, contact Support promptly and change affected credentials. Do not send passwords or verification codes to anyone."
+        },
+        {
+          "id": "gen-12",
+          "question": "Can I delete my account or request a copy of my data?",
+          "answer": "You may request account deletion or exercise applicable privacy rights through the available account controls or the contact listed in our Privacy Policy. Some information may be retained when required by law, valid legal holds or other lawful grounds. Shared content and backups may be subject to additional limits explained in the policy."
+        },
+        {
+          "id": "gen-13",
+          "question": "Why was my content or account restricted, and can I appeal?",
+          "answer": "DoGood may restrict content or accounts to address rule violations, fraud, safety concerns or legal requirements. If you believe a decision is wrong, use the appeal process described in the Account Suspension and Appeals Policy or contact Support. Applicable rights to challenge a decision remain available."
+        },
+        {
+          "id": "gen-14",
+          "question": "How do I contact DoGood or resolve a dispute?",
+          "answer": "Use the Support page to find the appropriate contact for your question, technical issue or complaint. Include relevant details without confidential credentials. We encourage resolving concerns directly, but this does not remove any mandatory rights or access to courts, regulators or other lawful remedies."
         }
       ]
     },
@@ -60,27 +100,77 @@
         {
           "id": "vol-1",
           "question": "Who can become a volunteer on DoGood?",
-          "answer": "Anyone with time, skills, or simply a willingness to help can become a volunteer. DoGood is designed or people who want to make an impact — whether they have five minutes, professional expertise, or long-term availability. "
+          "answer": "Adults aged 18 or older may participate in eligible activities, subject to legal capacity and any Task-specific requirements. You do not need to be an experienced volunteer to start. Choose activities that match your abilities and circumstances."
         },
         {
           "id": "vol-2",
-          "question": "How does DoGood help me find the right volunteering opportunities? ",
-          "answer": "GoodBot AI analyzes your skills, interests, location, and availability to match you with verified causes where your contribution will have the greatest impact."
+          "question": "How do I find volunteering opportunities near me?",
+          "answer": "Explore available Tasks, community posts and GoodMap where enabled. Review the activity description, location, date and requirements before contacting the organizer or joining. Availability depends on the local community and the features released in your region."
         },
         {
           "id": "vol-3",
-          "question": "Can I volunteer both locally and internationally? ",
-          "answer": "Yes. Through GoodMap, you can discover nearby opportunities or support global initiatives, depending on your preferences and capacity."
+          "question": "Can I volunteer online or in another country?",
+          "answer": "Remote, low-risk assistance may be available, such as sharing non-sensitive knowledge or helping with a community initiative online. International participation depends on availability, local rules and organizer requirements. DoGood does not arrange travel, visas or work authorization merely because a Task is listed."
         },
         {
           "id": "vol-4",
-          "question": "How do I know my help actually made a difference?",
-          "answer": "Every completed action is tracked and transformed into a measurable impact report. Your contribution becomes visible, verifiable, and part of your personal impact history."
+          "question": "What types of activities are suitable for the initial launch?",
+          "answer": "The initial scope focuses on low-risk adult community assistance, such as supervised litter collection in public areas or suitable remote support. Activities involving private homes, vulnerable people, transport, tools or animal handling require additional safeguards and are not enabled by default."
         },
         {
           "id": "vol-5",
-          "question": " What motivates volunteers on DoGood beyond altruism? ",
-          "answer": "The platform includes gamification elements such as achievements, levels, and reputation scores, helping volunteers feel progress, recognition, and a sense of shared purpose."
+          "question": "Do I need special skills or qualifications?",
+          "answer": "Not for every Task. Check the organizer's stated prerequisites and choose activities you can perform safely. Do not offer regulated professional services or claim qualifications you do not have. Medical treatment, hazardous work and other high-risk activities are outside the initial scope."
+        },
+        {
+          "id": "vol-6",
+          "question": "How do I join a Task?",
+          "answer": "Where Task participation is enabled, open the relevant listing, read its conditions and follow the available participation or contact option. Clarify unclear details with the organizer before committing. A request to join does not necessarily mean your participation has been accepted."
+        },
+        {
+          "id": "vol-7",
+          "question": "Can I change my mind or stop volunteering?",
+          "answer": "Yes. Participation is voluntary, and you may decline or leave an activity. Inform the organizer as soon as reasonably possible so others can plan accordingly. If an activity becomes unsafe, stop immediately; no one may pressure you to continue."
+        },
+        {
+          "id": "vol-8",
+          "question": "Will I be paid or reimbursed for volunteering?",
+          "answer": "Ordinary volunteer participation does not create a right to wages or reimbursement. Any lawful expense arrangement must be agreed separately and clearly in advance. DoGood must not be used to replace paid workers or avoid employment and minimum-wage obligations."
+        },
+        {
+          "id": "vol-9",
+          "question": "How can I record my volunteer hours?",
+          "answer": "Where participation records or My Hours are available, you can review or record your activity using the provided tools. Entries must be accurate and may require confirmation. A recorded hour is not automatically independently verified, an employment record or an accredited service certificate."
+        },
+        {
+          "id": "vol-10",
+          "question": "How can I see the difference my help made?",
+          "answer": "Look for organizer updates, completion information and participation records where available. DoGood is designed to make the results of good deeds easier to see, but the availability and accuracy of updates depend on the activity and the information provided. No particular impact is guaranteed."
+        },
+        {
+          "id": "vol-11",
+          "question": "Can I help without receiving points or public recognition?",
+          "answer": "Helping is not conditional on earning recognition. You can choose not to seek public credit and use any available visibility controls. Full anonymity cannot be guaranteed: organizers, authorized participants or DoGood may need certain information for safety, service operation or legal reasons."
+        },
+        {
+          "id": "vol-12",
+          "question": "Who is responsible for safety during a Task?",
+          "answer": "The organizer is responsible for the activity it organizes, including suitable precautions, accurate information and compliance with applicable rules. Participants should assess their own ability and follow reasonable safety instructions. DoGood remains responsible for its own conduct and obligations under applicable law."
+        },
+        {
+          "id": "vol-13",
+          "question": "Am I insured while volunteering?",
+          "answer": "Do not assume that DoGood or the organizer provides insurance. Ask the organizer what coverage applies to the specific activity, and check its limits before taking part. Where required coverage or safeguards cannot be established, the activity should not proceed."
+        },
+        {
+          "id": "vol-14",
+          "question": "What should I do if I am injured or feel unsafe while participating in a volunteer activity arranged through DoGood?",
+          "answer": "If you are injured or feel unsafe while participating in an activity arranged through DoGood, stop the activity immediately and seek appropriate assistance. In an emergency, contact local emergency services.\n\nInform the activity organizer and report the incident to DoGood through our Support page. DoGood helps connect participants and organizers but does not automatically provide insurance coverage or guarantee compensation. Responsibility depends on the circumstances and applicable law."
+        },
+        {
+          "id": "vol-15",
+          "question": "How do I report abuse, discrimination or a misleading Task?",
+          "answer": "Use the available reporting option or contact Support with the Task link, relevant dates and a concise explanation. Do not confront someone if doing so puts you at risk. Preserve relevant evidence safely; do not publicly share private information. You may also contact the appropriate authorities where necessary."
         }
       ]
     },
@@ -89,78 +179,253 @@
       "items": [
         {
           "id": "don-1",
-          "question": "How does DoGood ensure that my donation is used responsibly?",
-          "answer": "All requests go through verification assisted by GoodGuard AI, and transparency is reinforced through the Karma Index and future Proof-of-Good blockchain verification."
+          "question": "What is the difference between supporting DoGood and supporting a project?",
+          "answer": "A contribution to DoGood supports the development or operation of the company and is not the same as a gift to an independent beneficiary or charity. When a project payment is authorized, the payment information must identify the legal recipient and purpose before you confirm."
         },
         {
           "id": "don-2",
-          "question": "Can I make small or recurring donations?",
-          "answer": "Yes. GoodCoins are designed for micro-donations, allowing you to support causes flexibly and consistently, even with small amounts."
+          "question": "Can I donate to people or organizations through DoGood today?",
+          "answer": "Third-party fundraising is being developed and is available only when the relevant payment route, recipient and jurisdiction have been approved. Use only clearly authorized payment options. A project listing or grant interest form does not mean that it is currently accepting money."
         },
         {
           "id": "don-3",
-          "question": "Will I be able to track the impact of my donation?",
-          "answer": "Absolutely. Donors receive clear, traceable reports showing how their contribution was used and what real-world impact it created."
+          "question": "Who receives and processes my money?",
+          "answer": "For approved third-party donations, the initial model is designed to route funds through an authorized payment provider to the identified recipient, without DoGood holding third-party funds in its operating account. Check the actual recipient and provider shown before authorizing a payment."
         },
         {
           "id": "don-4",
-          "question": "I Can I donate without being publicly visible?",
-          "answer": "Yes. DoGood respects privacy while still maintaining transparency and accountability within the system."
+          "question": "Does DoGood charge fees on donations?",
+          "answer": "No universal fee rate is promised. Before an authorized payment, the applicable platform and processing fees or their treatment, currency and expected net amount or calculation must be disclosed. Your bank may apply separate conversion or other charges."
+        },
+        {
+          "id": "don-5",
+          "question": "Can I make a small donation or set up recurring support?",
+          "answer": "Where approved one-time payments are available, the permitted amounts depend on the payment method and campaign. Recurring payments are not part of the initial approved model. If introduced later, they will require separate authorization and clear cancellation instructions."
+        },
+        {
+          "id": "don-6",
+          "question": "Can I donate without my name appearing publicly?",
+          "answer": "If an approved donation feature offers a public anonymity option, you may choose it. The recipient, payment provider or DoGood may still need certain information for processing, fraud prevention or legal compliance. Public anonymity does not mean a payment is untraceable."
+        },
+        {
+          "id": "don-7",
+          "question": "Are donations tax-deductible?",
+          "answer": "Contributions to DoGood Impact Inc. are not represented as tax-deductible charitable donations. A gift to an independent qualified charity may be eligible under applicable tax law. Check the recipient's status and obtain the appropriate documentation; DoGood does not provide tax advice."
+        },
+        {
+          "id": "don-8",
+          "question": "Will I receive a receipt or payment confirmation?",
+          "answer": "For an approved payment, the relevant provider or responsible party will provide or facilitate access to a transaction acknowledgment. That acknowledgment is not necessarily a charitable tax receipt. Any qualifying charity receipt must come from an authorized eligible issuer."
+        },
+        {
+          "id": "don-9",
+          "question": "How can I know whether a fundraiser is legitimate?",
+          "answer": "Check the recipient's identity, stated purpose, official website or registration, and the scope of any verification displayed. DoGood may review information and investigate concerns, but no review eliminates fraud or guarantees future use of funds. Avoid unapproved payment links sent in messages."
+        },
+        {
+          "id": "don-10",
+          "question": "Can I follow the impact of my donation?",
+          "answer": "Where available, you may see organizer updates, campaign progress and reports. Recipients are expected to use funds for the stated purpose and maintain appropriate records. Updates are not necessarily independently audited, and DoGood cannot guarantee a specific outcome or complete traceability after payout."
+        },
+        {
+          "id": "don-11",
+          "question": "Can I get a refund if I change my mind?",
+          "answer": "A properly completed voluntary gift is generally not refundable solely because you change your mind, unless the law, campaign terms or an express refund promise provides otherwise. Contact the appropriate support channel to discuss your transaction. Mandatory refund and dispute rights are unaffected."
+        },
+        {
+          "id": "don-12",
+          "question": "What if I was charged twice, charged incorrectly or did not authorize a payment?",
+          "answer": "Contact payment Support promptly with the reference, date, amount and a description of the problem. For an unauthorized payment, also notify your bank or card issuer immediately. Do not send full card numbers, security codes or passwords. You do not have to waive legal or bank dispute rights to request assistance."
+        },
+        {
+          "id": "don-13",
+          "question": "What happens if a fundraiser is fraudulent or money is misused?",
+          "answer": "Report the concern promptly. DoGood may restrict a campaign, investigate and coordinate with the recipient, payment provider or authorities where appropriate. Recovery depends on the facts, available funds and applicable rights. DoGood does not promise to reimburse every loss from its own funds; its own legal liability and mandatory remedies remain unaffected."
+        },
+        {
+          "id": "don-14",
+          "question": "What happens if a campaign is cancelled, misses its goal or changes purpose?",
+          "answer": "The campaign's disclosed terms determine how an unmet goal or excess funds are handled. If the campaign cannot proceed, further fundraising should stop and recoverable funds be assessed. Funds must not be silently redirected to another purpose or beneficiary. Any material change or refund must follow the law and applicable terms."
+        },
+        {
+          "id": "don-15",
+          "question": "Why is my donation pending, declined or delayed?",
+          "answer": "Authorization, settlement and payout are different stages. A payment provider may review or decline a transaction for security, eligibility or regulatory reasons. A pending status does not establish that the recipient has received funds. Contact the relevant provider or Support before trying again to avoid duplicate payments."
+        },
+        {
+          "id": "don-16",
+          "question": "Can I support a project without giving money?",
+          "answer": "Yes. Depending on the initiative, support may include equipment, materials, skills, mentoring, software or volunteer time. You can also express interest in supporting future projects through a grant supporter form when available. Submitting a form is not a funding commitment or payment authorization."
         }
       ]
     },
     "personInNeed": {
-      "title": "Person In Need Questions",
+      "title": "Seeking Help",
       "items": [
         {
           "id": "pin-1",
-          "question": "Who can request help on DoGood?",
-          "answer": "Individuals, families, or communities facing urgent or ongoing needs can submit a request for support through the platform. "
+          "question": "Who can ask for help on DoGood?",
+          "answer": "Adults aged 18 or older with legal capacity may request eligible assistance, subject to platform rules and local availability. Organizations may also organize help through authorized representatives. You do not need to have volunteered previously or earned KarmaPoint to ask for help."
         },
         {
           "id": "pin-2",
-          "question": " What types of help can I request?",
-          "answer": "Requests can range from material aid and financial assistance to knowledge, skills, emotional support, or volunteering time."
+          "question": "What types of help can I request?",
+          "answer": "You may request lawful, low-risk community assistance within the available Task categories, including suitable remote support or help with public community activities. Financial, higher-risk or regulated activities require separate approval and are not automatically available."
         },
         {
           "id": "pin-3",
-          "question": " How does DoGood protect people in need from fraud or exploitation? ",
-          "answer": "All requests undergo an initial verification process supported by GoodGuard AI to ensure safety, legitimacy, and dignity. "
+          "question": "How do I create a Task asking for help?",
+          "answer": "Where Task creation is available, choose the appropriate category and describe what you need, why, when and where, using the provided fields. Include relevant requirements and safety information. Use a general location rather than publishing a private home address."
         },
         {
           "id": "pin-4",
-          "question": " Do I need technical knowledge to use DoGood?",
-          "answer": "No. The platform is designed to be intuitive and accessible, ensuring that people in need can easily connect with support. "
+          "question": "What should I include in my request to make it understandable?",
+          "answer": "Explain the need in plain language, the specific assistance you are looking for, the expected result and any practical limitations. Be honest about what is needed and what you can arrange yourself. Avoid unnecessary personal details or sensitive information about anyone involved."
         },
         {
           "id": "pin-5",
-          "question": " How long does it take to receive help? ",
-          "answer": "Response time depends on urgency, location, and available helpers, but the system prioritizes critical cases."
+          "question": "Is asking for help free, and do I owe someone a favor afterwards?",
+          "answer": "Asking for assistance is not intended to create an obligation to repay a volunteer or provide a service in return. No one should demand an undisclosed fee or personal favor as a condition of help. Any separately authorized paid service must have its own clear terms."
+        },
+        {
+          "id": "pin-6",
+          "question": "Can I ask for help anonymously?",
+          "answer": "You do not need to publish sensitive personal details to explain a need. Use available visibility controls and avoid public identification of beneficiaries. DoGood cannot promise complete anonymity; account, verification or lawful safety requirements may require certain information to be shared with authorized parties."
+        },
+        {
+          "id": "pin-7",
+          "question": "Can I request help on behalf of another person?",
+          "answer": "Only where you have appropriate authority or a lawful basis and respect that person's privacy and wishes. Do not disclose someone else's address, medical information, documents or identifiable images without authorization. Activities involving minors or vulnerable people require safeguards beyond the initial scope."
+        },
+        {
+          "id": "pin-8",
+          "question": "How long will it take to receive help?",
+          "answer": "There is no guaranteed response time or assurance that someone will be able to help. Availability depends on the community, location and type of request. If your need is urgent, contact an appropriate local organization or public service rather than waiting for a Task response."
+        },
+        {
+          "id": "pin-9",
+          "question": "Can I request emergency, medical or other high-risk assistance?",
+          "answer": "DoGood is not an emergency service or a substitute for professional care. Contact local emergency services in an emergency. Medical treatment, hazardous work, emergency rescue and other high-risk activities are not permitted within the initial scope; additional categories require separate approval and safeguards."
+        },
+        {
+          "id": "pin-10",
+          "question": "Can I collect money through my Task?",
+          "answer": "A Task does not automatically authorize fundraising. Financial support may be requested through an approved feature only after the recipient, campaign terms and payment route are authorized. Do not add unauthorized payment links, personal bank details or requests for money in messages to bypass the rules."
+        },
+        {
+          "id": "pin-11",
+          "question": "Can I apply for a grant for my idea or community project?",
+          "answer": "You may express interest through the grant applicant form when available. Describe the project, intended beneficiaries, expected results and resources needed. The grant system is under development; submission is not a formal award, funding promise or guarantee of assistance."
+        },
+        {
+          "id": "pin-12",
+          "question": "How do I choose someone who offers to help?",
+          "answer": "Review the person's available profile information and discuss the activity before agreeing. Do not treat a badge, review or participation score as proof of trustworthiness. Avoid sharing sensitive details and decline any arrangement that makes you uncomfortable or exceeds the approved activity scope."
+        },
+        {
+          "id": "pin-13",
+          "question": "Can I edit, close or cancel my request?",
+          "answer": "Use the available Task controls or contact Support if you need assistance. Keep the description and status up to date, and notify affected participants of material changes or cancellation. A funded campaign, if authorized, must also follow its separate cancellation and refund terms."
+        },
+        {
+          "id": "pin-14",
+          "question": "Why has my request not appeared or been removed?",
+          "answer": "A request may be restricted if it is unclear, unsafe, misleading, violates privacy or falls outside the available categories. DoGood may ask for clarification or supporting information. If you believe a moderation decision is incorrect, use the available appeal process."
+        },
+        {
+          "id": "pin-15",
+          "question": "What if someone pressures me, asks for money or behaves inappropriately?",
+          "answer": "You may decline contact and stop the arrangement at any time. Do not share passwords, payment information or private documents. Report the behavior through the available reporting or support channel. If you are threatened or in immediate danger, contact local emergency services or police."
+        },
+        {
+          "id": "pin-16",
+          "question": "What happens if my personal information is shared without permission?",
+          "answer": "Report the content promptly and identify where it appears, without spreading it further. DoGood can review the concern under its privacy and content rules and take appropriate action. You may also exercise applicable privacy rights or contact the relevant authority; removal from DoGood cannot guarantee deletion of external copies."
         }
       ]
     },
     "charitableOrg": {
-      "title": "CHARITABLE ORGANIZATIONS / NGOs",
+      "title": "Nonprofits & NGOs",
       "items": [
         {
           "id": "char-1",
-          "question": "How can NGOs benefit from joining DoGood?",
-          "answer": "NGOs gain access to a global pool of verified volunteers, donors, and partners, all coordinated through a single digital ecosystem."
+          "question": "Which organizations can participate in DoGood?",
+          "answer": "Nonprofits, charities, foundations and other legitimate community organizations may express interest in participating. An authorized adult representative must provide accurate information. Availability and eligibility depend on jurisdiction, organization status and the activity proposed."
         },
         {
           "id": "char-2",
-          "question": "How does DoGood help NGOs manage resources more efficiently?",
-          "answer": "The platform reduces fragmentation by centralizing coordination, reporting, and volunteer management in one secure environment."
+          "question": "How can our NGO create an organization profile?",
+          "answer": "Where organization registration is available, an authorized representative may use the relevant setup tools and provide accurate information about the organization. If the feature is not available, contact Support about participation. Creating a profile does not establish charitable status or formal partnership."
         },
         {
           "id": "char-3",
-          "question": "Can NGOs showcase their impact on DoGood?",
-          "answer": "Yes. Verified impact reporting increases visibility, credibility, and trust among donors and volunteers."
+          "question": "What documents may be needed to verify our NGO?",
+          "answer": "Depending on the activity, verification may require registration details, proof of authority, official contact information, charitable or tax status and additional relevant evidence. Financial participation may require separate provider checks. Submit documents only through an authorized secure channel, not public posts or ordinary chat."
         },
         {
           "id": "char-4",
-          "question": "Is DoGood suitable for both small local NGOs and large international organizations?",
-          "answer": "Absolutely. The platform is built for scalability and supports organizations of all sizes."
+          "question": "What does a verified organization badge mean?",
+          "answer": "A badge, where available, describes the specific information checked, such as registration or authority. It is not a government endorsement, independent audit, safety certificate or guarantee of financial integrity. Verification may be reviewed if circumstances change."
+        },
+        {
+          "id": "char-5",
+          "question": "Can small local initiatives join without registered charity status?",
+          "answer": "Eligible adult-led initiatives may explore nonfinancial participation or suitable low-risk activities even if they are not registered charities. They must accurately describe their status and cannot claim tax-exempt eligibility they do not have. Fundraising and grant eligibility require separate assessment."
+        },
+        {
+          "id": "char-6",
+          "question": "Can our organization publish Tasks and recruit volunteers?",
+          "answer": "Where these features are enabled, an authorized representative may publish eligible Tasks with clear descriptions, schedules, requirements and risk information. Organizations are responsible for the activities they organize, including participant supervision and lawful conditions. Participation is voluntary and must not replace paid labor unlawfully."
+        },
+        {
+          "id": "char-7",
+          "question": "Can our NGO receive donations through DoGood?",
+          "answer": "Third-party fundraising is available only for approved recipients, payment routes and jurisdictions. A separate financial arrangement must identify the legal recipient, fees, payment provider, applicable disclosures and reporting. An organization profile or cooperation agreement alone does not authorize fundraising."
+        },
+        {
+          "id": "char-8",
+          "question": "Does DoGood collect, hold or distribute donations for our organization?",
+          "answer": "The initial model is designed not to hold third-party funds in DoGood's operating account. An approved payment route should direct funds through an authorized provider to the identified recipient. DoGood will not promise a payout or a specific settlement time without the applicable arrangements."
+        },
+        {
+          "id": "char-9",
+          "question": "Who issues charitable tax receipts to our donors?",
+          "answer": "A qualified organization or other authorized issuer is responsible for issuing any valid charitable receipt under applicable law. A platform or provider payment acknowledgment is not itself proof of deductibility. Organizations must not misrepresent their status or claim a tax benefit without the necessary legal basis."
+        },
+        {
+          "id": "char-10",
+          "question": "Can our NGO apply for a grant or receive equipment through DoGood?",
+          "answer": "Yes, you may express interest in future grant or in-kind support opportunities through the relevant form when available. Programs are subject to confirmed funding, eligibility, verification and separate terms. No application, introduction or partnership guarantees a grant or material assistance."
+        },
+        {
+          "id": "char-11",
+          "question": "Can our organization offer grants or resources to other initiatives?",
+          "answer": "Yes, you may express interest in supporting projects financially or through equipment, expertise or other resources. A specific award or transfer must follow a separately approved arrangement with clear eligibility and responsibilities. A supporter form creates no funding obligation."
+        },
+        {
+          "id": "char-12",
+          "question": "Can we show our impact and volunteer activity on DoGood?",
+          "answer": "Organizations may share accurate updates, eligible activity records and results through available features. Distinguish self-reported information from independently verified results and obtain necessary permissions. Do not exaggerate impact or disclose private beneficiary information to demonstrate success."
+        },
+        {
+          "id": "char-13",
+          "question": "Can we manage volunteers, team members and roles within our organization?",
+          "answer": "Where organization management tools are available, authorized administrators may manage roles and participation using the provided controls. Access must be limited to what each person needs. Organizations remain responsible for their own lawful use of member information and account access."
+        },
+        {
+          "id": "char-14",
+          "question": "What happens if a fundraiser changes purpose or cannot be completed?",
+          "answer": "Pause further fundraising and contact the responsible payment or support channel. Follow the disclosed campaign conditions, notify affected donors where appropriate, and assess recoverable funds. Do not divert funds to an unrelated project without lawful authorization. Keep appropriate records of expenditures and any refunds."
+        },
+        {
+          "id": "char-15",
+          "question": "What rules apply to work with children, vulnerable people or sensitive information?",
+          "answer": "The initial scope is low-risk adult-to-adult assistance. Activities involving minors, vulnerable people or elevated risks require separate review, safeguards and approval. Do not publish identifiable beneficiary data, medical details or private addresses without lawful authorization and appropriate protections."
+        },
+        {
+          "id": "char-16",
+          "question": "How can our NGO establish a formal partnership with DoGood?",
+          "answer": "Contact Support with your organization's details, proposed cooperation and expected impact. A formal partnership should be documented with agreed scope, responsibilities, safety, reporting, data protection and any separately approved financial arrangements. Each party remains independent and responsible for its own obligations."
         }
       ]
     },
@@ -169,23 +434,83 @@
       "items": [
         {
           "id": "bus-1",
-          "question": "How can businesses participate in DoGood? ",
-          "answer": "Companies can engage through CSR partnerships, enabling employees to volunteer, donate, and track social impact in a structured way."
+          "question": "How can a business participate in DoGood?",
+          "answer": "Businesses can explore social impact partnerships, suitable community activities, in-kind support, sponsorship or employee volunteering. An authorized representative should contact DoGood to discuss the scope and available features. Participation does not automatically create a formal partnership."
         },
         {
           "id": "bus-2",
-          "question": "What value does DoGood bring to corporate CSR programs?",
-          "answer": "DoGood provides measurable impact analytics, transparent reporting, and meaningful employee engagement aligned with social values. "
+          "question": "Can our company create its own profile or publish Tasks?",
+          "answer": "Where organization accounts and Task creation are enabled, an authorized representative may set up a profile and publish eligible activities. The company must provide accurate details and follow applicable platform, safety and legal requirements. A commercial profile is not automatically a verified partner."
         },
         {
           "id": "bus-3",
-          "question": "Can employee volunteering be tracked and reported?",
-          "answer": "Can employee volunteering be tracked and reported?"
+          "question": "Can we organize corporate volunteering activities?d?",
+          "answer": "Yes, where the proposed activity meets the platform's scope and any applicable requirements. Companies must arrange appropriate supervision, permissions, safety measures and insurance where necessary. Activities outside the initial low-risk scope require separate approval before being offered."
         },
         {
           "id": "bus-4",
-          "question": "Why is DoGood attractive for socially responsible brands?",
-          "answer": "DoGood combines ethical AI, transparency, and human-centered design — helping brands align technology, trust, and real-world impact."
+          "question": "Can we use DoGood to recruit unpaid workers for our business?",
+          "answer": "No. DoGood is not a way to replace employees with unpaid labor or evade employment, wage or workplace safety laws. Employee volunteering and business activities must be structured lawfully and must not exploit participants or beneficiaries."
+        },
+        {
+          "id": "bus-5",
+          "question": "What value can DoGood bring to our CSR program?",
+          "answer": "DoGood aims to help businesses connect with relevant community needs, organize meaningful participation and document outcomes. This may support corporate social responsibility (CSR) initiatives, but results depend on the activities and available tools. We do not guarantee specific business, ESG or reputational outcomes."
+        },
+        {
+          "id": "bus-6",
+          "question": "Can we track employee volunteer hours and report social impact?",
+          "answer": "Where participation records are available, they may support internal reporting. Companies must distinguish recorded, confirmed and independently verified information and respect employee privacy. Advanced company dashboards, integrations or audited reporting are not promised as part of the initial release."
+        },
+        {
+          "id": "bus-7",
+          "question": "Can our company sponsor a project or provide a grant?",
+          "answer": "Businesses may express interest in supporting future eligible projects through funding, equipment or expertise. A financial grant or sponsorship requires separate approval and documented terms. Submitting a grant supporter form does not commit the company or DoGood to a payment or award."
+        },
+        {
+          "id": "bus-8",
+          "question": "Can we donate equipment, software or professional expertise instead of money?",
+          "answer": "Yes, suitable in-kind collaboration may be considered. Discuss the recipient, condition and suitability of equipment, licensing, delivery, costs and responsibilities before transferring resources. Professional assistance must remain within the applicable safety and licensing rules."
+        },
+        {
+          "id": "bus-9",
+          "question": "What does it cost to become a corporate partner?",
+          "answer": "There is no universal partnership fee promised in this FAQ. Any fees, sponsorship amount, taxes, invoicing, deliverables and cancellation terms must be agreed in a written arrangement before the company commits. A gift to a beneficiary is separate from a payment for DoGood's services."
+        },
+        {
+          "id": "bus-10",
+          "question": "Can our sponsorship or contribution qualify for a tax deduction?",
+          "answer": "Tax treatment depends on the payment, recipient and applicable law. A commercial sponsorship is not automatically a charitable donation, and contributions to DoGood Impact Inc. are not represented as deductible charitable gifts. Your tax adviser can assess the specific arrangement."
+        },
+        {
+          "id": "bus-11",
+          "question": "Will our company be publicly recognized as a DoGood partner?",
+          "answer": "Public recognition may be agreed as part of a partnership. A logo, badge or announcement must accurately reflect the relationship and its scope. Neither party should claim endorsement, certification or verified impact without authorization and supporting evidence."
+        },
+        {
+          "id": "bus-12",
+          "question": "Can we use the DoGood logo or publish stories about beneficiaries?",
+          "answer": "Obtain the appropriate written authorization for use of DoGood's name, marks and partnership materials. Identifiable participant or beneficiary stories and photographs require an appropriate lawful basis and permissions. Public statements must not be misleading; material sponsorship relationships must be disclosed where required."
+        },
+        {
+          "id": "bus-13",
+          "question": "Can we access user contact details or employee participation data?",
+          "answer": "A partnership does not automatically grant access to personal data. Any sharing must be necessary, lawful, limited to authorized recipients and governed by suitable safeguards. Where appropriate, separate data-sharing or processing terms must be agreed. Aggregated reporting may be considered where available."
+        },
+        {
+          "id": "bus-14",
+          "question": "Who is responsible for safety and insurance at a company-organized event?",
+          "answer": "The company is responsible for the activities it organizes, including lawful working conditions, supervision, venue, risk assessment and required coverage. DoGood remains responsible for its own agreed services and legal obligations. The parties should document their respective duties before the event proceeds."
+        },
+        {
+          "id": "bus-15",
+          "question": "Can we integrate DoGood into our corporate systems?",
+          "answer": "Integration or custom reporting can be discussed as a possible future collaboration. Availability, technical scope, pricing, security and data protection must be assessed separately. DoGood does not promise an API, single sign-on or enterprise integration unless expressly agreed and delivered."
+        },
+        {
+          "id": "bus-16",
+          "question": "How do we start or end a corporate partnership?",
+          "answer": "Contact DoGood through Support with your company details, proposed activity and goals. If both sides agree to proceed, a written arrangement should identify responsibilities, payments, territory, reporting and termination terms. Ending a partnership does not cancel obligations that have already arisen."
         }
       ]
     }
