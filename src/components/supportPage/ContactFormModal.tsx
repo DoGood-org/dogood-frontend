@@ -3,6 +3,7 @@ import { ModalWrapper } from '../ui/ModalWrapper';
 import { motion } from 'framer-motion';
 import { CloseIcon } from '../icons';
 import { ContactForm } from '../main/faq/ContactForm';
+import { useTranslations } from 'next-intl';
 
 interface IContactFormModalProps {
   isOpen: boolean;
@@ -12,6 +13,8 @@ export const ContactFormModal = ({
   isOpen,
   setIsOpen,
 }: IContactFormModalProps): React.JSX.Element => {
+  const t = useTranslations('supportPage');
+
   return (
     <ModalWrapper
       isOpen={isOpen}
@@ -28,7 +31,10 @@ export const ContactFormModal = ({
       >
         <CloseIcon className="w-6 h-6" />
       </motion.button>
-      <ContactForm buttonTxt="Send a message" title="Write your question" />
+      <ContactForm
+        buttonTxt={t('contactForm.buttonTxt')}
+        title={t('contactForm.title')}
+      />
     </ModalWrapper>
   );
 };

@@ -5,6 +5,13 @@ import { Section } from '../ui/Section';
 import { HighlightText } from '../supportPage/HighlightText';
 import { Button } from '../ui/Button';
 
+const grantsFormUrl = {
+  applyGrant:
+    'https://docs.google.com/forms/d/e/1FAIpQLSey_7np8TOcoGESChYpmkEcFInP3MbAPSrezJ3rXXkJIB_emg/viewform?usp=publish-editor',
+  becomeGrantor:
+    'https://docs.google.com/forms/d/e/1FAIpQLSezqVrFxzA0NTrVICaagDiEGyPyvcdkpvp71za4grMFtWDGfQ/viewform?usp=publish-editor',
+};
+
 export const GrantsHero = (): JSX.Element => {
   const t = useTranslations('grantsPage');
   return (
@@ -20,11 +27,31 @@ export const GrantsHero = (): JSX.Element => {
           />
         </p>
         <div className="flex flex-col gap-3 md:flex-row md:gap-4 lg:gap-8 justify-center">
-          <Button variant="primary" className="w-full md:w-39.75 lg:w-48.25">
-            {t('applyBtn')}
+          <Button
+            asChild
+            variant="primary"
+            className="w-full md:w-39.75 lg:w-48.25"
+          >
+            <a
+              href={grantsFormUrl.applyGrant}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t('applyBtn')}
+            </a>
           </Button>
-          <Button variant="secondary" className="w-full md:w-39.75 lg:w-48.25">
-            {t('becomeBtn')}
+          <Button
+            asChild
+            variant="secondary"
+            className="w-full md:w-39.75 lg:w-48.25"
+          >
+            <a
+              href={grantsFormUrl.becomeGrantor}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t('becomeBtn')}
+            </a>
           </Button>
         </div>
       </div>
