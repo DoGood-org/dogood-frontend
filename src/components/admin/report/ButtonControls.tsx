@@ -10,6 +10,7 @@ export const ButtonControls: React.FC<ButtonControlsProps> = ({
   buttonClassName = 'w-[112px]',
   rejectLabel,
   approveLabel,
+  disabled = false,
   variant = 'primary',
 }) => {
   const t = useTranslations('adminReport');
@@ -23,7 +24,12 @@ export const ButtonControls: React.FC<ButtonControlsProps> = ({
       >
         {rejectLabel || t('rejected')}
       </Button>
-      <Button variant={variant} className={buttonClassName} onClick={onApprove}>
+      <Button
+        variant={variant}
+        className={buttonClassName}
+        onClick={onApprove}
+        disabled={disabled}
+      >
         {approveLabel || t('approved')}
       </Button>
     </div>

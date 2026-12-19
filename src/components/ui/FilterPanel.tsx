@@ -16,15 +16,12 @@ export const FilterPanel = ({
   config: FilterConfig[];
   onFilterChange?: (filters: FilterValues) => void;
   className?: string;
-  /** Optional — hydrate from URL so deep links render the correct selection */
   initialValues?: FilterValues;
 }): JSX.Element => {
   const [values, setValues] = useState<FilterValues>(initialValues ?? {});
 
-  // Keep panel in sync when the URL changes externally (e.g. back/forward)
   useEffect(() => {
     if (initialValues) setValues(initialValues);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify(initialValues)]);
 
   const updateValue = (key: string, value: FilterValues[string]): void => {

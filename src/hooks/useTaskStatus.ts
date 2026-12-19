@@ -4,13 +4,11 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
-import { changeTaskStatusService } from '@/services/taskService';
-import { IAdminTask } from '@/types/admin';
-
-type TaskStatus = 'COMPLETED' | 'REJECTED';
+import { ITaskApi, updateTaskStatusService } from '@/services/taskService';
+import { TaskStatus } from '@/types/tasks.type';
 
 interface UpdateStatusPayload {
-  taskId: IAdminTask['id'];
+  taskId: ITaskApi['id'];
   status: TaskStatus;
   rejectionReason?: string;
 }
@@ -48,7 +46,7 @@ export const useTaskStatus = (
 
     setIsChanging(true);
 
-    const result = await changeTaskStatusService(
+    const result = await updateTaskStatusService(
       taskId,
       status,
       status === 'REJECTED' ? rejectionReason : undefined

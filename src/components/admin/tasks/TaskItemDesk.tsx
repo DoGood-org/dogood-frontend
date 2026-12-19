@@ -18,7 +18,7 @@ export const TaskItemDesk = ({
   return (
     <div className="flex w-full bg-modal gap-4 rounded-md p-6 hover:shadow-admin hover:border-[#00BC7D1A] focus:shadow-admin focus:border-[#00BC7D1A] cursor-pointer">
       <Image
-        src={task.picture ? task.picture : '/account/avatar.png'}
+        src={task.image ? task.image : '/account/avatar.png'}
         alt={task.title}
         width={76}
         height={76}
@@ -41,9 +41,9 @@ export const TaskItemDesk = ({
           <div className="flex gap-2">
             <span className="text-text-help">{t('organizedBy')}</span>
             <span>
-              {task.host?.type === 'USER'
-                ? task.host?.user?.name
-                : task.host?.organization?.name}
+              {task.organizedBy?.type === 'USER'
+                ? task.organizedBy?.name
+                : task.organizedBy?.name}
             </span>
           </div>
           <TaskAdminMenu task={task} />

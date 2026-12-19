@@ -1,16 +1,34 @@
 'use client';
 
-import React, { JSX } from 'react';
-import { HeaderItem, ReportListDeskProps } from '@/types/reportType';
+import React, { JSX, useCallback } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+
+import { HeaderItem } from '@/types/reportType';
 import { ReportItemDesk } from './ReportItemDesk';
 import { Slider } from '@/components/ui/Slider';
-import { useTranslations } from 'next-intl';
+import { Pagination } from '@/components/ui/Pagination';
 import { OrgNoFound } from '../organizations/OrgNoFound';
+import { ReportListProps } from '@/types/admin';
 
 export const ReportListDesk = ({
   reports,
-}: ReportListDeskProps): JSX.Element => {
+  page,
+  pagination,
+  itemsPerSlide = 6,
+}: ReportListProps): JSX.Element => {
   const t = useTranslations('adminReport');
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const goToPage = useCallback(
+    (nextPage: number) => {
+      const params = new URLSearchParams(searchParams.toString());
+      params.set('page', String(nextPage));
+      router.push(`?${params.toString()}`, { scroll: false });
+    },
+    [router, searchParams]
+  );
 
   const HEADER_ITEMS: HeaderItem[] = [
     { label: t('id') },
@@ -20,6 +38,8 @@ export const ReportListDesk = ({
     { label: t('status') },
     { label: t('date') },
   ];
+
+  const showPagination = pagination !== null && pagination.totalPages > 1;
 
   return (
     <>
@@ -44,12 +64,20 @@ export const ReportListDesk = ({
           containerClassName="lg:max-w-[1018px]"
           itemClassName="p-0 w-full"
           listClassName="gap-6 w-full"
-          showPagination={true}
+          showPagination={false}
           items={reports}
-          itemsPerSlide={6}
+          itemsPerSlide={itemsPerSlide}
           renderItem={(report, idx) => (
             <ReportItemDesk key={`${idx}-${report.id}`} report={report} />
           )}
+        />
+      )}
+
+      {showPagination && pagination && (
+        <Pagination
+          currentPage={page - 1}
+          totalPages={pagination.totalPages}
+          onPageChange={(newPage) => goToPage(newPage + 1)}
         />
       )}
     </>

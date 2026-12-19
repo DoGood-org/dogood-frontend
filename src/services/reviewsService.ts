@@ -1,5 +1,10 @@
 import { fetchFromApi, FetchResult } from '@/lib/api/apiFetcher';
-import { IGetAllReviewsResponse, ReviewStatus } from '@/types/admin';
+import { apiRoutes } from '@/lib/server/apiRoutes';
+import {
+  IDeleteReviewResponse,
+  IGetAllReviewsResponse,
+  ReviewStatus,
+} from '@/types/admin';
 import { IReviewsListApiResponse } from '@/types/globalReviews';
 import { ReviewsFormData } from '@/types/globalReviews';
 
@@ -34,6 +39,20 @@ export const changeReviewStatusService = async (
     data: {
       status,
     },
+    auth: true,
+  });
+};
+
+/**
+ * Delete a review
+ * DELETE /reviews/:id
+ */
+
+export const deleteReviewService = async (
+  id: string | number
+): Promise<FetchResult<IDeleteReviewResponse>> => {
+  return fetchFromApi<IDeleteReviewResponse>(apiRoutes.reviews.delete(id), {
+    method: 'DELETE',
     auth: true,
   });
 };

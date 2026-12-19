@@ -3,16 +3,12 @@ import Pending from '@/components/icons/Pending';
 import Approved from '@/components/icons/Approved';
 import Rejected from '@/components/icons/Rejected';
 import { FilterOption } from '@/types/admin';
-// const statusOptions = [
-//   { value: 'pending', label: t('pending') },
-//   { value: 'reviewed', label: t('reviewed') },
-//   { value: 'resolved', label: t('resolved') },
-// ];
-export const getStatusReportOptions = (
+
+export const getTaskStatusOptions = (
   t: (key: string) => string
 ): FilterOption[] => [
   {
-    value: 'Pending',
+    value: 'PENDING',
     label: (
       <span className="flex items-center gap-2">
         <Pending /> {t('pending')}
@@ -20,18 +16,18 @@ export const getStatusReportOptions = (
     ),
   },
   {
-    value: 'Resolved',
+    value: 'COMPLETED',
     label: (
       <span className="flex items-center gap-2">
-        <Approved /> {t('resolved')}
+        <Approved /> {t('completed')}
       </span>
     ),
   },
   {
-    value: 'Reviewed',
+    value: 'REJECTED',
     label: (
       <span className="flex items-center gap-2">
-        <Rejected /> {t('reviewed')}
+        <Rejected /> {t('rejected')}
       </span>
     ),
   },

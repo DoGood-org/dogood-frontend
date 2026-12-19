@@ -4,8 +4,9 @@ import { RenderField } from '../report/RenderField';
 import { RenderRow } from '../report/RenderRow';
 import { TargetTypeBadge } from './TargetTypeBadge';
 import { ReviewAdminMenu } from './ReviewAdminMenu';
-import { EditFormModal } from './EditFormModal';
 import { IAdminReviews } from '@/types/admin';
+import { ActionModal } from '@/components/ui/ActionModal';
+import { EditReviewFormMob } from './EditReviewFormMob';
 
 export const ReviewItemMob = ({
   review,
@@ -75,11 +76,13 @@ export const ReviewItemMob = ({
         </div>
       </div>
       {isModalOpen && (
-        <EditFormModal
-          review={review}
-          isOpen={isModalOpen}
-          setIsOpen={setIsModalOpen}
-        />
+        <ActionModal isOpen={isModalOpen} setIsOpen={setIsModalOpen}>
+          <EditReviewFormMob
+            review={review}
+            setIsOpen={setIsModalOpen}
+            isOpen={isModalOpen}
+          />
+        </ActionModal>
       )}
     </>
   );

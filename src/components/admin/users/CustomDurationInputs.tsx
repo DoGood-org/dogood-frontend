@@ -2,23 +2,8 @@
 
 import { Input } from '@/components/ui/Input';
 import { Label } from '@/components/ui/Label';
+import { CustomDurationInputsProps, CustomDurationValue } from '@/types/admin';
 import React, { JSX } from 'react';
-
-export interface CustomDurationValue {
-  days: string;
-  weeks: string;
-  months: string;
-}
-
-interface CustomDurationInputsProps {
-  value: CustomDurationValue;
-  onChange: (value: CustomDurationValue) => void;
-  labels: {
-    days: string;
-    weeks: string;
-    months: string;
-  };
-}
 
 export const CustomDurationInputs: React.FC<CustomDurationInputsProps> = ({
   value,

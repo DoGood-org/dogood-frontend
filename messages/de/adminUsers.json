@@ -1,6 +1,6 @@
 {
-  "allUsers": "Alle Benutzer",
-  "blockedUsers": "Gesperrte Benutzer",
+  "activeUsers": "Aktive Nutzer",
+  "bannedUsers": "Gesperrte Benutzer",
   "roleUser": "Benutzer",
   "roleAdmin": "Administrator",
   "roleModerator": "Moderator",

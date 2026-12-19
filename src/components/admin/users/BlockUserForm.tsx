@@ -11,10 +11,8 @@ import { toast } from 'react-toastify';
 import { CloseIcon, InfinityIcon } from '@/components/icons';
 import { getBlockedOptions } from '@/utils/getBlockedOptions';
 import { FilterSelect } from '@/components/ui/FilterSelect';
-import {
-  CustomDurationInputs,
-  CustomDurationValue,
-} from './CustomDurationInputs';
+import { CustomDurationValue } from '@/types/admin';
+import { CustomDurationInputs } from './CustomDurationInputs';
 
 export const BlockUserForm: React.FC<DeleteModalControls> = ({
   userId,

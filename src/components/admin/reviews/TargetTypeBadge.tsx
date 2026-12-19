@@ -1,6 +1,7 @@
 import AboutUs from '@/components/icons/AboutUs';
 import Organizations from '@/components/icons/Organizations';
 import UserReview from '@/components/icons/UserReview';
+import { TargetTypeBadgeProps } from '@/types/admin';
 import { JSX } from 'react';
 
 type TargetType = 'USER' | 'ORGANIZATION' | 'PLATFORM';
@@ -12,12 +13,7 @@ const TARGET_TYPE_COMPONENTS: Record<
   ORGANIZATION: Organizations,
   PLATFORM: AboutUs,
 };
-interface TargetTypeBadgeProps {
-  targetType: string;
-  className?: string;
-  iconClassName?: string;
-  isTargetType?: boolean;
-}
+
 export const TargetTypeBadge = ({
   targetType,
   className = 'flex gap-1 items-center capitalize',

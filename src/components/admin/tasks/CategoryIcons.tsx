@@ -1,13 +1,7 @@
 import { JSX } from 'react';
 import { cn } from '@/lib/utils';
 import { getCategoryConfig } from '@/utils/getCategoryConfig';
-
-interface CategoryIconsProps {
-  categories?: readonly (string | null | undefined)[] | null;
-  sizeClassName?: string;
-  iconClassName?: string;
-  className?: string;
-}
+import { CategoryIconsProps } from '@/types/admin';
 
 export const CategoryIcons = ({
   categories,

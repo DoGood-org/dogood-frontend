@@ -1,39 +1,70 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-import React, { JSX, useState } from 'react';
-import { OrgNoFound } from '../organizations/OrgNoFound';
+import { Filter } from '@/components/icons';
+import { SearchFilter } from '@/components/supportPage/SearchFilter';
+import { ActiveFiltersBar } from '@/components/ui/ActiveFiltersBar';
+import { FilterPanel } from '@/components/ui/FilterPanel';
 import { Slider } from '@/components/ui/Slider';
+import { Pagination } from '@/components/ui/Pagination';
 import { useMediaQuery } from '@/hooks';
-import { getStatusOptions } from '@/utils/getStatusOptions';
+import { FilterConfig, FilterValues, TasksListProps } from '@/types/admin';
+import { getTaskStatusOptions } from '@/utils/getTaskStatusOptions';
 import { getCategoryOptions } from '@/utils/getCategoryOptions';
-import { FilterPanel } from '../../ui/FilterPanel';
-import { ActiveFiltersBar } from '../../ui/ActiveFiltersBar';
+import { useTranslations } from 'next-intl';
+import { useRouter, useSearchParams } from 'next/navigation';
+import React, { useCallback, useState } from 'react';
+import { OrgNoFound } from '../organizations/OrgNoFound';
 import TaskItemMob from './TaskItemMob';
 import { TaskItemDesk } from './TaskItemDesk';
-import { SearchFilter } from '@/components/supportPage/SearchFilter';
-import { applyTasksFilters } from '@/utils/filterTasks';
-import { Filter } from '@/components/icons';
-import { FilterConfig, FilterValues, TasksListProps } from '@/types/admin';
+
 export const TasksList = ({
   tasks,
+  page,
+  pagination,
   itemsPerSlide = 6,
-}: TasksListProps): JSX.Element => {
+}: TasksListProps): React.JSX.Element => {
   const t = useTranslations('adminTasks');
   const isMobile = useMediaQuery('(max-width: 767px)');
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
-  const [filters, setFilters] = useState<FilterValues>({});
-  const [resetKey, setResetKey] = useState(0);
-  const [searchQuery, setSearchQuery] = useState<string>('');
   const [isFilterPanelOpen, setIsFilterPanelOpen] = useState<boolean>(false);
+  const [resetKey, setResetKey] = useState(0);
+
+  const searchQuery = searchParams.get('search') ?? '';
+  const urlStatus = searchParams.get('status') ?? '';
+  const urlCategory = searchParams.get('category') ?? '';
+
+  const updateQuery = useCallback(
+    (patch: Record<string, string | undefined>) => {
+      const params = new URLSearchParams(searchParams.toString());
+      Object.entries(patch).forEach(([k, v]) => {
+        if (v === undefined || v === '') params.delete(k);
+        else params.set(k, v);
+      });
+      params.set('page', '1');
+      router.push(`?${params.toString()}`, { scroll: false });
+    },
+    [router, searchParams]
+  );
+
+  const goToPage = useCallback(
+    (nextPage: number) => {
+      const params = new URLSearchParams(searchParams.toString());
+      params.set('page', String(nextPage));
+      router.push(`?${params.toString()}`, { scroll: false });
+    },
+    [router, searchParams]
+  );
+
   const filterConfig: FilterConfig[] = [
     {
       type: 'select',
       key: 'status',
       placeholderKey: 'status',
       placeholder: t('status'),
-      options: getStatusOptions(t),
-      triggerClassName: 'w-[156px] md:w-[140px] lg:w-[240px] ',
+      options: getTaskStatusOptions(t),
+      triggerClassName: 'w-[156px] md:w-[140px] lg:w-[240px]',
     },
     {
       type: 'select',
@@ -41,58 +72,54 @@ export const TasksList = ({
       placeholderKey: 'category',
       placeholder: t('category'),
       options: getCategoryOptions(t),
-      triggerClassName: 'w-[156px] md:w-[140px] lg:w-[240px] ',
+      triggerClassName: 'w-[156px] md:w-[140px] lg:w-[240px]',
     },
   ];
-  const filteredTasks = applyTasksFilters(tasks, filters, searchQuery);
 
   const handleSearch = (query: string): void => {
-    setSearchQuery(query);
+    updateQuery({ search: query });
   };
+
   const handleFilterChange = (newFilters: FilterValues): void => {
-    setFilters(newFilters);
+    updateQuery({
+      status: (newFilters.status as string) || undefined,
+      category: (newFilters.category as string) || undefined,
+    });
   };
 
   const handleResetFilters = (): void => {
-    setFilters({});
-    setSearchQuery('');
+    router.push('?', { scroll: false });
     setResetKey((prev) => prev + 1);
   };
+
+  // ── display helpers ────────────────────────────────────────────────
 
   const formatFilterLabel = (
     key: keyof FilterValues,
     value: unknown
   ): string => {
-    return String(value);
+    return String(value).toLowerCase();
   };
 
-  const activeFilters = (
-    Object.entries(filters) as [keyof FilterValues, unknown][]
-  )
-    .filter(([, value]) => {
-      if (value == null) return false;
-      if (typeof value === 'string') return value.trim().length > 0;
-      if (typeof value === 'object' && 'from' in (value as object)) {
-        return Boolean((value as { from?: Date }).from);
-      }
-      return true;
-    })
-    .map(([key, value]) => formatFilterLabel(key, value));
+  const activeFilters: string[] = [];
+  if (searchQuery) activeFilters.push(searchQuery);
+  if (urlStatus) activeFilters.push(formatFilterLabel('status', urlStatus));
+  if (urlCategory)
+    activeFilters.push(formatFilterLabel('category', urlCategory));
 
   const handleRemoveFilter = (label: string): void => {
-    const newFilters = { ...filters };
-    const keyToRemove = (
-      Object.keys(newFilters) as (keyof FilterValues)[]
-    ).find((k) => formatFilterLabel(k, newFilters[k]) === label);
-
-    if (keyToRemove) {
-      delete newFilters[keyToRemove];
-      setFilters(newFilters);
-    }
+    if (label === searchQuery) return updateQuery({ search: undefined });
+    if (label === formatFilterLabel('status', urlStatus))
+      return updateQuery({ status: undefined });
+    if (label === formatFilterLabel('category', urlCategory))
+      return updateQuery({ category: undefined });
   };
+
+  const showPagination = pagination !== null && pagination.totalPages > 1;
+  console.log(tasks);
   return (
     <>
-      <div className="flex flex-col gap-2 md:gap-6 lg:max-w-[1018px]">
+      <div className="flex flex-col gap-2 md:gap-6 lg:max-w-254.5">
         <div className="flex flex-col gap-2 md:flex-row md:gap-4">
           <div className="flex justify-between">
             {isMobile && (
@@ -114,12 +141,17 @@ export const TasksList = ({
               labelClassName="md:w-[304px] lg:w-[501px]"
             />
           </div>
-          <div className=" flex w-full">
+          <div className="flex w-full">
             {(isFilterPanelOpen || !isMobile) && (
               <FilterPanel
                 config={filterConfig}
                 onFilterChange={handleFilterChange}
                 key={resetKey}
+                initialValues={{
+                  status: urlStatus,
+                  category: urlCategory,
+                }}
+                className="md:gap-2"
               />
             )}
           </div>
@@ -130,11 +162,12 @@ export const TasksList = ({
           onRemoveFilter={handleRemoveFilter}
         />
       </div>
-      {filteredTasks.length === 0 ? (
+
+      {tasks.length === 0 ? (
         <OrgNoFound />
       ) : isMobile ? (
         <ul className="flex flex-col gap-2">
-          {filteredTasks.map((task) => (
+          {tasks.map((task) => (
             <li key={task.id}>
               <TaskItemMob task={task} searchQuery={searchQuery} />
             </li>
@@ -145,12 +178,20 @@ export const TasksList = ({
           containerClassName="lg:max-w-[1018px]"
           itemClassName="p-0 w-full"
           listClassName="gap-6 w-full"
-          showPagination={true}
-          items={filteredTasks}
+          showPagination={false}
+          items={tasks}
           itemsPerSlide={itemsPerSlide}
           renderItem={(task) => (
             <TaskItemDesk key={task.id} task={task} searchQuery={searchQuery} />
           )}
+        />
+      )}
+
+      {showPagination && pagination && (
+        <Pagination
+          currentPage={page - 1}
+          totalPages={pagination.totalPages}
+          onPageChange={(newPage) => goToPage(newPage + 1)}
         />
       )}
     </>

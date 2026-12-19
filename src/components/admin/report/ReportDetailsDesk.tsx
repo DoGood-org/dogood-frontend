@@ -6,29 +6,52 @@ import { RenderField } from './RenderField';
 import { RenderRow } from './RenderRow';
 import { CloseIcon } from '@/components/icons';
 import { ButtonControls } from './ButtonControls';
-import { getStatusReportOptions } from '@/utils/getStatusReportOptions';
 import { FilterSelect } from '@/components/ui/FilterSelect';
-
+import { format } from 'date-fns';
+import { useRouter } from '@/i18n/navigation';
+import { changeReportStatusService } from '@/services/reportService';
+import { toast } from 'react-toastify';
 export const ReportDetailsDesk: React.FC<IReportDetailsMob> = ({
   setIsOpen,
   report,
 }): React.JSX.Element => {
   const t = useTranslations('adminReport');
   const [selectedStatus, setSelectedStatus] = useState<string>(report.status);
-
-  const statusOptions = getStatusReportOptions(t);
+  const [isSaving, setIsSaving] = useState<boolean>(false);
+  const router = useRouter();
+  const statusOptions = [
+    { value: 'PENDING', label: t('pending') },
+    { value: 'REVIEWED', label: t('reviewed') },
+    { value: 'RESOLVED', label: t('resolved') },
+  ];
+  const reasonLabel = t.has(`reasons.${report.reason}`)
+    ? t(`reasons.${report.reason}`)
+    : report.reason;
+  const dateLabel = format(new Date(report.date), 'dd MMM yyyy');
   const handleStatusChange = (value: string): void => {
     setSelectedStatus(value);
   };
 
   const handleReject = (): void => {
-    //TODO: Add Reject Logic
-    console.log('Rejected report:', report.id);
+    setIsOpen(false);
   };
 
-  const handleApprove = (): void => {
-    //TODO: Add Approve Logic
-    console.log('Approved report:', report.id);
+  const handleApprove = async (): Promise<void> => {
+    if (isSaving) return;
+    setIsSaving(true);
+
+    const result = await changeReportStatusService(report.id, selectedStatus);
+
+    setIsSaving(false);
+
+    if (!result.ok) {
+      toast.error(t('statusUpdateFailed'));
+      return;
+    }
+
+    toast.success(t('statusUpdateSuccess'));
+    setIsOpen(false);
+    router.refresh();
   };
 
   return (
@@ -37,7 +60,7 @@ export const ReportDetailsDesk: React.FC<IReportDetailsMob> = ({
         <RenderField
           label={t('id')}
           value={<span>{report.id}</span>}
-          className="flex-row items-center gap-2"
+          className="flex-row items-center gap-2 "
           labelClassName="font-medium"
           valueClassName="min-w-0"
         />
@@ -50,15 +73,15 @@ export const ReportDetailsDesk: React.FC<IReportDetailsMob> = ({
         <RenderField
           label={t('reason')}
           value={
-            <span className="truncate block " title={report.reason}>
-              {report.reason}
+            <span className="truncate block" title={reasonLabel}>
+              {reasonLabel}
             </span>
           }
           className="flex-5"
         />
         <RenderField
           label={t('date')}
-          value={<span className="whitespace-nowrap">{report.date}</span>}
+          value={<span className="whitespace-nowrap">{dateLabel}</span>}
           className="flex-1"
         />
       </RenderRow>

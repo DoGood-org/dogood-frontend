@@ -4,7 +4,7 @@ import Approved from '@/components/icons/Approved';
 import Rejected from '@/components/icons/Rejected';
 import { FilterOption } from '@/types/admin';
 
-export const getStatusOptions = (
+export const getReviewsStatusOptions = (
   t: (key: string) => string
 ): FilterOption[] => [
   {

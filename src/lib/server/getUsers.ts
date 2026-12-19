@@ -1,5 +1,6 @@
 import { headers } from 'next/headers';
 import type { IGetAllUsersResponse, UsersQueryParams } from '@/types/admin';
+import { apiRoutes } from './apiRoutes';
 
 export const getServerAllUsers = async (
   params: UsersQueryParams = {}
@@ -17,7 +18,7 @@ export const getServerAllUsers = async (
   });
 
   const qs = query.toString();
-  const url = `${cleanBackend}/admin/users${qs ? `?${qs}` : ''}`;
+  const url = `${cleanBackend}${apiRoutes.admin.getAllUsers}${qs ? `?${qs}` : ''}`;
 
   const res = await fetch(url, {
     method: 'GET',

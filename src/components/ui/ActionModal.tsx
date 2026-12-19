@@ -9,7 +9,7 @@ interface TaskActionModalProps {
   children: ReactNode;
 }
 
-export const TaskActionModal: React.FC<TaskActionModalProps> = ({
+export const ActionModal: React.FC<TaskActionModalProps> = ({
   isOpen,
   setIsOpen,
   children,

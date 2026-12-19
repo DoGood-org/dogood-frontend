@@ -1,4 +1,3 @@
-// app/admin/users/UsersList.tsx
 'use client';
 
 import { Filter } from '@/components/icons';
@@ -6,6 +5,7 @@ import { SearchFilter } from '@/components/supportPage/SearchFilter';
 import { ActiveFiltersBar } from '@/components/ui/ActiveFiltersBar';
 import { FilterPanel } from '@/components/ui/FilterPanel';
 import { Slider } from '@/components/ui/Slider';
+import { Pagination } from '@/components/ui/Pagination';
 import { useMediaQuery } from '@/hooks';
 import { FilterConfig, FilterValues, UsersListProps } from '@/types/admin';
 import { getUserRoleOptions } from '@/utils/getUserRoleOptions';
@@ -16,10 +16,13 @@ import React, { useCallback, useState } from 'react';
 import { OrgNoFound } from '../organizations/OrgNoFound';
 import { UserItemMob } from './UserItemMob';
 import { UserItemDesk } from './UserItemDesk';
-import { format } from 'date-fns';
+import { format, startOfDay, endOfDay, parseISO, isValid } from 'date-fns';
+import type { DateRange } from 'react-day-picker';
 
 export const UsersList = ({
   users,
+  page,
+  pagination,
   itemsPerSlide = 6,
 }: UsersListProps): React.JSX.Element => {
   const t = useTranslations('adminUsers');
@@ -30,10 +33,11 @@ export const UsersList = ({
   const [isFilterPanelOpen, setIsFilterPanelOpen] = useState<boolean>(false);
   const [resetKey, setResetKey] = useState(0);
 
-  // URL is the single source of truth — same values the server used
   const searchQuery = searchParams.get('name') ?? '';
   const urlRole = searchParams.get('role') ?? '';
   const urlStatus = searchParams.get('status') ?? '';
+  const urlFrom = searchParams.get('registeredFrom');
+  const urlTo = searchParams.get('registeredTo');
 
   const updateQuery = useCallback(
     (patch: Record<string, string | undefined>) => {
@@ -48,6 +52,15 @@ export const UsersList = ({
     [router, searchParams]
   );
 
+  const goToPage = useCallback(
+    (nextPage: number) => {
+      const params = new URLSearchParams(searchParams.toString());
+      params.set('page', String(nextPage));
+      router.push(`?${params.toString()}`, { scroll: false });
+    },
+    [router, searchParams]
+  );
+
   const filterConfig: FilterConfig[] = [
     {
       type: 'select',
@@ -55,7 +68,7 @@ export const UsersList = ({
       placeholderKey: 'status',
       placeholder: t('status'),
       options: getUserStatusOptions(t),
-      triggerClassName: 'w-22.5 md:w-22 md:text-xs lg:w-40',
+      triggerClassName: ' md:text-xs w-25 md:w-22 lg:w-40',
     },
     {
       type: 'select',
@@ -63,13 +76,13 @@ export const UsersList = ({
       placeholderKey: 'role',
       placeholder: t('role'),
       options: getUserRoleOptions(t),
-      triggerClassName: 'w-22.5 md:w-22 md:text-xs lg:w-40',
+      triggerClassName: ' md:text-xs w-25 md:w-22 lg:w-40',
     },
     {
       type: 'date',
-      key: 'date',
-      mode: 'single',
-      className: 'w-22.5 md:w-22 md:text-xs lg:w-40',
+      key: 'dateRange',
+      mode: 'range',
+      className: 'w-25 md:w-22 lg:w-40',
     },
   ];
 
@@ -78,13 +91,15 @@ export const UsersList = ({
   };
 
   const handleFilterChange = (newFilters: FilterValues): void => {
+    const range = newFilters.dateRange as DateRange | undefined;
+
     updateQuery({
       role: (newFilters.role as string) || undefined,
       status: (newFilters.status as string) || undefined,
-      registeredFrom:
-        newFilters.date instanceof Date
-          ? newFilters.date.toISOString()
-          : undefined,
+      registeredFrom: range?.from
+        ? startOfDay(range.from).toISOString()
+        : undefined,
+      registeredTo: range?.to ? endOfDay(range.to).toISOString() : undefined,
     });
   };
 
@@ -93,31 +108,66 @@ export const UsersList = ({
     setResetKey((prev) => prev + 1);
   };
 
-  const formatFilterLabel = (key: string, value: unknown): string => {
-    if (key === 'registeredFrom' && typeof value === 'string') {
-      return format(new Date(value), 'dd MMM');
+  // ── display helpers ────────────────────────────────────────────────
+
+  const formatRangeLabel = (
+    fromISO: string | null,
+    toISO: string | null
+  ): string => {
+    const from = fromISO ? parseISO(fromISO) : null;
+    const to = toISO ? parseISO(toISO) : null;
+    const fromValid = from && isValid(from);
+    const toValid = to && isValid(to);
+
+    if (fromValid && toValid) {
+      return `${format(from!, 'dd MMM')} – ${format(to!, 'dd MMM')}`;
     }
-    return String(value);
+    if (fromValid) return `from ${format(from!, 'dd MMM')}`;
+    if (toValid) return `until ${format(to!, 'dd MMM')}`;
+    return '';
+  };
+
+  const formatFilterLabel = (
+    key: keyof FilterValues,
+    value: unknown
+  ): string => {
+    if (key === 'dateRange' && value && typeof value === 'object') {
+      const range = value as { from?: Date; to?: Date };
+      const from = range.from ? format(range.from, 'dd MMM') : '';
+      const to = range.to ? format(range.to, 'dd MMM') : '';
+      return from && to ? `${from} – ${to}` : from || to || '';
+    }
+    return String(value).toLowerCase();
   };
 
   const activeFilters: string[] = [];
   if (searchQuery) activeFilters.push(searchQuery);
   if (urlRole) activeFilters.push(formatFilterLabel('role', urlRole));
   if (urlStatus) activeFilters.push(formatFilterLabel('status', urlStatus));
-  const urlFrom = searchParams.get('registeredFrom');
-  if (urlFrom) activeFilters.push(formatFilterLabel('registeredFrom', urlFrom));
+  const rangeLabel = urlFrom || urlTo ? formatRangeLabel(urlFrom, urlTo) : '';
+  if (rangeLabel) activeFilters.push(rangeLabel);
 
   const handleRemoveFilter = (label: string): void => {
     if (label === searchQuery) return updateQuery({ name: undefined });
     if (label === urlRole) return updateQuery({ role: undefined });
     if (label === urlStatus) return updateQuery({ status: undefined });
-    if (urlFrom && label === formatFilterLabel('registeredFrom', urlFrom)) {
+    if (rangeLabel && label === rangeLabel) {
       return updateQuery({
         registeredFrom: undefined,
         registeredTo: undefined,
       });
     }
   };
+
+  const initialDateRange: DateRange | undefined =
+    urlFrom || urlTo
+      ? {
+          from: urlFrom ? parseISO(urlFrom) : undefined,
+          to: urlTo ? parseISO(urlTo) : undefined,
+        }
+      : undefined;
+
+  const showPagination = pagination !== null && pagination.totalPages > 1;
 
   return (
     <>
@@ -149,7 +199,11 @@ export const UsersList = ({
                 config={filterConfig}
                 onFilterChange={handleFilterChange}
                 key={resetKey}
-                initialValues={{ role: urlRole, status: urlStatus }}
+                initialValues={{
+                  role: urlRole,
+                  status: urlStatus,
+                  dateRange: initialDateRange,
+                }}
                 className="md:gap-2"
               />
             )}
@@ -183,6 +237,14 @@ export const UsersList = ({
           renderItem={(user) => (
             <UserItemDesk key={user.id} user={user} searchQuery={searchQuery} />
           )}
+        />
+      )}
+
+      {showPagination && pagination && (
+        <Pagination
+          currentPage={page - 1}
+          totalPages={pagination.totalPages}
+          onPageChange={(newPage) => goToPage(newPage + 1)}
         />
       )}
     </>

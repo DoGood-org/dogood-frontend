@@ -252,7 +252,7 @@ export const getStatusStyles = (
   status: string
 ): { className: string; style: React.CSSProperties } => {
   const baseStyles =
-    'px-2 py-1 rounded-sm font-medium capitalize border-0 text-xs w-[80px] md:w-[70px] lg:w-[90px] lg:text-base cursor-pointer';
+    'flex px-2 py-1 rounded-sm font-medium capitalize border-0 text-xs w-[80px] md:w-[75px] lg:w-[90px] lg:text-base cursor-pointer justify-center items-center text-center whitespace-nowrap';
 
   const statusConfig: Record<
     string,

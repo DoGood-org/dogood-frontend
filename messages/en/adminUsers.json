@@ -1,6 +1,6 @@
 {
-  "allUsers": "All Users",
-  "blockedUsers": "Blocked Users",
+  "activeUsers": "Active users",
+  "bannedUsers": "Banned users",
   "roleUser": "User",
   "roleAdmin": "Admin",
   "roleModerator": "Moderator",
@@ -9,7 +9,7 @@
   "role": "Role",
   "all": "All",
   "filterPlaceholder": "Search by name, email",
-  "blocked": "Blocked",
+  "blocked": "Banned",
   "user": "User",
   "admin": "Admin",
   "moderator": "Moderator",

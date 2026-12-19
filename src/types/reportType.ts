@@ -65,5 +65,6 @@ export interface ButtonControlsProps {
   buttonClassName?: string;
   rejectLabel?: string;
   approveLabel?: string;
+  disabled?: boolean;
   variant?: 'primary' | 'secondary';
 }

@@ -11,5 +11,12 @@
   "reviewed": "Reviewed",
   "resolved": "Resolved",
   "rejected": "Reject",
-  "approved": "Approve"
+  "approved": "Approve",
+  "reasons": {
+    "INAPPROPRIATE_NICKNAME": "Inappropriate nickname",
+    "ADULT_CONTENT_PHOTO": "Adult content in photo",
+    "PROFANE_DESCRIPTION": "Profane description"
+  },
+  "statusUpdateFailed": "Failed to update status",
+  "statusUpdateSuccess": "Status updated successfully"
 }

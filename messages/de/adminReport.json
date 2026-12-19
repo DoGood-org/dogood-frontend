@@ -11,5 +11,12 @@
   "reviewed": "Überprüft",
   "resolved": "Beschlossen",
   "rejected": "Ablehnen",
-  "approved": "Genehmigen"
+  "approved": "Genehmigen",
+  "reasons": {
+    "INAPPROPRIATE_NICKNAME": "Unangemessener Spitzname",
+    "ADULT_CONTENT_PHOTO": "Erwachseneninhalte in Foto",
+    "PROFANE_DESCRIPTION": "Beleidigende Beschreibung"
+  },
+  "statusUpdateFailed": "Status konnte nicht aktualisiert werden",
+  "statusUpdateSuccess": "Status erfolgreich aktualisiert"
 }

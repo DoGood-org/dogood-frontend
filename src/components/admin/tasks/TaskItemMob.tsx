@@ -6,7 +6,6 @@ import { TaskAdminMenu } from './TaskAdminMenu';
 import { useTranslations } from 'next-intl';
 import { HighlightText } from '@/components/supportPage/HighlightText';
 import { IAdminTask } from '@/types/admin';
-
 const TaskItemMob = ({
   task,
   searchQuery,
@@ -24,7 +23,7 @@ const TaskItemMob = ({
       </span>
       <div className="flex gap-2">
         <Image
-          src={task.picture ? task.picture : '/account/avatar.png'}
+          src={task.image ? task.image : '/account/avatar.png'}
           alt={task.title}
           width={76}
           height={76}
@@ -33,9 +32,9 @@ const TaskItemMob = ({
         <div className="w-full flex flex-col justify-between items-start">
           <span className="text-text-help mb-2">Organized by: </span>
           <span>
-            {task.host?.type === 'USER'
-              ? task.host?.user?.name
-              : task.host?.organization?.name}
+            {task.organizedBy?.type === 'USER'
+              ? task.organizedBy?.name
+              : task.organizedBy?.name}
           </span>
           <div className="w-full flex justify-between items-center">
             <span className="flex gap-3">

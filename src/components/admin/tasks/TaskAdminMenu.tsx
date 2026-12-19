@@ -10,7 +10,8 @@ import { ActionConfig, IAdminTask } from '@/types/admin';
 import { useTaskStatus } from '@/hooks/useTaskStatus';
 import { DeleteTaskForm } from './DeleteTaskForm';
 import { RejectTaskForm } from './RejectTaskForm';
-import { TaskActionModal } from '../../ui/TaskActionModal';
+import { ActionModal } from '../../ui/ActionModal';
+import { TaskStatus } from '@/types/tasks.type';
 
 export const TaskAdminMenu = ({ task }: { task: IAdminTask }): JSX.Element => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -21,11 +22,11 @@ export const TaskAdminMenu = ({ task }: { task: IAdminTask }): JSX.Element => {
 
   const actions: ActionConfig[] = [
     {
-      id: 'confirmed',
+      id: 'completed',
       icon: Approved,
-      label: t('approved'),
+      label: t('completed'),
       action: (): void => {
-        void updateStatus({ taskId: task.id, status: 'COMPLETED' });
+        void updateStatus({ taskId: task.id, status: TaskStatus.COMPLETED });
       },
     },
     {
@@ -72,18 +73,15 @@ export const TaskAdminMenu = ({ task }: { task: IAdminTask }): JSX.Element => {
         "
         className="py-0"
       />
-      <TaskActionModal
-        isOpen={isDeleteModalOpen}
-        setIsOpen={setIsDeleteModalOpen}
-      >
+      <ActionModal isOpen={isDeleteModalOpen} setIsOpen={setIsDeleteModalOpen}>
         <DeleteTaskForm
           taskId={task.id}
           isOpen={isDeleteModalOpen}
           setIsOpen={setIsDeleteModalOpen}
         />
-      </TaskActionModal>
+      </ActionModal>
 
-      <TaskActionModal
+      <ActionModal
         isOpen={isRejectedModalOpen}
         setIsOpen={setIsRejectedModalOpen}
       >
@@ -92,7 +90,7 @@ export const TaskAdminMenu = ({ task }: { task: IAdminTask }): JSX.Element => {
           isOpen={isRejectedModalOpen}
           setIsOpen={setIsRejectedModalOpen}
         />
-      </TaskActionModal>
+      </ActionModal>
     </div>
   );
 };

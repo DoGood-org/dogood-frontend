@@ -78,6 +78,7 @@ export { default as Icon } from './Icon';
 export { default as Icons8Visa } from './Icons8Visa';
 export { default as IcOutlineFacebook } from './IcOutlineFacebook';
 export { default as IcTwotonePlus } from './IcTwotonePlus';
+export { default as InfinityIcon } from './InfinityIcon';
 export { default as Info } from './Info';
 export { default as Jcb } from './Jcb';
 export { default as Lamp } from './Lamp';

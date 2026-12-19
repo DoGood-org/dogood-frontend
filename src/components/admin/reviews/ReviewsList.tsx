@@ -1,21 +1,24 @@
 'use client';
 
+import React, { JSX, useCallback, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import React, { JSX, useState } from 'react';
-import { OrgNoFound } from '../organizations/OrgNoFound';
+import { format } from 'date-fns';
+
+import { useMediaQuery } from '@/hooks';
 import { Slider } from '@/components/ui/Slider';
 import { Star } from '@/components/icons';
-import { FilterPanel } from '../../ui/FilterPanel';
+import { FilterPanel } from '@/components/ui/FilterPanel';
+import { ActiveFiltersBar } from '@/components/ui/ActiveFiltersBar';
+import { OrgNoFound } from '../organizations/OrgNoFound';
 import { ButtonsPanel } from './ButtonsPanel';
-import { ActiveFiltersBar } from '../../ui/ActiveFiltersBar';
 import { ReviewItemDesk } from './ReviewItemDesk';
 import { ReviewItemMob } from './ReviewItemMob';
+
 import { HeaderItem } from '@/types/reportType';
-import { useMediaQuery } from '@/hooks';
-import { format } from 'date-fns';
-import { applyReviewsFilters } from '@/utils/filterReviews';
-import { getStatusOptions } from '@/utils/getStatusOptions';
 import { FilterConfig, FilterValues, ReviewsListProps } from '@/types/admin';
+import { applyReviewsFilters } from '@/utils/filterReviews';
+import { getReviewsStatusOptions } from '@/utils/getReviewsStatusOption';
+
 export const ReviewsList = ({
   reviews,
   itemsPerSlide = 6,
@@ -26,6 +29,7 @@ export const ReviewsList = ({
   const [activeTab, setActiveTab] = useState<string>('');
   const [filters, setFilters] = useState<FilterValues>({});
   const [resetKey, setResetKey] = useState(0);
+
   const HEADER_ITEMS: HeaderItem[] = [
     { label: t('id') },
     { label: t('type') },
@@ -35,6 +39,7 @@ export const ReviewsList = ({
     { label: t('status') },
     { label: t('date') },
   ];
+
   const ratingOptions = Array.from({ length: 5 }, (_, i) => {
     const value = String(i + 1);
     return {
@@ -46,13 +51,14 @@ export const ReviewsList = ({
       ),
     };
   });
+
   const filterConfig: FilterConfig[] = [
     {
       type: 'select',
       key: 'status',
       placeholderKey: 'status',
       placeholder: t('status'),
-      options: getStatusOptions(t),
+      options: getReviewsStatusOptions(t),
       triggerClassName: 'w-22.5 md:w-45 lg:w-75.5',
     },
     {
@@ -65,21 +71,24 @@ export const ReviewsList = ({
     },
     { type: 'date', key: 'dateRange', mode: 'range' },
   ];
+
   const filteredReviews = applyReviewsFilters(reviews, activeTab, filters);
 
-  const handleTabChange = (tab: string): void => {
+  const handleTabChange = useCallback((tab: string): void => {
     setActiveTab(tab);
-  };
+  }, []);
 
-  const handleFilterChange = (newFilters: FilterValues): void => {
+  const handleFilterChange = useCallback((newFilters: FilterValues): void => {
     setFilters(newFilters);
-  };
+  }, []);
 
-  const handleResetFilters = (): void => {
+  const handleResetFilters = useCallback((): void => {
     setFilters({});
     setActiveTab('');
     setResetKey((prev) => prev + 1);
-  };
+  }, []);
+
+  // ── display helpers ────────────────────────────────────────────────
 
   const formatFilterLabel = (
     key: keyof FilterValues,
@@ -91,7 +100,7 @@ export const ReviewsList = ({
       const to = range.to ? format(range.to, 'dd MMM') : '';
       return from && to ? `${from} – ${to}` : from;
     }
-    return String(value);
+    return String(value).toLowerCase();
   };
 
   const activeFilters = (
@@ -119,16 +128,17 @@ export const ReviewsList = ({
       setResetKey((prev) => prev + 1);
     }
   };
+
   return (
     <>
-      <div className="flex flex-col gap-3 md:gap-6 ">
+      <div className="flex flex-col gap-3 md:gap-6 lg:max-w-254.5">
         <ButtonsPanel activeTab={activeTab} onTabChange={handleTabChange} />
         <FilterPanel
           config={filterConfig}
           onFilterChange={handleFilterChange}
           key={resetKey}
+          className="md:gap-2"
         />
-
         <ActiveFiltersBar
           activeFilters={activeFilters}
           onReset={handleResetFilters}
@@ -153,7 +163,7 @@ export const ReviewsList = ({
       {filteredReviews.length === 0 ? (
         <OrgNoFound />
       ) : isMobile ? (
-        <ul>
+        <ul className="flex flex-col gap-2">
           {filteredReviews.map((review) => (
             <li key={review.id}>
               <ReviewItemMob review={review} />

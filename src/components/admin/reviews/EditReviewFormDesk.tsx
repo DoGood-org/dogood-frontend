@@ -11,31 +11,48 @@ import { FilterSelect } from '../../ui/FilterSelect';
 import { RenderUser } from '../report/RenderUser';
 import { Rating } from '@/components/ui/Rating';
 import { ButtonControls } from '../report/ButtonControls';
-import { getStatusOptions } from '@/utils/getStatusOptions';
 import Link from 'next/link';
 import { changeReviewStatusService } from '@/services/reviewsService';
 import { useRouter } from '@/i18n/navigation';
+import { toast } from 'react-toastify';
+import { getReviewsStatusOptions } from '@/utils/getReviewsStatusOption';
 
 export const EditReviewFormDesk: React.FC<EditModalControls> = ({
   review,
   setIsOpen,
 }) => {
   const t = useTranslations('adminReviews');
-  const statusOptions = getStatusOptions(t);
+  const statusOptions = getReviewsStatusOptions(t);
   const [selectedStatus, setSelectedStatus] = useState<string>(review.status);
+  const [isSaving, setIsSaving] = useState<boolean>(false);
   const router = useRouter();
+
   const handleStatusChange = (value: string): void => {
     setSelectedStatus(value);
   };
+
   const handleReject = (): void => {
     setIsOpen(false);
   };
-  const handleApprove = (): void => {
-    changeReviewStatusService(review.id, selectedStatus);
+
+  const handleApprove = async (): Promise<void> => {
+    if (isSaving) return;
+    setIsSaving(true);
+
+    const result = await changeReviewStatusService(review.id, selectedStatus);
+
+    setIsSaving(false);
+
+    if (!result.ok) {
+      toast.error(t('errorEditReview'));
+      return;
+    }
+
+    toast.success(t('successEditReview'));
     setIsOpen(false);
     router.refresh();
   };
-  console.log(review.status);
+
   return (
     <div className="flex flex-col gap-3 rounded-sm p-4 md:p-10 pb-20 w-full">
       <RenderRow className="justify-between items-center">
@@ -140,9 +157,11 @@ export const EditReviewFormDesk: React.FC<EditModalControls> = ({
           valueClassName="min-w-0"
         />
       </RenderRow>
+
       <ButtonControls
         onReject={handleReject}
         onApprove={handleApprove}
+        disabled={isSaving}
         buttonClassName="md:w-[260px] lg:w-[290px]"
         rejectLabel={t('reject')}
         approveLabel={t('approve')}

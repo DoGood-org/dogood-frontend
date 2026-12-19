@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://localhost:4000/api/v1/auth/login
+description: ""
+url: http://localhost:4000/api/v1/reviews/users
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"targetUserId\": \"e862456e-57b9-424b-be9e-0c81ca8d24cb\",\r
+
+    \  \"rating\": 4,\r
+
+    \  \"comment\": \"Good Job!\"\r
+
+    }"
+order: 1000

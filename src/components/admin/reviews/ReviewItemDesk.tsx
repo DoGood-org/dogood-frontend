@@ -2,9 +2,10 @@ import React, { JSX, useState } from 'react';
 import { Star } from '@/components/icons';
 import { TargetTypeBadge } from './TargetTypeBadge';
 import { ReviewAdminMenu } from './ReviewAdminMenu';
-import { EditFormModal } from './EditFormModal';
 import { StatusIcon } from '../tasks/StatusIcon';
 import { IAdminReviews } from '@/types/admin';
+import { ActionModal } from '@/components/ui/ActionModal';
+import { EditReviewFormDesk } from './EditReviewFormDesk';
 
 export const ReviewItemDesk = ({
   review,
@@ -116,11 +117,13 @@ export const ReviewItemDesk = ({
         </div>
       </div>
       {isModalOpen && (
-        <EditFormModal
-          review={review}
-          isOpen={isModalOpen}
-          setIsOpen={setIsModalOpen}
-        />
+        <ActionModal isOpen={isModalOpen} setIsOpen={setIsModalOpen}>
+          <EditReviewFormDesk
+            review={review}
+            setIsOpen={setIsModalOpen}
+            isOpen={isModalOpen}
+          />
+        </ActionModal>
       )}
     </>
   );

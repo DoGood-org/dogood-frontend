@@ -1,25 +1,32 @@
-import { IGetAllReviewsResponse } from '@/types/admin';
 import { headers } from 'next/headers';
+import { apiRoutes } from './apiRoutes';
+import { IGetAllReviewsResponse, ReviewsQueryParams } from '@/types/admin';
 
-export const getServerAllReviews =
-  async (): Promise<IGetAllReviewsResponse | null> => {
-    const h = await headers();
-    const cookie = h.get('cookie') ?? '';
+export const getServerAllReviews = async (
+  params: ReviewsQueryParams = {}
+): Promise<IGetAllReviewsResponse | null> => {
+  const h = await headers();
+  const cookie = h.get('cookie') ?? '';
 
-    const cleanBackend = process.env.NEXT_PUBLIC_API_URL!.replace(/\/+$/, '');
+  const cleanBackend = process.env.NEXT_PUBLIC_API_URL!.replace(/\/+$/, '');
 
-    const res = await fetch(`${cleanBackend}/reviews/admin/all`, {
-      method: 'GET',
-      headers: {
-        Cookie: cookie,
-      },
-      cache: 'no-store',
-    });
-
-    if (!res.ok) {
-      return null;
+  const query = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== '') {
+      query.set(key, String(value));
     }
+  });
 
-    const data = await res.json();
-    return data;
-  };
+  const qs = query.toString();
+  const url = `${cleanBackend}${apiRoutes.admin.getAllReviews}${qs ? `?${qs}` : ''}`;
+
+  const res = await fetch(url, {
+    method: 'GET',
+    headers: { Cookie: cookie },
+    cache: 'no-store',
+  });
+
+  if (!res.ok) return null;
+
+  return res.json();
+};

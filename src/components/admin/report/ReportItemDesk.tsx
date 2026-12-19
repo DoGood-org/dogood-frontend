@@ -3,12 +3,19 @@ import { IReportItem } from '@/types/reportType';
 import { getStatusStyles } from '@/lib/utils';
 import { RenderUser } from './RenderUser';
 import { ReportModal } from './ReportModal';
+import { useTranslations } from 'next-intl';
+import { format } from 'date-fns';
 
 export const ReportItemDesk = ({
   report,
 }: {
   report: IReportItem;
 }): JSX.Element => {
+  const t = useTranslations('adminReport');
+  const reasonLabel = t.has(`reasons.${report.reason}`)
+    ? t(`reasons.${report.reason}`)
+    : report.reason;
+  const dateLabel = format(new Date(report.date), 'dd MMM');
   const columns = [
     {
       key: 'id',
@@ -29,8 +36,8 @@ export const ReportItemDesk = ({
     {
       key: 'reason',
       content: (
-        <span className="truncate block" title={report.reason}>
-          {report.reason}
+        <span className="truncate block" title={reasonLabel}>
+          {reasonLabel}
         </span>
       ),
     },
@@ -41,13 +48,13 @@ export const ReportItemDesk = ({
           className={getStatusStyles(report.status).className}
           style={getStatusStyles(report.status).style}
         >
-          {report.status}
+          {report.status.toLowerCase()}
         </button>
       ),
     },
     {
       key: 'date',
-      content: <span className="whitespace-nowrap">{report.date}</span>,
+      content: <span className="whitespace-nowrap">{dateLabel}</span>,
     },
   ];
 

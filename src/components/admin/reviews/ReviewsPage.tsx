@@ -1,14 +1,29 @@
 import { JSX } from 'react';
 import { Section } from '@/components/ui/Section';
 import { ReviewsList } from './ReviewsList';
-import { IAdminReviews } from '@/types/admin';
+import { IAdminReviews, ReviewsPageProps } from '@/types/admin';
 import { getServerAllReviews } from '@/lib/server/getReviews';
 
-export const ReviewsPage = async (): Promise<JSX.Element> => {
-  const data = await getServerAllReviews();
+export const ReviewsPage = async ({
+  searchParams: sp,
+}: ReviewsPageProps): Promise<JSX.Element> => {
+  const page = Math.max(1, Number(sp.page) || 1);
+  const limit = Number(sp.limit) || 6;
+
+  const data = await getServerAllReviews({
+    page,
+    limit,
+    search: sp.search,
+    status: sp.status,
+    rating: sp.rating,
+    registeredFrom: sp.registeredFrom,
+    registeredTo: sp.registeredTo,
+    sort: sp.sort as 'name' | 'email' | 'role' | 'createdAt' | undefined,
+    sortDirection: sp.sortDirection as 'asc' | 'desc' | undefined,
+  });
 
   const reviews: IAdminReviews[] = data?.data?.reviews ?? [];
-  console.log(reviews);
+  // const pagination = data?.data?.pagination ?? null;
   return (
     <Section
       withContainer={false}

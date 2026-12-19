@@ -10,18 +10,21 @@ import { FilterSelect } from '../../ui/FilterSelect';
 import { RenderUser } from '../report/RenderUser';
 import { Rating } from '@/components/ui/Rating';
 import { ButtonControls } from '../report/ButtonControls';
-import { getStatusOptions } from '@/utils/getStatusOptions';
 import { changeReviewStatusService } from '@/services/reviewsService';
 import { useRouter } from '@/i18n/navigation';
+import { toast } from 'react-toastify';
+import { getReviewsStatusOptions } from '@/utils/getReviewsStatusOption';
 
 export const EditReviewFormMob: React.FC<EditModalControls> = ({
   review,
   setIsOpen,
 }): JSX.Element => {
   const t = useTranslations('adminReviews');
-  const statusOptions = getStatusOptions(t);
+  const statusOptions = getReviewsStatusOptions(t);
 
   const [selectedStatus, setSelectedStatus] = useState<string>(review.status);
+  const [isSaving, setIsSaving] = useState<boolean>(false);
+
   const router = useRouter();
 
   const handleStatusChange = (value: string): void => {
@@ -32,8 +35,20 @@ export const EditReviewFormMob: React.FC<EditModalControls> = ({
     setIsOpen(false);
   };
 
-  const handleApprove = (): void => {
-    changeReviewStatusService(review.id, selectedStatus);
+  const handleApprove = async (): Promise<void> => {
+    if (isSaving) return;
+    setIsSaving(true);
+
+    const result = await changeReviewStatusService(review.id, selectedStatus);
+
+    setIsSaving(false);
+
+    if (!result.ok) {
+      toast.error(t('errorEditReview'));
+      return;
+    }
+
+    toast.success(t('successEditReview'));
     setIsOpen(false);
     router.refresh();
   };
@@ -139,6 +154,7 @@ export const EditReviewFormMob: React.FC<EditModalControls> = ({
         onApprove={handleApprove}
         buttonClassName="md:w-[260px] lg:w-[290px]"
         rejectLabel={t('reject')}
+        disabled={isSaving}
         approveLabel={t('approve')}
       />
     </div>

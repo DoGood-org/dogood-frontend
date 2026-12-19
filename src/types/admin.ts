@@ -4,7 +4,9 @@ import { UserOrganization } from './organization';
 import { ReviewProps } from './reviewType';
 import { FormLocation } from './settings';
 import { CSSProperties, JSX, RefObject } from 'react';
-import { ITaskDetails } from './tasks.type';
+import { IReportItem } from './reportType';
+import { TaskStatus } from './tasks.type';
+import { TaskCategoryEnum } from './createTask.type';
 export interface IAdminOrganizations {
   id: string;
   name: string;
@@ -52,11 +54,28 @@ export type TargetType = 'PLATFORM' | 'USER' | 'ORGANIZATION';
 export type ReviewStatus = 'PENDING' | 'APPROVED' | 'REJECTED';
 export type AuthorType = 'USER' | 'SYSTEM';
 
+export interface ReviewsQueryParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+  status?: string;
+  rating?: string;
+  registeredFrom?: string;
+  registeredTo?: string;
+  sort?: 'name' | 'email' | 'role' | 'createdAt';
+  sortDirection?: 'asc' | 'desc';
+}
 export interface IReviewAuthor {
   id: string;
   name: string;
+  avatar: string | null;
+  email: string | null;
 }
-
+export interface IReviewTargetName {
+  id: string;
+  name: string;
+  avatar: string | null;
+}
 export interface IAdminReviews {
   id: string;
   rating: number;
@@ -65,12 +84,26 @@ export interface IAdminReviews {
   authorUserId: string | null;
   authorOrganizationId: string | null;
   targetType: TargetType;
-  targetUserId: string | null;
   targetOrganizationId: string | null;
   status: ReviewStatus;
   createdAt: string;
   updatedAt: string;
+  targetName: IReviewTargetName;
   author: IReviewAuthor;
+}
+
+export interface ReviewsPageProps {
+  searchParams: {
+    page?: string;
+    limit?: string;
+    search?: string;
+    status?: string;
+    rating?: string;
+    registeredFrom?: string;
+    registeredTo?: string;
+    sort?: string;
+    sortDirection?: string;
+  };
 }
 export interface IGetAllReviewsResponse {
   status: string;
@@ -78,6 +111,10 @@ export interface IGetAllReviewsResponse {
   data: {
     reviews: IAdminReviews[];
   };
+}
+export interface IDeleteReviewResponse {
+  status: string;
+  code: string;
 }
 export interface ActiveFiltersBarProps {
   activeFilters: string[];
@@ -168,36 +205,77 @@ export type DatePickerProps = DatePickerRangeProps | DatePickerSingleProps;
 
 export type DateRangePickerProps = Omit<DatePickerRangeProps, 'mode'>;
 
+export interface TargetTypeBadgeProps {
+  targetType: string;
+  className?: string;
+  iconClassName?: string;
+  isTargetType?: boolean;
+}
 /** -------------------admin tasks ------------------- */
 export interface IAdminTask {
   id: string;
+  image: string | null;
   title: string;
-  description: string;
-  picture: string | null;
-  startDate: string;
-  startTime: string;
-  endDate: string;
-  location: { lat: number; lng: number };
-  locationName: string;
+  location: {
+    name: string;
+    country: string;
+    region: string;
+    city: string;
+  };
+  organizedBy: {
+    avatar: string | null;
+    id: string;
+    name: string;
+    type: 'USER' | 'ORGANIZATION';
+  };
+  status: TaskStatus;
+  categories: TaskCategoryEnum[];
+}
+export interface TasksQueryParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+  category?: string;
+  status?: string;
+}
+export interface IGetAllTasksAdminResponse {
   status: string;
-  amount: number | null;
-  currentAmount: number | null;
-  currency: string | null;
-  requirements: string;
-  categories: string[];
-  host: ITaskDetails['host'];
-  joinedUsers: Array<{ id: number; name: string }>;
+  code: string;
+  data: {
+    tasks: IAdminTask[];
+  };
+  pagination: IPagination;
+}
+export interface TasksPageProps {
+  searchParams: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    category?: string;
+    status?: string;
+  };
 }
 export interface TasksListProps {
   tasks: IAdminTask[];
+  page: number;
+  pagination: IPagination | null;
   itemsPerSlide?: number;
 }
+export interface CategoryIconsProps {
+  categories?: readonly (string | null | undefined)[] | null;
+  sizeClassName?: string;
+  iconClassName?: string;
+  className?: string;
+}
 /** -------------------admin users ------------------- */
+export type UserStatus = 'ACTIVE' | 'BANNED';
+export type UserRole = 'ADMIN' | 'USER';
 export interface IAdminUser {
   id: string;
   name: string;
   email: string;
-  role: string;
+  role: UserRole;
+  status: UserStatus;
   avatar: string | null;
   createdAt: string;
 }
@@ -211,8 +289,23 @@ export interface IPagination {
   hasPreviousPage: boolean;
 }
 
+export interface UsersPageProps {
+  searchParams: {
+    page?: string;
+    limit?: string;
+    name?: string;
+    role?: string;
+    status?: string;
+    registeredFrom?: string;
+    registeredTo?: string;
+    sort?: string;
+    sortDirection?: string;
+  };
+}
 export interface UsersListProps {
   users: IAdminUser[];
+  page: number;
+  pagination: IPagination | null;
   itemsPerSlide?: number;
 }
 
@@ -235,4 +328,59 @@ export interface UsersQueryParams {
   registeredTo?: string;
   sort?: 'name' | 'email' | 'role' | 'createdAt';
   sortDirection?: 'asc' | 'desc';
+}
+export interface CustomDurationValue {
+  days: string;
+  weeks: string;
+  months: string;
+}
+
+export interface CustomDurationInputsProps {
+  value: CustomDurationValue;
+  onChange: (value: CustomDurationValue) => void;
+  labels: {
+    days: string;
+    weeks: string;
+    months: string;
+  };
+}
+/** -------------------admin reports ------------------- */
+export type ReportStatus = 'PENDING' | 'REVIEWED' | 'RESOLVED';
+export interface IGetAllUserReportsResponse {
+  status: 'success';
+  code: string;
+  data: { reports: IReportItem[] };
+  pagination: {
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+    hasNextPage: boolean;
+    hasPreviousPage: boolean;
+  };
+}
+export interface ReportPagination {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+}
+
+export interface ReportListProps {
+  reports: IReportItem[];
+  page: number;
+  pagination: ReportPagination | null;
+  itemsPerSlide?: number;
+}
+export interface UserReportsQueryParams {
+  page?: number;
+  limit?: number;
+}
+
+export interface IUpdateUserReportStatusResponse {
+  status: 'success';
+  code: string;
+  data: IReportItem;
 }

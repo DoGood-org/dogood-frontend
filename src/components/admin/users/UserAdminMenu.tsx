@@ -16,9 +16,9 @@ import { MenuAction } from '@/components/ui/MenuAction';
 import { useMediaQuery } from '@/hooks';
 import { ActionConfig, IAdminUser } from '@/types/admin';
 import { cn } from '@/lib/utils';
-import { TaskActionModal } from '../../ui/TaskActionModal';
 import { DeleteUserForm } from './DeleteUserForm';
 import { BlockUserForm } from './BlockUserForm';
+import { ActionModal } from '@/components/ui/ActionModal';
 
 export const UserAdminMenu = ({ user }: { user: IAdminUser }): JSX.Element => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -152,26 +152,20 @@ export const UserAdminMenu = ({ user }: { user: IAdminUser }): JSX.Element => {
         "
       />
 
-      <TaskActionModal
-        isOpen={isDeleteModalOpen}
-        setIsOpen={setIsDeleteModalOpen}
-      >
+      <ActionModal isOpen={isDeleteModalOpen} setIsOpen={setIsDeleteModalOpen}>
         <DeleteUserForm
           userId={user.id}
           isOpen={isDeleteModalOpen}
           setIsOpen={setIsDeleteModalOpen}
         />
-      </TaskActionModal>
-      <TaskActionModal
-        isOpen={isBlockModalOpen}
-        setIsOpen={setIsBlockModalOpen}
-      >
+      </ActionModal>
+      <ActionModal isOpen={isBlockModalOpen} setIsOpen={setIsBlockModalOpen}>
         <BlockUserForm
           userId={user.id}
           isOpen={isBlockModalOpen}
           setIsOpen={setIsBlockModalOpen}
         />
-      </TaskActionModal>
+      </ActionModal>
     </div>
   );
 };

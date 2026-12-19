@@ -142,7 +142,7 @@ export const DatePicker = (props: DatePickerProps): JSX.Element => {
           )}
         >
           <CalendarIcon className="mr-2 h-4 w-4" />
-          <span className="truncate hidden md:block">{triggerLabel}</span>
+          <span className="truncate hidden lg:block">{triggerLabel}</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent

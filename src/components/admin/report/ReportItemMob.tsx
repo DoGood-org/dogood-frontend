@@ -22,7 +22,7 @@ export const ReportItemMob = ({
           <RenderField
             label={t('id')}
             value={<span>{report.id}</span>}
-            className="flex-row items-center gap-2"
+            className="truncate flex-row items-center gap-2"
             labelClassName="font-medium"
             valueClassName="min-w-0"
           />
@@ -33,7 +33,7 @@ export const ReportItemMob = ({
                 className={getStatusStyles(report.status).className}
                 style={getStatusStyles(report.status).style}
               >
-                {report.status}
+                {report.status.toLowerCase()}
               </button>
             }
           />
