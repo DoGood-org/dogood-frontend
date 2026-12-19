@@ -29,7 +29,7 @@ export const HeroContentLayer: React.FC<HeroContentLayerProps> = ({
       <div className="flex flex-col gap-6 items-center lg:flex-row lg:gap-15 lg:justify-center">
         <Button
           variant="primary"
-          onClick={() => router.push(`/${localActive}/register`)}
+          onClick={() => router.push(`/${localActive}/donate`)}
           className="w-[255px] h-[48px] text-base text-white py-3 lg:w-[147px]"
         >
           {t('volunteerBtn')}

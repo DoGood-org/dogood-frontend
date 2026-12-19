@@ -20,13 +20,16 @@ export default function DonateHero(): JSX.Element {
     >
       <Container className="flex flex-col items-center max-w-4xl gap-8 text-center">
         <h1 className="text-h1">{donateHeroText.title}</h1>
-        <ul className="flex flex-wrap justify-center gap-8">
+
+        {/* Секція скрита до MVP */}
+        {/* <ul className="flex flex-wrap justify-center gap-8">
           {donateHeroText.subTitle.map((item: string) => (
             <li key={item} className="list-disc marker:text-border">
               {item}
             </li>
           ))}
-        </ul>
+        </ul> */}
+
         <Button className="group" onClick={open}>
           {donateHeroText.heroButton}
           <VectorRight className="transition size-3 group-hover:translate-x-2" />

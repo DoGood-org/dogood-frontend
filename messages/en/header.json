@@ -56,30 +56,6 @@
       ]
     },
     {
-      "id": "News",
-      "title": "News",
-      "icon": "Megaphone",
-      "type": "link",
-      "src": "/news",
-      "content": [
-        {
-          "name": "News",
-          "description": "Keep up to date with DoGood events.",
-          "src": "/news"
-        },
-        {
-          "name": "Volunteer stories",
-          "description": "Real stories of people who are doing good.",
-          "src": "/volunteerStories"
-        },
-        {
-          "name": "Blog",
-          "description": "Ideas, tips and inspiration for those who want to change the world.",
-          "src": "/blog"
-        }
-      ]
-    },
-    {
       "id": "Account",
       "title": "Account",
       "icon": "User",

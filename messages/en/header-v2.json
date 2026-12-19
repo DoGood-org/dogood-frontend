@@ -1,0 +1,121 @@
+{
+  "nav": [
+    {
+      "id": "Home",
+      "title": "Home",
+      "type": "link",
+      "icon": "House",
+      "src": "/"
+    },
+    {
+      "id": "Donate",
+      "title": "Donate",
+      "icon": "Dollar",
+      "type": "link",
+      "src": "/donate"
+    },
+    {
+      "id": "Company",
+      "title": "Company",
+      "icon": "UsersThree",
+      "type": "list",
+      "content": [
+        {
+          "name": "Support",
+          "description": "We're there for you when you need help.",
+          "src": "/support"
+        },
+        {
+          "name": "Grants",
+          "description": "We support initiatives that make a difference in the community.",
+          "src": "/grants"
+        },
+        {
+          "name": "About DoGood",
+          "description": "DoGood is a community of people for whom kindness is an active act.",
+          "src": "/about"
+        }
+      ]
+    },
+    {
+      "id": "Settings",
+      "title": "Settings",
+      "icon": "Gear",
+      "type": "settings",
+      "content": [
+        {
+          "id": "language",
+          "name": "Language",
+          "description": "Select a language"
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "description": "Display theme"
+        }
+      ]
+    },
+    {
+      "id": "News",
+      "title": "News",
+      "icon": "Megaphone",
+      "type": "link",
+      "src": "/news",
+      "content": [
+        {
+          "name": "News",
+          "description": "Keep up to date with DoGood events.",
+          "src": "/news"
+        },
+        {
+          "name": "Volunteer stories",
+          "description": "Real stories of people who are doing good.",
+          "src": "/volunteerStories"
+        },
+        {
+          "name": "Blog",
+          "description": "Ideas, tips and inspiration for those who want to change the world.",
+          "src": "/blog"
+        }
+      ]
+    },
+    {
+      "id": "Account",
+      "title": "Account",
+      "icon": "User",
+      "type": "icon",
+      "content": {
+        "logged": [
+          {
+            "name": "Account",
+            "src": "/account",
+            "icon": "User"
+          },
+          {
+            "name": "Log out",
+            "src": "/logout",
+            "icon": "LogOut"
+          }
+        ],
+        "noLogged": [
+          {
+            "name": "Log in",
+            "src": "/login",
+            "icon": "LogIn"
+          },
+          {
+            "name": "Sign up",
+            "src": "/register",
+            "icon": "ArrowRight"
+          }
+        ]
+      }
+    }
+  ],
+  "buttons": [
+    { "name": "Log in", "src": "/login" },
+    { "name": "Sign up", "src": "/register" }
+  ],
+  "toggle": "Theme toggle",
+  "special": "Special toggle"
+}

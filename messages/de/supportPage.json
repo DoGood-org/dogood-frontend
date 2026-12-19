@@ -9,14 +9,18 @@
   "imageHeroAlt": "Hero-Bild",
   "contactSupportText": "Sie finden keine Antwort auf Ihre Frage? Schreiben Sie uns",
   "contactSupportBtn": "Kontaktieren Sie uns",
+  "contactForm": {
+    "buttonTxt": "Nachricht senden",
+    "title": "Schreib uns deine Frage"
+  },
   "noResultText": "Keine Ergebnisse gefunden",
   "menu": {
     "general": "Allgemeines",
-    "volunteer": "Freiwilliger",
+    "volunteer": "Ehrenamtliche",
     "donor": "Spender",
-    "personInNeed": "Eine Person in Not",
-    "charitableOrg": "Wohltätigkeitsorganisation  /  NGOs ",
-    "business": "Geschäft"
+    "personInNeed": "Hilfesuchende",
+    "charitableOrg": "Gemeinnützige Organisationen & NGOs",
+    "business": "Unternehmen"
   },
   "questions": {
     "general": {
@@ -24,63 +28,153 @@
       "items": [
         {
           "id": "gen-1",
-          "question": "Was ist DoGood Impact Inc.?",
-          "answer": "Es handelt sich um ein missionsorientiertes Technologieunternehmen, das eine globale Plattform für gegenseitige Hilfe der nächsten Generation aufbaut. Wir schaffen eine digitale Brücke, auf der Freundlichkeit, verstärkt durch künstliche Intelligenz (KI), sichtbar, messbar und ansteckend wird."
+          "question": "Was ist DoGood?",
+          "answer": "DoGood ist eine Plattform für gesellschaftliches Engagement, die von DoGood Impact Inc. ins Leben gerufen wurde. Sie bringt Menschen, Organisationen und Initiativen zusammen, die helfen möchten, mit denen, die Unterstützung benötigen. Unser Ziel ist es, Gutes zu tun einfacher, sinnvoller und sichtbarer zu machen – auch dann, wenn jemand bewusst auf öffentliche Anerkennung verzichten möchte."
         },
         {
           "id": "gen-2",
-          "question": "Welches Problem löst DoGood?",
-          "answer": "Wir lösen das Paradoxon, dass Millionen von Menschen bereit sind zu geben und Millionen dringend Hilfe benötigen, diese beiden Gruppen jedoch aufgrund von Fragmentierung, mangelndem Vertrauen und der Komplexität der Hilfeleistung allzu oft nicht zueinander finden."
+          "question": "Ist DoGood eine Wohltätigkeitsorganisation oder eine gemeinnützige Organisation?",
+          "answer": "DoGood Impact Inc. ist ein gewinnorientiertes Unternehmen (For-Profit Corporation), das im US-Bundesstaat Delaware registriert ist und eine soziale Mission verfolgt. Das Unternehmen ist keine steuerbefreite gemeinnützige Organisation. Gemeinnützige Organisationen können eigenständig an der Plattform teilnehmen. Ihr rechtlicher Status ist unabhängig von unserem."
         },
         {
           "id": "gen-3",
-          "question": "Ist DoGood nur eine App oder ein soziales Netzwerk?",
-          "answer": "DoGood ist mehr als eine App oder ein soziales Netzwerk. Es ist ein umfassendes digitales Ökosystem, das gute Absichten in überprüfte Maßnahmen und reale Auswirkungen umsetzt."
+          "question": "Welches Problem löst DoGood?",
+          "answer": "Möglichkeiten, anderen zu helfen, sind häufig über verschiedene Websites, Organisationen und Gemeinschaften verstreut. DoGood bringt Menschen und Hilfsangebote näher zusammen, damit aus guten Absichten mehr konkrete Taten werden. Hilfe kann Zeit, Fähigkeiten, Wissen, Sachmittel oder – sofern dies zulässig ist – finanzielle Unterstützung umfassen."
         },
         {
           "id": "gen-4",
-          "question": "Wer kann bei DoGood mitmachen?",
-          "answer": "eder kann sich bei DoGood anmelden – Einzelpersonen, Freiwillige, Spender, Menschen in Not, NGOs und Unternehmen."
+          "question": "Wer kann DoGood nutzen?",
+          "answer": "Ein Konto können grundsätzlich Personen ab 18 Jahren erstellen, sofern sie rechtlich dazu befugt sind, den Dienst zu nutzen. Erwachsene, die eine Organisation vertreten, müssen berechtigt sein, in deren Namen zu handeln. Der Zugang kann außerdem von den örtlichen Gesetzen und den jeweiligen Teilnahmevoraussetzungen abhängen."
         },
         {
           "id": "gen-5",
-          "question": "Ist DoGood kostenlos nutzbar?",
-          "answer": "Die Basisnutzung von DoGood ist kostenlos. Optionale Premium-Funktionen für erweiterte Analysen, Organisationstools oder verbesserte Sichtbarkeit sind verfügbar."
+          "question": "Kann man DoGood kostenlos nutzen?",
+          "answer": "Unser Ziel ist es, die grundlegende Teilnahme für alle zugänglich zu halten. Wenn für eine Funktion, einen Dienst oder eine Transaktion Kosten anfallen, müssen die geltenden Preise und Gebühren offengelegt werden, bevor du zustimmst. Für kostenpflichtige Dienste und Kooperationen mit Partnern gelten gegebenenfalls gesonderte Bedingungen."
         },
         {
           "id": "gen-6",
-          "question": "In welchen Ländern ist DoGood tätig?",
-          "answer": "DoGood wurde mit Blick auf globale Skalierbarkeit entwickelt. Der erste Start erfolgt in den Vereinigten Staaten, danach wird die Plattform nach Europa expandieren, beginnend mit dem deutschen Markt."
+          "question": "In welchen Ländern ist DoGood verfügbar und gibt es eine mobile App?",
+          "answer": "Wir entwickeln DoGood schrittweise weiter. Die verfügbaren Funktionen und Beteiligungsmöglichkeiten können je nach Land, Region und Endgerät unterschiedlich sein. Informationen zur Verfügbarkeit der mobilen App und zum Starttermin werden bekannt gegeben, sobald diese feststehen. Eine geplante Funktion bedeutet nicht automatisch, dass sie bereits verfügbar ist."
+        },
+        {
+          "id": "gen-7",
+          "question": "Was ist GoodMap?",
+          "answer": "GoodMap soll Hilfsangebote und Möglichkeiten zum Engagement auf einer Karte sichtbar machen. So kannst du Bedürfnisse und Aktivitäten in deiner Umgebung entdecken. Öffentliche Karteninformationen dürfen ohne geeignete Schutzmaßnahmen keine privaten Adressen oder sensiblen Standorte preisgeben. Die Verfügbarkeit hängt von deiner Region und der aktuellen Version ab."
+        },
+        {
+          "id": "gen-8",
+          "question": "Was ist GoodBot?",
+          "answer": "GoodBot ist eine KI-gestützte Funktion, die entwickelt wird, um Menschen bei der Nutzung von DoGood zu unterstützen und ihnen Möglichkeiten aufzuzeigen, wie sie sich engagieren können. Sobald die Funktion verfügbar ist, wird sie eindeutig als KI gekennzeichnet und von entsprechenden Datenschutzhinweisen begleitet. Die Vorschläge können Fehler enthalten und ersetzen weder professionelle Beratung noch Sicherheitsprüfungen oder Notfalldienste."
+        },
+        {
+          "id": "gen-9",
+          "question": "Verkauft DoGood meine personenbezogenen Daten oder verwendet sie für gezielte Werbung?",
+          "answer": "Nein. Unser ursprüngliches Datenschutzkonzept sieht weder den Verkauf personenbezogener Daten noch deren Verwendung für zielgerichtete Werbung vor. Daten können von autorisierten Dienstleistern verarbeitet werden, soweit dies für den Betrieb der Plattform erforderlich ist. In unserer Datenschutzerklärung erfährst du mehr über die Verarbeitungszwecke, Empfänger und deine geltenden Rechte."
+        },
+        {
+          "id": "gen-10",
+          "question": "Wer kann mein Profil und meine Nachrichten sehen?",
+          "answer": "Öffentliche Profilinformationen, Beiträge und Tasks (Aufgaben) können für andere Nutzer und auch für Besucher der Plattform sichtbar sein. Nachrichten sind grundsätzlich nur für die berechtigten Gesprächsteilnehmer bestimmt. Allerdings sollte nicht davon ausgegangen werden, dass sie Ende-zu-Ende-verschlüsselt sind. Autorisierte Mitarbeiter können bei berechtigten Anliegen im Zusammenhang mit Support, Sicherheit oder gesetzlichen Verpflichtungen auf relevante Informationen zugreifen. Gib niemals Passwörter oder Zahlungsdaten im Chat weiter."
+        },
+        {
+          "id": "gen-11",
+          "question": "Wie kann ich mein Passwort zurücksetzen oder einen unbefugten Zugriff melden?",
+          "answer": "Nutze die Funktion zum Zurücksetzen deines Passworts oder stelle den Zugang über deinen Anmeldedienst wieder her, falls du einen solchen verwendest. Wenn du vermutest, dass jemand unbefugt auf dein Konto zugegriffen hat, wende dich umgehend an den Support und ändere die betroffenen Zugangsdaten. Gib niemals Passwörter oder Bestätigungscodes an andere Personen weiter."
+        },
+        {
+          "id": "gen-12",
+          "question": "Kann ich mein Konto löschen oder eine Kopie meiner Daten anfordern?",
+          "answer": "Du kannst die Löschung deines Kontos beantragen oder deine geltenden Datenschutzrechte über die verfügbaren Kontoeinstellungen oder über die in unserer Datenschutzerklärung angegebenen Kontaktmöglichkeiten ausüben. Bestimmte Informationen können aufbewahrt werden, wenn dies gesetzlich vorgeschrieben ist, aufgrund einer gültigen rechtlichen Aufbewahrungsanordnung erforderlich ist oder eine andere rechtmäßige Grundlage dafür besteht. Für bereits geteilte Inhalte und Sicherungskopien können zusätzliche Einschränkungen gelten, die in der Datenschutzerklärung erläutert werden."
+        },
+        {
+          "id": "gen-13",
+          "question": "Warum wurden meine Inhalte oder mein Konto eingeschränkt und kann ich dagegen Einspruch einlegen?",
+          "answer": "DoGood kann Inhalte oder Konten einschränken, wenn gegen Regeln verstoßen wurde, Betrugsverdacht besteht, Sicherheitsbedenken vorliegen oder gesetzliche Anforderungen dies erfordern. Wenn du der Meinung bist, dass eine Entscheidung falsch ist, kannst du das in der Richtlinie zur Kontosperrung und zu Einsprüchen beschriebene Verfahren nutzen oder dich an den Support wenden. Deine gesetzlich vorgesehenen Rechte, eine Entscheidung anzufechten, bleiben davon unberührt."
+        },
+        {
+          "id": "gen-14",
+          "question": "Wie kann ich DoGood kontaktieren oder eine Streitigkeit klären?",
+          "answer": "Auf der Support-Seite findest du den passenden Ansprechpartner für deine Fragen, technischen Probleme oder Beschwerden. Beschreibe dein Anliegen möglichst genau, ohne vertrauliche Zugangsdaten mitzuteilen. Wir bemühen uns, Probleme direkt und einvernehmlich zu lösen. Deine gesetzlich vorgesehenen Rechte sowie die Möglichkeit, Gerichte, Aufsichtsbehörden oder andere zuständige Stellen einzuschalten, bleiben davon unberührt."
         }
       ]
     },
     "volunteer": {
-      "title": "Freiwilliger",
+      "title": "Ehrenamtliche",
       "items": [
         {
           "id": "vol-1",
-          "question": "Wer kann sich bei DoGood als Freiwilliger engagieren?",
-          "answer": "Jeder, der Zeit, Fähigkeiten oder einfach nur die Bereitschaft hat, zu helfen, kann sich als Freiwilliger engagieren. DoGood richtet sich an Menschen, die etwas bewegen möchten – egal, ob sie fünf Minuten Zeit, Fachwissen oder langfristige Verfügbarkeit mitbringen. "
+          "question": "Wer kann sich bei DoGood ehrenamtlich engagieren?",
+          "answer": "Erwachsene ab 18 Jahren können an geeigneten Aktivitäten teilnehmen, sofern sie rechtlich dazu befugt sind und die jeweiligen Anforderungen der Aufgabe erfüllen. Du musst keine Erfahrung im Ehrenamt mitbringen, um anzufangen. Wähle Aktivitäten, die zu deinen Fähigkeiten und persönlichen Möglichkeiten passen."
         },
         {
           "id": "vol-2",
-          "question": "Wie hilft mir DoGood dabei, die richtigen Freiwilligenangebote zu finden? ",
-          "answer": "GoodBot AI analysiert Ihre Fähigkeiten, Interessen, Ihren Standort und Ihre Verfügbarkeit, um Sie mit geprüften Projekten zusammenzubringen, bei denen Ihr Beitrag die größte Wirkung erzielen kann."
+          "question": "Wie finde ich Möglichkeiten für ehrenamtliches Engagement in meiner Nähe?",
+          "answer": "Entdecke verfügbare Tasks, Beiträge aus der Community und GoodMap, sofern diese Funktion in deiner Region verfügbar ist. Lies dir die Beschreibung der Aktivität sowie Angaben zu Ort, Datum und Voraussetzungen sorgfältig durch, bevor du den Organisator kontaktierst oder dich anmeldest. Welche Möglichkeiten verfügbar sind, hängt von der lokalen Community und den in deiner Region freigeschalteten Funktionen ab."
         },
         {
           "id": "vol-3",
-          "question": "Kann ich mich sowohl lokal als auch international ehrenamtlich engagieren? ",
-          "answer": "Ja. Über GoodMap können Sie je nach Ihren Vorlieben und Möglichkeiten Angebote in Ihrer Nähe entdecken oder globale Initiativen unterstützen."
+          "question": "Kann ich mich online oder in einem anderen Land ehrenamtlich engagieren?",
+          "answer": "Es können auch Möglichkeiten zur Unterstützung aus der Ferne angeboten werden, beispielsweise durch das Teilen unbedenklichen Fachwissens oder die Online-Unterstützung einer Gemeinschaftsinitiative. Eine Teilnahme aus dem Ausland hängt von der Verfügbarkeit, den örtlichen Vorschriften und den Anforderungen des Organisators ab. Allein dadurch, dass eine Task auf DoGood veröffentlicht wird, werden weder Reisen noch Visa oder Arbeitserlaubnisse organisiert."
         },
         {
           "id": "vol-4",
-          "question": "Woher weiß ich, dass meine Hilfe tatsächlich etwas bewirkt hat?",
-          "answer": "Jede abgeschlossene Aktion wird nachverfolgt und in einen messbaren Wirkungsbericht umgewandelt. Ihr Beitrag wird sichtbar, überprüfbar und Teil Ihrer persönlichen Wirkungshistorie."
+          "question": "Welche Aktivitäten eignen sich für den Start der Plattform?",
+          "answer": "Zu Beginn liegt der Schwerpunkt auf risikoarmen Unterstützungsangeboten für Erwachsene in der Gemeinschaft, beispielsweise einer beaufsichtigten Müllsammelaktion im öffentlichen Raum oder geeigneten Tätigkeiten aus der Ferne. Aktivitäten in Privathaushalten, mit schutzbedürftigen Personen, beim Transport, mit Werkzeugen oder im Umgang mit Tieren erfordern zusätzliche Sicherheitsmaßnahmen und sind standardmäßig nicht freigeschaltet."
         },
         {
           "id": "vol-5",
-          "question": " Was motiviert Freiwillige bei DoGood über Altruismus hinaus? ",
-          "answer": "Die Plattform umfasst Gamification-Elemente wie Erfolge, Levels und Reputationspunkte, die den Freiwilligen helfen, Fortschritte, Anerkennung und ein Gefühl der gemeinsamen Zielsetzung zu spüren."
+          "question": "Benötige ich besondere Fähigkeiten oder Qualifikationen?",
+          "answer": "Nicht für jede Task. Informiere dich über die vom Organisator genannten Voraussetzungen und wähle nur Aktivitäten aus, die du sicher ausführen kannst. Biete keine gesetzlich reglementierten Dienstleistungen an und gib keine Qualifikationen an, die du nicht besitzt. Medizinische Behandlungen, gefährliche Arbeiten und andere Aktivitäten mit hohem Risiko gehören nicht zum anfänglichen Angebot."
+        },
+        {
+          "id": "vol-6",
+          "question": "Wie kann ich an einer Task teilnehmen?",
+          "answer": "Wenn die Teilnahme an Tasks freigeschaltet ist, öffne das entsprechende Angebot, lies dir die Bedingungen durch und nutze die angebotene Möglichkeit zur Teilnahme oder Kontaktaufnahme. Kläre offene Fragen mit dem Organisator, bevor du verbindlich zusagst. Eine Teilnahmeanfrage bedeutet nicht automatisch, dass deine Teilnahme bereits bestätigt wurde."
+        },
+        {
+          "id": "vol-7",
+          "question": "Kann ich meine Meinung ändern oder mein ehrenamtliches Engagement beenden?",
+          "answer": "Ja. Die Teilnahme ist freiwillig. Du kannst eine Aktivität ablehnen oder jederzeit verlassen. Informiere den Organisator möglichst frühzeitig, damit entsprechend geplant werden kann. Wenn eine Aktivität unsicher wird, brich sie sofort ab. Niemand darf dich unter Druck setzen, weiterzumachen."
+        },
+        {
+          "id": "vol-8",
+          "question": "Erhalte ich für mein ehrenamtliches Engagement eine Bezahlung oder Kostenerstattung?",
+          "answer": "Durch eine gewöhnliche ehrenamtliche Tätigkeit entsteht kein Anspruch auf Vergütung oder Kostenerstattung. Eine rechtlich zulässige Erstattung von Auslagen muss separat und eindeutig im Voraus vereinbart werden. DoGood darf nicht dazu genutzt werden, reguläre Arbeitskräfte zu ersetzen oder arbeitsrechtliche Verpflichtungen und Mindestlohnvorschriften zu umgehen."
+        },
+        {
+          "id": "vol-9",
+          "question": "Wie kann ich meine ehrenamtlich geleisteten Stunden erfassen?",
+          "answer": "Wenn Teilnahmeprotokolle oder die Funktion „My Hours“ verfügbar sind, kannst du deine Aktivitäten über die bereitgestellten Funktionen einsehen oder erfassen. Alle Einträge müssen korrekt sein und können eine Bestätigung erfordern. Eine erfasste Stunde gilt nicht automatisch als unabhängig überprüft, als Arbeitszeitnachweis oder als anerkanntes Zertifikat über geleistete ehrenamtliche Arbeit."
+        },
+        {
+          "id": "vol-10",
+          "question": "Wie kann ich sehen, was meine Hilfe bewirkt hat?",
+          "answer": "Achte auf Aktualisierungen des Organisators, Informationen zum Abschluss der Aktivität und verfügbare Teilnahmenachweise. DoGood soll dazu beitragen, die Wirkung guter Taten sichtbarer zu machen. Ob und wie genau über die Ergebnisse berichtet wird, hängt jedoch von der jeweiligen Aktivität und den bereitgestellten Informationen ab. Eine bestimmte Wirkung kann nicht garantiert werden."
+        },
+        {
+          "id": "vol-11",
+          "question": "Kann ich helfen, ohne Punkte zu sammeln oder öffentlich dafür Anerkennung zu erhalten?",
+          "answer": "Helfen setzt keine öffentliche Anerkennung voraus. Du kannst bewusst darauf verzichten, öffentlich genannt zu werden, und die verfügbaren Einstellungen zur Sichtbarkeit nutzen. Vollständige Anonymität kann jedoch nicht garantiert werden: Organisatoren, berechtigte Teilnehmer oder DoGood können aus Sicherheitsgründen, für den Betrieb der Plattform oder aufgrund gesetzlicher Verpflichtungen bestimmte Informationen benötigen."
+        },
+        {
+          "id": "vol-12",
+          "question": "Wer ist während einer Task für die Sicherheit verantwortlich?",
+          "answer": "Der Organisator ist für die von ihm organisierte Aktivität verantwortlich. Dazu gehören geeignete Sicherheitsvorkehrungen, korrekte Informationen und die Einhaltung der geltenden Vorschriften. Teilnehmer sollten ihre eigenen Fähigkeiten realistisch einschätzen und angemessene Sicherheitshinweise befolgen. DoGood bleibt für das eigene Handeln und die eigenen gesetzlichen Verpflichtungen verantwortlich."
+        },
+        {
+          "id": "vol-13",
+          "question": "Bin ich während meines ehrenamtlichen Engagements versichert?",
+          "answer": "Gehe nicht automatisch davon aus, dass DoGood oder der Organisator Versicherungsschutz bietet. Frage den Organisator, welcher Versicherungsschutz für die jeweilige Aktivität gilt, und informiere dich vor der Teilnahme über dessen Umfang und Einschränkungen. Wenn ein erforderlicher Versicherungsschutz oder notwendige Sicherheitsvorkehrungen nicht sichergestellt werden können, darf die Aktivität nicht stattfinden."
+        },
+        {
+          "id": "vol-14",
+          "question": "Was soll ich tun, wenn ich bei einer über DoGood vermittelten ehrenamtlichen Tätigkeit verletzt werde oder mich unsicher fühle?",
+          "answer": "Wenn du bei einer über DoGood vermittelten Aktivität verletzt wirst oder dich unsicher fühlst, brich die Tätigkeit sofort ab und hole dir die notwendige Hilfe. In einem Notfall wende dich an den örtlichen Rettungsdienst.\n\nInformiere den Organisator der Aktivität und melde den Vorfall über unsere Support-Seite an DoGood. DoGood bringt Teilnehmer und Organisatoren zusammen, bietet jedoch nicht automatisch Versicherungsschutz und garantiert keine Entschädigung. Wer im konkreten Fall verantwortlich ist, hängt von den Umständen und den geltenden gesetzlichen Bestimmungen ab."
+        },
+        {
+          "id": "vol-15",
+          "question": "Wie kann ich Missbrauch, Diskriminierung oder eine irreführende Task melden?",
+          "answer": "Nutze die verfügbare Meldefunktion oder wende dich an den Support. Gib dabei den Link zur betreffenden Task, die relevanten Daten und eine kurze Beschreibung des Vorfalls an. Konfrontiere niemanden, wenn du dich dadurch selbst in Gefahr bringen könntest. Sichere relevante Beweise auf eine geeignete Weise und veröffentliche keine privaten Informationen. Bei Bedarf kannst du dich auch an die zuständigen Behörden wenden."
         }
       ]
     },
@@ -89,103 +183,338 @@
       "items": [
         {
           "id": "don-1",
-          "question": "Wie stellt DoGood sicher, dass meine Spende verantwortungsvoll verwendet wird?",
-          "answer": "Alle Anfragen werden mit Hilfe von GoodGuard AI überprüft, und die Transparenz wird durch den Karma-Index und die zukünftige Proof-of-Good-Blockchain-Verifizierung verstärkt."
+          "question": "Was ist der Unterschied zwischen einer Unterstützung von DoGood und einer Unterstützung für ein Projekt?",
+          "answer": "Ein Beitrag an DoGood unterstützt die Entwicklung oder den Betrieb des Unternehmens und ist nicht mit einer Spende an einen unabhängigen Empfänger oder eine gemeinnützige Organisation gleichzusetzen. Wenn eine Projektzahlung freigegeben ist, müssen vor deiner Bestätigung die rechtlichen Angaben zum Zahlungsempfänger und der Verwendungszweck der Zahlung eindeutig angegeben werden."
         },
         {
           "id": "don-2",
-          "question": "Kann ich kleine oder wiederkehrende Spenden tätigen?",
-          "answer": "Ja. GoodCoins sind für Kleinstspenden konzipiert, sodass Sie auch mit kleinen Beträgen flexibel und kontinuierlich gute Zwecke unterstützen können."
+          "question": "Kann ich über DoGood bereits heute Menschen oder Organisationen finanziell unterstützen?",
+          "answer": "Die Möglichkeit, Spenden für Dritte zu sammeln, befindet sich noch in der Entwicklung und ist nur verfügbar, wenn der entsprechende Zahlungsweg, der Empfänger und das jeweilige Land dafür freigegeben wurden. Nutze ausschließlich eindeutig autorisierte Zahlungsmöglichkeiten. Dass ein Projekt auf der Plattform aufgeführt ist oder ein Formular für Förderinteressenten angeboten wird, bedeutet nicht, dass dafür bereits Spenden angenommen werden."
         },
         {
           "id": "don-3",
-          "question": "Kann ich die Wirkung meiner Spende nachverfolgen?",
-          "answer": "Auf jeden Fall. Spender erhalten klare, nachvollziehbare Berichte, aus denen hervorgeht, wie ihre Spende verwendet wurde und welche konkreten Auswirkungen sie hatte."
+          "question": "Wer erhält mein Geld und wickelt die Zahlung ab?",
+          "answer": "Bei freigegebenen Spenden an Dritte ist das ursprüngliche Modell so konzipiert, dass die Gelder über einen autorisierten Zahlungsdienstleister direkt an den angegebenen Empfänger weitergeleitet werden. DoGood verwahrt dabei keine Gelder Dritter auf dem eigenen Geschäftskonto. Prüfe vor der Zahlungsfreigabe unbedingt den angezeigten Empfänger und Zahlungsdienstleister."
         },
         {
           "id": "don-4",
-          "question": "Kann ich spenden, ohne öffentlich sichtbar zu sein?",
-          "answer": "Ja. DoGood respektiert die Privatsphäre und gewährleistet gleichzeitig Transparenz und Verantwortlichkeit innerhalb des Systems."
+          "question": "Erhebt DoGood Gebühren auf Spenden?",
+          "answer": "Es wird kein einheitlicher Gebührensatz garantiert. Vor einer autorisierten Zahlung müssen die jeweils geltenden Plattform- und Zahlungsabwicklungsgebühren oder deren Berücksichtigung, die Währung sowie der voraussichtliche Nettobetrag oder dessen Berechnung offengelegt werden. Deine Bank kann zusätzliche Gebühren für Währungsumrechnungen oder andere Leistungen erheben."
+        },
+        {
+          "id": "don-5",
+          "question": "Kann ich einen kleinen Betrag spenden oder eine regelmäßige Unterstützung einrichten?",
+          "answer": "Sofern freigegebene Einmalzahlungen verfügbar sind, hängen die zulässigen Beträge von der Zahlungsmethode und der jeweiligen Spendenaktion ab. Regelmäßige Zahlungen gehören nicht zum ursprünglich freigegebenen Modell. Sollten sie zu einem späteren Zeitpunkt eingeführt werden, sind dafür eine gesonderte Zustimmung und klare Anweisungen zur Kündigung erforderlich."
+        },
+        {
+          "id": "don-6",
+          "question": "Kann ich spenden, ohne dass mein Name öffentlich angezeigt wird?",
+          "answer": "Wenn eine freigegebene Spendenfunktion die Möglichkeit einer anonymen öffentlichen Anzeige bietet, kannst du diese Option auswählen. Der Empfänger, der Zahlungsdienstleister oder DoGood können dennoch bestimmte Informationen zur Zahlungsabwicklung, Betrugsprävention oder zur Einhaltung gesetzlicher Vorschriften benötigen. Anonymität gegenüber der Öffentlichkeit bedeutet nicht, dass eine Zahlung nicht zurückverfolgt werden kann."
+        },
+        {
+          "id": "don-7",
+          "question": "Sind meine Spenden steuerlich absetzbar?",
+          "answer": "Beiträge an DoGood Impact Inc. werden nicht als steuerlich absetzbare Spenden an eine gemeinnützige Organisation ausgewiesen. Eine Spende an eine eigenständige, entsprechend anerkannte gemeinnützige Organisation kann nach den jeweils geltenden Steuervorschriften absetzbar sein. Prüfe den rechtlichen Status des Empfängers und lass dir die entsprechenden Nachweise ausstellen. DoGood bietet keine Steuerberatung an."
+        },
+        {
+          "id": "don-8",
+          "question": "Erhalte ich eine Spendenquittung oder eine Zahlungsbestätigung?",
+          "answer": "Bei einer freigegebenen Zahlung stellt der zuständige Zahlungsdienstleister oder die verantwortliche Stelle einen Transaktionsnachweis zur Verfügung oder ermöglicht den Zugriff darauf. Dieser Nachweis ist nicht automatisch eine steuerlich anerkannte Spendenbescheinigung. Eine entsprechende Spendenbescheinigung muss von einer dazu berechtigten und anerkannten Organisation ausgestellt werden."
+        },
+        {
+          "id": "don-9",
+          "question": "Wie kann ich feststellen, ob eine Spendenaktion seriös ist?",
+          "answer": "Prüfe die Identität des Empfängers, den angegebenen Verwendungszweck, die offizielle Website oder Registrierung sowie den Umfang einer eventuell angezeigten Überprüfung. DoGood kann Angaben prüfen und Hinweisen nachgehen. Eine solche Prüfung schließt Betrug jedoch nicht vollständig aus und garantiert auch nicht, dass die Gelder später wie angegeben verwendet werden. Sei vorsichtig bei nicht autorisierten Zahlungslinks, die dir per Nachricht zugesandt werden."
+        },
+        {
+          "id": "don-10",
+          "question": "Kann ich nachvollziehen, was mit meiner Spende bewirkt wurde?",
+          "answer": "Sofern verfügbar, kannst du Aktualisierungen des Organisators, den Fortschritt der Spendenaktion und entsprechende Berichte einsehen. Die Empfänger sind verpflichtet, die Gelder für den angegebenen Zweck zu verwenden und geeignete Nachweise darüber zu führen. Die veröffentlichten Informationen werden jedoch nicht zwangsläufig unabhängig geprüft. DoGood kann weder ein bestimmtes Ergebnis noch eine lückenlose Nachverfolgung der Gelder nach ihrer Auszahlung garantieren."
+        },
+        {
+          "id": "don-11",
+          "question": "Kann ich meine Spende zurückfordern, wenn ich es mir anders überlege?",
+          "answer": "Eine ordnungsgemäß abgeschlossene freiwillige Spende kann in der Regel nicht allein deshalb zurückgefordert werden, weil du es dir anders überlegt hast. Ausnahmen gelten, wenn gesetzliche Vorschriften, die Bedingungen der Spendenaktion oder eine ausdrückliche Rückerstattungszusage etwas anderes vorsehen. Wende dich mit deinem Anliegen an die zuständige Support-Stelle. Gesetzlich vorgeschriebene Rückerstattungs- und Beschwerderechte bleiben davon unberührt."
+        },
+        {
+          "id": "don-12",
+          "question": "Was kann ich tun, wenn mir ein Betrag doppelt oder falsch abgebucht wurde oder ich eine Zahlung nicht autorisiert habe?",
+          "answer": "Wende dich umgehend an den Zahlungs-Support und gib die Transaktionsreferenz, das Datum, den Betrag und eine kurze Beschreibung des Problems an. Bei einer nicht autorisierten Zahlung solltest du außerdem unverzüglich deine Bank oder deinen Kartenanbieter informieren. Übermittle niemals vollständige Kartennummern, Sicherheitscodes oder Passwörter. Um Unterstützung zu erhalten, musst du nicht auf deine gesetzlichen Rechte oder die Möglichkeit eines Einspruchs bei deiner Bank verzichten."
+        },
+        {
+          "id": "don-13",
+          "question": "Was passiert, wenn sich eine Spendenaktion als betrügerisch herausstellt oder die Gelder missbraucht werden?",
+          "answer": "Melde den Verdacht so schnell wie möglich. DoGood kann eine Spendenaktion einschränken, den Sachverhalt untersuchen und gegebenenfalls mit dem Empfänger, dem Zahlungsdienstleister oder den zuständigen Behörden zusammenarbeiten. Ob Gelder zurückgeholt werden können, hängt vom jeweiligen Sachverhalt, den noch verfügbaren Mitteln und den geltenden Rechten ab. DoGood garantiert nicht, jeden entstandenen Verlust aus eigenen Mitteln zu ersetzen. Die eigene gesetzliche Haftung von DoGood und bestehende gesetzliche Ansprüche bleiben davon unberührt."
+        },
+        {
+          "id": "don-14",
+          "question": "Was passiert, wenn eine Spendenaktion abgesagt wird, ihr Spendenziel nicht erreicht oder sich ihr Zweck ändert?",
+          "answer": "Wie mit nicht erreichten Spendenzielen oder überschüssigen Geldern umgegangen wird, richtet sich nach den zuvor veröffentlichten Bedingungen der jeweiligen Spendenaktion. Kann eine Aktion nicht wie geplant durchgeführt werden, müssen weitere Spendenaufrufe eingestellt und gegebenenfalls rückerstattungsfähige Gelder geprüft werden. Gelder dürfen nicht stillschweigend für einen anderen Zweck oder einen anderen Empfänger verwendet werden. Wesentliche Änderungen und Rückerstattungen müssen den gesetzlichen Vorschriften und den geltenden Bedingungen entsprechen."
+        },
+        {
+          "id": "don-15",
+          "question": "Warum ist meine Spende noch ausstehend, wurde abgelehnt oder verzögert sich?",
+          "answer": "Zahlungsautorisierung, Zahlungsabwicklung und Auszahlung sind unterschiedliche Schritte. Ein Zahlungsdienstleister kann eine Transaktion aus Sicherheitsgründen, aufgrund von Teilnahmevoraussetzungen oder regulatorischen Anforderungen überprüfen oder ablehnen. Der Status „Ausstehend“ bedeutet nicht, dass der Empfänger das Geld bereits erhalten hat. Wende dich an den zuständigen Zahlungsdienstleister oder den Support, bevor du die Zahlung erneut versuchst, um doppelte Abbuchungen zu vermeiden."
+        },
+        {
+          "id": "don-16",
+          "question": "Kann ich ein Projekt unterstützen, ohne Geld zu spenden?",
+          "answer": "Ja. Je nach Initiative kannst du auch mit Ausrüstung, Materialien, Fachkenntnissen, Mentoring, Software oder ehrenamtlicher Mitarbeit unterstützen. Wenn verfügbar, kannst du außerdem über ein Formular für Förderinteressenten dein Interesse an der Unterstützung zukünftiger Projekte bekunden. Das Absenden eines solchen Formulars ist weder eine verbindliche Förderzusage noch eine Zahlungsautorisierung."
         }
       ]
     },
     "personInNeed": {
-      "title": "Fragen zu Personen in Not",
+      "title": "Hilfesuchende",
       "items": [
         {
           "id": "pin-1",
           "question": "Wer kann auf DoGood um Hilfe bitten?",
-          "answer": "Einzelpersonen, Familien oder Gemeinschaften, die sich in einer Notlage befinden oder einen dauerhaften Bedarf haben, können über die Plattform einen Antrag auf Unterstützung stellen. "
+          "answer": "Erwachsene ab 18 Jahren, die rechtlich dazu befugt sind, können im Rahmen der Plattformregeln und der regionalen Verfügbarkeit um Unterstützung bitten. Auch Organisationen können über entsprechend bevollmächtigte Vertreter Hilfe organisieren. Du musst weder zuvor ehrenamtlich tätig gewesen sein noch KarmaPoints gesammelt haben, um Hilfe in Anspruch zu nehmen."
         },
         {
           "id": "pin-2",
-          "question": " Welche Arten von Hilfe kann ich beantragen?",
-          "answer": "Die Anfragen können von materieller und finanzieller Hilfe bis hin zu Wissen, Fähigkeiten, emotionaler Unterstützung oder ehrenamtlicher Arbeit reichen."
+          "question": "Welche Arten von Hilfe kann ich anfragen?",
+          "answer": "Du kannst im Rahmen der verfügbaren Task-Kategorien um rechtmäßige und risikoarme Unterstützung aus der Gemeinschaft bitten. Dazu gehören auch geeignete Hilfe aus der Ferne oder Unterstützung bei öffentlichen Gemeinschaftsaktivitäten. Finanzielle Unterstützung sowie Tätigkeiten mit erhöhtem Risiko oder besonderen gesetzlichen Anforderungen bedürfen einer gesonderten Genehmigung und sind nicht automatisch verfügbar."
         },
         {
           "id": "pin-3",
-          "question": " Wie schützt DoGood Menschen in Not vor Betrug oder Ausbeutung? ",
-          "answer": "Alle Anfragen durchlaufen einen ersten Überprüfungsprozess, der von GoodGuard AI unterstützt wird, um Sicherheit, Legitimität und Würde zu gewährleisten. "
+          "question": "Wie erstelle ich eine Task, um Hilfe anzufragen?",
+          "answer": "Wenn das Erstellen von Tasks verfügbar ist, wähle die passende Kategorie und beschreibe mithilfe der vorgesehenen Felder, wobei du Unterstützung benötigst, warum du sie brauchst sowie wann und wo sie benötigt wird. Gib auch relevante Voraussetzungen und Sicherheitshinweise an. Verwende eine allgemeine Ortsangabe, anstatt deine private Wohnadresse öffentlich zu veröffentlichen."
         },
         {
           "id": "pin-4",
-          "question": " Benötige ich technische Kenntnisse, um DoGood zu nutzen?",
-          "answer": "Nein. Die Plattform ist intuitiv und barrierefrei gestaltet, damit Menschen in Not problemlos Unterstützung finden können. "
+          "question": "Was sollte ich in meine Anfrage schreiben, damit andere sie gut verstehen?",
+          "answer": "Beschreibe dein Anliegen in verständlicher Sprache, welche konkrete Unterstützung du suchst, welches Ergebnis du dir erhoffst und welche praktischen Einschränkungen es gibt. Sei ehrlich darüber, was benötigt wird und was du selbst organisieren kannst. Vermeide unnötige persönliche Angaben und sensible Informationen über alle beteiligten Personen."
         },
         {
           "id": "pin-5",
-          "question": " Wie lange dauert es, bis ich Hilfe bekomme? ",
-          "answer": "Die Reaktionszeit hängt von der Dringlichkeit, dem Standort und den verfügbaren Helfern ab, aber das System priorisiert kritische Fälle."
+          "question": "Ist es kostenlos, um Hilfe zu bitten, und muss ich mich später dafür revanchieren?",
+          "answer": "Eine Hilfsanfrage soll keine Verpflichtung begründen, einer ehrenamtlich helfenden Person etwas zurückzugeben oder im Gegenzug eine Dienstleistung zu erbringen. Niemand darf eine nicht vorher vereinbarte Gebühr oder einen persönlichen Gefallen zur Bedingung für die Hilfe machen. Für separat genehmigte kostenpflichtige Dienstleistungen müssen eigene, klare Bedingungen gelten."
+        },
+        {
+          "id": "pin-6",
+          "question": "Kann ich anonym um Hilfe bitten?",
+          "answer": "Du musst keine sensiblen persönlichen Daten veröffentlichen, um deinen Hilfebedarf zu beschreiben. Nutze die verfügbaren Sichtbarkeitseinstellungen und vermeide es, die unterstützten Personen öffentlich identifizierbar zu machen. Eine vollständige Anonymität kann DoGood jedoch nicht garantieren. Für die Kontoverwaltung, Verifizierung oder gesetzlich vorgeschriebene Sicherheitsmaßnahmen kann es erforderlich sein, bestimmte Informationen an autorisierte Stellen weiterzugeben."
+        },
+        {
+          "id": "pin-7",
+          "question": "Kann ich für eine andere Person um Hilfe bitten?",
+          "answer": "Das ist nur möglich, wenn du dazu entsprechend bevollmächtigt bist oder eine andere rechtmäßige Grundlage dafür hast und dabei die Privatsphäre und die Wünsche der betreffenden Person respektierst. Gib ohne entsprechende Zustimmung niemals die Adresse, medizinische Informationen, Dokumente oder eindeutig identifizierbare Bilder einer anderen Person weiter. Aktivitäten mit Minderjährigen oder besonders schutzbedürftigen Personen erfordern zusätzliche Sicherheitsmaßnahmen, die über den anfänglichen Umfang der Plattform hinausgehen."
+        },
+        {
+          "id": "pin-8",
+          "question": "Wie lange dauert es, bis ich Hilfe bekomme?",
+          "answer": "Es gibt keine garantierte Antwortzeit und keine Garantie dafür, dass sich jemand findet, der helfen kann. Wie schnell Unterstützung verfügbar ist, hängt von der jeweiligen Community, dem Standort und der Art der Anfrage ab. Wenn du dringend Hilfe benötigst, wende dich direkt an eine geeignete lokale Organisation oder öffentliche Stelle, anstatt auf eine Rückmeldung zu deiner Task zu warten."
+        },
+        {
+          "id": "pin-9",
+          "question": "Kann ich um Notfallhilfe, medizinische Hilfe oder andere Unterstützung mit hohem Risiko bitten?",
+          "answer": "DoGood ist kein Notfalldienst und kein Ersatz für professionelle Hilfe. Wende dich in einem Notfall an die örtlichen Rettungsdienste. Medizinische Behandlungen, gefährliche Arbeiten, Rettungseinsätze und andere Tätigkeiten mit hohem Risiko sind im anfänglichen Funktionsumfang nicht erlaubt. Weitere Kategorien bedürfen einer gesonderten Genehmigung und zusätzlicher Sicherheitsmaßnahmen."
+        },
+        {
+          "id": "pin-10",
+          "question": "Kann ich über meine Task Geld sammeln?",
+          "answer": "Das Erstellen einer Task berechtigt nicht automatisch dazu, Spenden zu sammeln. Finanzielle Unterstützung darf nur über eine dafür freigegebene Funktion angefragt werden, nachdem der Empfänger, die Bedingungen der Spendenaktion und der Zahlungsweg genehmigt wurden. Verwende keine nicht autorisierten Zahlungslinks, privaten Bankverbindungen oder Geldforderungen in Nachrichten, um die geltenden Regeln zu umgehen."
+        },
+        {
+          "id": "pin-11",
+          "question": "Kann ich einen Förderantrag für meine Idee oder mein Gemeinschaftsprojekt stellen?",
+          "answer": "Wenn das entsprechende Formular verfügbar ist, kannst du darüber dein Interesse an einer Förderung bekunden. Beschreibe das Projekt, die vorgesehenen Begünstigten, die erwarteten Ergebnisse und die benötigten Ressourcen. Das Fördersystem befindet sich noch in der Entwicklung. Das Einreichen eines Formulars stellt weder eine formelle Förderzusage noch ein Versprechen auf finanzielle Unterstützung oder sonstige Hilfe dar."
+        },
+        {
+          "id": "pin-12",
+          "question": "Wie wähle ich eine Person aus, die mir ihre Hilfe anbietet?",
+          "answer": "Sieh dir die verfügbaren Profilinformationen der Person an und besprich die geplante Aktivität, bevor du zustimmst. Ein Abzeichen, eine Bewertung oder ein Aktivitätspunktestand ist kein verlässlicher Nachweis für die Vertrauenswürdigkeit einer Person. Gib keine sensiblen Informationen weiter und lehne jedes Angebot ab, bei dem du dich unwohl fühlst oder das über den genehmigten Tätigkeitsbereich hinausgeht."
+        },
+        {
+          "id": "pin-13",
+          "question": "Kann ich meine Anfrage bearbeiten, schließen oder zurückziehen?",
+          "answer": "Nutze dazu die verfügbaren Funktionen deiner Task oder wende dich an den Support, wenn du Hilfe benötigst. Halte die Beschreibung und den Status deiner Anfrage aktuell und informiere betroffene Teilnehmer über wesentliche Änderungen oder eine Absage. Für eine finanzierte Spendenaktion gelten zusätzlich die gesonderten Bedingungen zur Absage und Rückerstattung."
+        },
+        {
+          "id": "pin-14",
+          "question": "Warum wurde meine Anfrage nicht veröffentlicht oder wieder entfernt?",
+          "answer": "Eine Anfrage kann eingeschränkt oder entfernt werden, wenn sie unklar oder unsicher ist, irreführende Angaben enthält, die Privatsphäre verletzt oder nicht zu den verfügbaren Kategorien passt. DoGood kann dich um eine Klarstellung oder zusätzliche Nachweise bitten. Wenn du eine Moderationsentscheidung für falsch hältst, kannst du das vorgesehene Einspruchsverfahren nutzen."
+        },
+        {
+          "id": "pin-15",
+          "question": "Was kann ich tun, wenn mich jemand unter Druck setzt, Geld verlangt oder sich unangemessen verhält?",
+          "answer": "Du kannst den Kontakt jederzeit ablehnen und eine Vereinbarung beenden. Gib niemals Passwörter, Zahlungsdaten oder private Dokumente weiter. Melde das Verhalten über die verfügbare Meldefunktion oder den Support. Wenn du bedroht wirst oder dich in unmittelbarer Gefahr befindest, wende dich an die örtlichen Rettungsdienste oder die Polizei."
+        },
+        {
+          "id": "pin-16",
+          "question": "Was passiert, wenn meine persönlichen Daten ohne meine Zustimmung weitergegeben werden?",
+          "answer": "Melde den betreffenden Inhalt so schnell wie möglich und gib an, wo er veröffentlicht wurde, ohne ihn selbst weiterzuverbreiten. DoGood kann den Vorfall gemäß den Datenschutz- und Inhaltsrichtlinien prüfen und geeignete Maßnahmen ergreifen. Du kannst außerdem deine geltenden Datenschutzrechte ausüben oder dich an die zuständige Aufsichtsbehörde wenden. Eine Entfernung der Inhalte von DoGood garantiert jedoch nicht, dass auch außerhalb der Plattform gespeicherte Kopien gelöscht werden."
         }
       ]
     },
     "charitableOrg": {
-      "title": "CWohltätigkeitsorganisationen / NGOs",
+      "title": "Gemeinnützige Organisationen & NGOs",
       "items": [
         {
           "id": "char-1",
-          "question": "Wie können NGOs von einer Mitgliedschaft bei DoGood profitieren?",
-          "answer": "NGOs erhalten Zugang zu einem globalen Pool von geprüften Freiwilligen, Spendern und Partnern, die alle über ein einziges digitales Ökosystem koordiniert werden."
+          "question": "Welche Organisationen können an DoGood teilnehmen?",
+          "answer": "Gemeinnützige Organisationen, Wohltätigkeitsorganisationen, Stiftungen und andere seriöse Organisationen aus dem sozialen und gemeinnützigen Bereich können ihr Interesse an einer Teilnahme bekunden. Ein bevollmächtigter volljähriger Vertreter muss dabei korrekte Angaben machen. Die Verfügbarkeit und Teilnahmeberechtigung hängen vom jeweiligen Land, dem rechtlichen Status der Organisation und der geplanten Aktivität ab."
         },
         {
           "id": "char-2",
-          "question": "Wie hilft DoGood NGOs dabei, Ressourcen effizienter zu verwalten?",
-          "answer": "Die Plattform reduziert Fragmentierung, indem sie die Koordination, Berichterstattung und das Freiwilligenmanagement in einer sicheren Umgebung zentralisiert."
+          "question": "Wie kann unsere NGO ein Organisationsprofil erstellen?",
+          "answer": "Sofern die Registrierung von Organisationen verfügbar ist, kann ein bevollmächtigter Vertreter die entsprechenden Einrichtungsmöglichkeiten nutzen und korrekte Angaben zur Organisation machen. Ist diese Funktion noch nicht verfügbar, kannst du dich bezüglich einer Teilnahme an den Support wenden. Die Erstellung eines Profils begründet weder den Status einer gemeinnützigen Organisation noch eine formelle Partnerschaft."
         },
         {
           "id": "char-3",
-          "question": "Können NGOs ihre Wirkung auf DoGood präsentieren?",
-          "answer": "Ja. Verifizierte Wirkungsberichte erhöhen die Sichtbarkeit, Glaubwürdigkeit und das Vertrauen bei Spendern und Freiwilligen."
+          "question": "Welche Dokumente können zur Überprüfung unserer NGO erforderlich sein?",
+          "answer": "Je nach Aktivität können für die Überprüfung Registrierungsnachweise, eine Vertretungsberechtigung, offizielle Kontaktdaten, Nachweise über den Gemeinnützigkeits- oder Steuerstatus sowie weitere relevante Unterlagen erforderlich sein. Bei finanziellen Aktivitäten können zusätzliche Prüfungen durch den Zahlungsdienstleister notwendig sein. Übermittle Dokumente ausschließlich über einen autorisierten und sicheren Übermittlungsweg, nicht über öffentliche Beiträge oder gewöhnliche Chatnachrichten."
         },
         {
           "id": "char-4",
-          "question": "Ist DoGood sowohl für kleine lokale NGOs als auch für große internationale Organisationen geeignet?",
-          "answer": "Auf jeden Fall. Die Plattform ist auf Skalierbarkeit ausgelegt und unterstützt Unternehmen jeder Größe."
+          "question": "Was bedeutet das Abzeichen „Verifizierte Organisation“?",
+          "answer": "Ein entsprechendes Abzeichen gibt, sofern verfügbar, Auskunft darüber, welche konkreten Angaben überprüft wurden, beispielsweise die Registrierung oder die Vertretungsberechtigung. Es stellt weder eine staatliche Anerkennung noch eine unabhängige Prüfung, ein Sicherheitszertifikat oder eine Garantie für die finanzielle Integrität dar. Wenn sich die Umstände ändern, kann die Verifizierung erneut überprüft werden."
+        },
+        {
+          "id": "char-5",
+          "question": "Können auch kleine lokale Initiativen ohne anerkannte Gemeinnützigkeit teilnehmen?",
+          "answer": "Teilnahmeberechtigte Initiativen unter Leitung von Erwachsenen können sich auch dann über eine nichtfinanzielle Teilnahme oder geeignete Aktivitäten mit geringem Risiko informieren, wenn sie nicht als gemeinnützige Organisation registriert sind. Sie müssen ihren tatsächlichen Status korrekt angeben und dürfen keine steuerliche Gemeinnützigkeit oder Steuerbefreiung beanspruchen, die ihnen nicht zusteht. Für Spendenaktionen und die Teilnahme an Förderprogrammen ist eine gesonderte Prüfung erforderlich."
+        },
+        {
+          "id": "char-6",
+          "question": "Kann unsere Organisation Tasks veröffentlichen und Freiwillige gewinnen?",
+          "answer": "Sofern diese Funktionen freigeschaltet sind, kann ein bevollmächtigter Vertreter geeignete Tasks mit klaren Beschreibungen, Zeitplänen, Teilnahmevoraussetzungen und Sicherheitsinformationen veröffentlichen. Die Organisation trägt die Verantwortung für die von ihr organisierten Aktivitäten, einschließlich der Betreuung der Teilnehmer und der Einhaltung der geltenden Vorschriften. Die Teilnahme ist freiwillig und darf nicht dazu dienen, reguläre Arbeitskräfte rechtswidrig zu ersetzen."
+        },
+        {
+          "id": "char-7",
+          "question": "Kann unsere NGO über DoGood Spenden erhalten?",
+          "answer": "Spendenaktionen zugunsten Dritter sind nur für genehmigte Empfänger, Zahlungswege und Länder verfügbar. Eine gesonderte finanzielle Vereinbarung muss den rechtlichen Empfänger, die Gebühren, den Zahlungsdienstleister, die geltenden Informationspflichten und die Berichterstattung eindeutig festlegen. Ein Organisationsprofil oder eine Kooperationsvereinbarung allein berechtigt noch nicht dazu, Spenden zu sammeln."
+        },
+        {
+          "id": "char-8",
+          "question": "Sammelt, verwahrt oder verteilt DoGood Spenden für unsere Organisation?",
+          "answer": "Das ursprüngliche Modell ist so konzipiert, dass DoGood keine Gelder Dritter auf dem eigenen Geschäftskonto verwahrt. Bei einem genehmigten Zahlungsweg sollen die Gelder über einen autorisierten Zahlungsdienstleister direkt an den angegebenen Empfänger weitergeleitet werden. Ohne entsprechende Vereinbarungen garantiert DoGood weder eine Auszahlung noch einen bestimmten Zeitpunkt der Zahlungsabwicklung."
+        },
+        {
+          "id": "char-9",
+          "question": "Wer stellt unseren Spendern steuerlich anerkannte Spendenbescheinigungen aus?",
+          "answer": "Die dafür qualifizierte Organisation oder eine andere gesetzlich dazu berechtigte Stelle ist für die Ausstellung gültiger Spendenbescheinigungen gemäß den geltenden Vorschriften verantwortlich. Eine Zahlungsbestätigung der Plattform oder des Zahlungsdienstleisters ist für sich genommen kein Nachweis der steuerlichen Absetzbarkeit. Organisationen dürfen ihren rechtlichen Status nicht falsch darstellen und keine steuerlichen Vorteile versprechen, für die keine entsprechende gesetzliche Grundlage besteht."
+        },
+        {
+          "id": "char-10",
+          "question": "Kann unsere NGO über DoGood Fördermittel beantragen oder Sachmittel erhalten?",
+          "answer": "Ja, sofern das entsprechende Formular verfügbar ist, könnt ihr euer Interesse an zukünftigen Förderprogrammen oder Sachspenden bekunden. Die Programme hängen von der tatsächlichen Verfügbarkeit der Mittel, den Teilnahmevoraussetzungen, der Überprüfung und gesonderten Vereinbarungen ab. Weder ein Antrag noch eine Vermittlung oder Partnerschaft garantieren eine Förderung oder materielle Unterstützung."
+        },
+        {
+          "id": "char-11",
+          "question": "Kann unsere Organisation anderen Initiativen Fördermittel oder Ressourcen zur Verfügung stellen?",
+          "answer": "Ja, ihr könnt euer Interesse bekunden, Projekte finanziell oder durch Ausrüstung, Fachwissen und andere Ressourcen zu unterstützen. Eine konkrete Förderung oder Übertragung von Ressourcen muss auf einer gesondert genehmigten Vereinbarung mit klaren Teilnahmevoraussetzungen und Verantwortlichkeiten beruhen. Das Absenden eines Unterstützerformulars begründet keine finanzielle Verpflichtung."
+        },
+        {
+          "id": "char-12",
+          "question": "Können wir unsere Wirkung und ehrenamtlichen Aktivitäten auf DoGood präsentieren?",
+          "answer": "Organisationen können über die verfügbaren Funktionen aktuelle Informationen, zulässige Aktivitätsnachweise und Ergebnisse veröffentlichen. Dabei muss klar zwischen selbst gemeldeten Angaben und unabhängig überprüften Ergebnissen unterschieden werden. Hole alle erforderlichen Einwilligungen ein. Übertreibe nicht die Wirkung eurer Arbeit und veröffentliche keine privaten Informationen über unterstützte Personen, um Erfolge nachzuweisen."
+        },
+        {
+          "id": "char-13",
+          "question": "Können wir Freiwillige, Teammitglieder und Zuständigkeiten innerhalb unserer Organisation verwalten?",
+          "answer": "Sofern entsprechende Verwaltungsfunktionen für Organisationen verfügbar sind, können bevollmächtigte Administratoren Rollen und Teilnahmen über die bereitgestellten Einstellungen verwalten. Zugriffsrechte dürfen nur in dem Umfang vergeben werden, wie sie für die jeweilige Aufgabe erforderlich sind. Die Organisation bleibt selbst dafür verantwortlich, Mitgliederdaten und Kontozugänge rechtmäßig zu verwalten."
+        },
+        {
+          "id": "char-14",
+          "question": "Was passiert, wenn sich der Zweck einer Spendenaktion ändert oder sie nicht abgeschlossen werden kann?",
+          "answer": "Stellt zunächst weitere Spendenaufrufe ein und wendet euch an den zuständigen Zahlungsdienstleister oder den Support. Haltet euch an die veröffentlichten Bedingungen der Spendenaktion, informiert gegebenenfalls betroffene Spender und prüft, welche Gelder zurückerstattet werden können. Gelder dürfen nicht ohne rechtliche Genehmigung für ein anderes, nicht damit verbundenes Projekt verwendet werden. Führt ordnungsgemäße Nachweise über Ausgaben und eventuelle Rückerstattungen."
+        },
+        {
+          "id": "char-15",
+          "question": "Welche Regeln gelten für die Arbeit mit Kindern, schutzbedürftigen Personen oder sensiblen Informationen?",
+          "answer": "Der anfängliche Funktionsumfang beschränkt sich auf risikoarme Unterstützung zwischen Erwachsenen. Aktivitäten mit Minderjährigen, schutzbedürftigen Personen oder erhöhten Risiken erfordern eine gesonderte Prüfung, zusätzliche Schutzmaßnahmen und eine ausdrückliche Genehmigung. Veröffentlicht ohne rechtliche Grundlage und geeignete Schutzmaßnahmen keine personenbezogenen Daten, medizinischen Angaben oder privaten Adressen von unterstützten Personen."
+        },
+        {
+          "id": "char-16",
+          "question": "Wie kann unsere NGO eine formelle Partnerschaft mit DoGood eingehen?",
+          "answer": "Kontaktiert den Support mit Angaben zu eurer Organisation, dem geplanten Kooperationsmodell und der erwarteten Wirkung. Eine formelle Partnerschaft sollte schriftlich dokumentiert werden und den vereinbarten Umfang, die Verantwortlichkeiten, Sicherheitsmaßnahmen, Berichtspflichten, den Datenschutz sowie gegebenenfalls gesondert genehmigte finanzielle Vereinbarungen festhalten. Beide Parteien bleiben rechtlich eigenständig und sind weiterhin selbst für ihre jeweiligen Verpflichtungen verantwortlich."
         }
       ]
     },
     "business": {
-      "title": "Geschäft",
+      "title": "Unternehmen",
       "items": [
         {
           "id": "bus-1",
-          "question": "Wie können Unternehmen an DoGood teilnehmen? ",
-          "answer": "Unternehmen können sich über CSR-Partnerschaften engagieren und ihren Mitarbeitern ermöglichen, sich ehrenamtlich zu beteiligen, zu spenden und die sozialen Auswirkungen auf strukturierte Weise zu verfolgen."
+          "question": "Wie kann sich ein Unternehmen an DoGood beteiligen?",
+          "answer": "Unternehmen können verschiedene Möglichkeiten der Zusammenarbeit im sozialen Bereich nutzen, beispielsweise Partnerschaften für soziale Projekte, geeignete Gemeinschaftsaktivitäten, Sachspenden, Sponsoring oder ehrenamtliches Engagement ihrer Mitarbeiter. Ein bevollmächtigter Vertreter sollte DoGood kontaktieren, um den möglichen Umfang der Zusammenarbeit und die verfügbaren Funktionen zu besprechen. Eine Teilnahme begründet nicht automatisch eine formelle Partnerschaft."
         },
         {
           "id": "bus-2",
-          "question": "Welchen Mehrwert bietet DoGood für CSR-Programme von Unternehmen?",
-          "answer": "DoGood bietet messbare Wirkungsanalysen, transparente Berichterstattung und sinnvolle Mitarbeiterbindung im Einklang mit sozialen Werten. "
+          "question": "Kann unser Unternehmen ein eigenes Profil erstellen oder Tasks veröffentlichen?",
+          "answer": "Sofern Unternehmenskonten und die Erstellung von Tasks freigeschaltet sind, kann ein bevollmächtigter Vertreter ein Profil einrichten und geeignete Aktivitäten veröffentlichen. Das Unternehmen muss korrekte Angaben machen und die geltenden Plattformregeln sowie Sicherheits- und Rechtsvorschriften einhalten. Ein Unternehmensprofil bedeutet nicht automatisch, dass das Unternehmen ein verifizierter Partner ist."
         },
         {
           "id": "bus-3",
-          "question": "Kann das ehrenamtliche Engagement von Mitarbeitern nachverfolgt und gemeldet werden?",
-          "answer": "Kann das ehrenamtliche Engagement von Mitarbeitern nachverfolgt und gemeldet werden?"
+          "question": "Können wir ehrenamtliche Aktivitäten für unsere Mitarbeiter organisieren?",
+          "answer": "Ja, sofern die geplante Aktivität zum vorgesehenen Umfang der Plattform passt und alle geltenden Voraussetzungen erfüllt. Unternehmen müssen für eine angemessene Betreuung, erforderliche Genehmigungen, Sicherheitsmaßnahmen und gegebenenfalls Versicherungsschutz sorgen. Aktivitäten, die über den anfänglich vorgesehenen risikoarmen Bereich hinausgehen, müssen vor ihrer Veröffentlichung gesondert genehmigt werden."
         },
         {
           "id": "bus-4",
-          "question": "Warum ist DoGood für sozial verantwortliche Marken attraktiv?",
-          "answer": "DoGood kombiniert ethische KI, Transparenz und menschenzentriertes Design und hilft Marken dabei, Technologie, Vertrauen und reale Auswirkungen in Einklang zu bringen."
+          "question": "Können wir DoGood nutzen, um unbezahlte Arbeitskräfte für unser Unternehmen zu gewinnen?",
+          "answer": "Nein. DoGood darf nicht dazu genutzt werden, reguläre Beschäftigte durch unbezahlte Arbeitskräfte zu ersetzen oder arbeitsrechtliche Vorschriften, Lohn- und Gehaltsregelungen oder Arbeitsschutzbestimmungen zu umgehen. Ehrenamtliches Engagement von Mitarbeitern und Unternehmensaktivitäten müssen rechtmäßig gestaltet sein und dürfen weder Teilnehmer noch unterstützte Personen ausnutzen."
+        },
+        {
+          "id": "bus-5",
+          "question": "Welchen Mehrwert kann DoGood für unser CSR-Programm bieten?",
+          "answer": "DoGood möchte Unternehmen dabei unterstützen, passende gesellschaftliche Bedarfe zu erkennen, sinnvolle Beteiligungsmöglichkeiten zu schaffen und erzielte Ergebnisse zu dokumentieren. Dies kann Initiativen im Bereich Corporate Social Responsibility (CSR) unterstützen. Die tatsächlichen Ergebnisse hängen jedoch von den jeweiligen Aktivitäten und den verfügbaren Funktionen ab. Bestimmte geschäftliche, ESG-bezogene oder reputationsbezogene Ergebnisse können nicht garantiert werden."
+        },
+        {
+          "id": "bus-6",
+          "question": "Können wir die ehrenamtlich geleisteten Stunden unserer Mitarbeiter erfassen und unsere gesellschaftliche Wirkung dokumentieren?",
+          "answer": "Sofern entsprechende Teilnahmenachweise verfügbar sind, können diese für die interne Berichterstattung genutzt werden. Unternehmen müssen dabei zwischen erfassten, bestätigten und unabhängig überprüften Angaben unterscheiden und die Privatsphäre ihrer Mitarbeiter respektieren. Erweiterte Unternehmens-Dashboards, Schnittstellen oder geprüfte Berichte sind für die erste Version nicht zugesichert."
+        },
+        {
+          "id": "bus-7",
+          "question": "Kann unser Unternehmen ein Projekt sponsern oder Fördermittel bereitstellen?",
+          "answer": "Unternehmen können ihr Interesse bekunden, zukünftige geeignete Projekte finanziell, durch Ausrüstung oder mit Fachwissen zu unterstützen. Finanzielle Förderungen oder Sponsoring erfordern eine gesonderte Genehmigung und eine schriftliche Vereinbarung. Das Absenden eines Formulars für Förderinteressenten verpflichtet weder das Unternehmen noch DoGood zu einer Zahlung oder Förderzusage."
+        },
+        {
+          "id": "bus-8",
+          "question": "Können wir statt Geld auch Ausrüstung, Software oder fachliche Unterstützung bereitstellen?",
+          "answer": "Ja, eine geeignete Zusammenarbeit in Form von Sach- oder Dienstleistungen kann in Betracht gezogen werden. Vor der Übertragung von Ressourcen sollten der Empfänger, der Zustand und die Eignung der Ausrüstung, Lizenzbedingungen, Lieferung, Kosten und Verantwortlichkeiten geklärt werden. Fachliche Dienstleistungen müssen den jeweils geltenden Sicherheits- und Zulassungsvorschriften entsprechen."
+        },
+        {
+          "id": "bus-9",
+          "question": "Welche Kosten entstehen für eine Unternehmenspartnerschaft?",
+          "answer": "In diesem FAQ wird keine allgemeingültige Partnerschaftsgebühr zugesichert. Sämtliche Gebühren, Sponsoringbeträge, Steuern, Rechnungsstellungsmodalitäten, vereinbarten Leistungen und Kündigungsbedingungen müssen schriftlich festgelegt werden, bevor sich das Unternehmen verpflichtet. Eine Spende an einen Begünstigten ist von einer Zahlung für Dienstleistungen von DoGood zu unterscheiden."
+        },
+        {
+          "id": "bus-10",
+          "question": "Können unser Sponsoring oder unsere Beiträge steuerlich geltend gemacht werden?",
+          "answer": "Die steuerliche Behandlung hängt von der Art der Zahlung, dem Empfänger und den geltenden gesetzlichen Vorschriften ab. Ein kommerzielles Sponsoring ist nicht automatisch eine gemeinnützige Spende. Beiträge an DoGood Impact Inc. werden nicht als steuerlich absetzbare Spenden an eine gemeinnützige Organisation ausgewiesen. Ein Steuerberater kann die konkrete Vereinbarung steuerlich beurteilen."
+        },
+        {
+          "id": "bus-11",
+          "question": "Wird unser Unternehmen öffentlich als DoGood-Partner vorgestellt?",
+          "answer": "Eine öffentliche Erwähnung als Partner kann im Rahmen einer Partnerschaft vereinbart werden. Logos, Abzeichen und Ankündigungen müssen die tatsächliche Zusammenarbeit und deren Umfang korrekt wiedergeben. Keine der beiden Parteien darf ohne entsprechende Genehmigung und Nachweise eine Empfehlung, Zertifizierung oder bestätigte gesellschaftliche Wirkung behaupten."
+        },
+        {
+          "id": "bus-12",
+          "question": "Dürfen wir das DoGood-Logo verwenden oder Geschichten über unterstützte Personen veröffentlichen?",
+          "answer": "Für die Verwendung des Namens, der Marken und der Partnerschaftsmaterialien von DoGood ist eine entsprechende schriftliche Genehmigung erforderlich. Für die Veröffentlichung von Geschichten und Fotos, auf denen Teilnehmer oder unterstützte Personen identifizierbar sind, müssen eine geeignete Rechtsgrundlage und die erforderlichen Einwilligungen vorliegen. Öffentliche Aussagen dürfen nicht irreführend sein. Wesentliche Sponsoring- und Geschäftsbeziehungen müssen offengelegt werden, sofern dies gesetzlich vorgeschrieben ist."
+        },
+        {
+          "id": "bus-13",
+          "question": "Können wir auf Kontaktdaten von Nutzern oder Teilnahmedaten unserer Mitarbeiter zugreifen?",
+          "answer": "Eine Partnerschaft gewährt nicht automatisch Zugriff auf personenbezogene Daten. Jede Weitergabe muss erforderlich und rechtmäßig sein, auf autorisierte Empfänger beschränkt bleiben und durch geeignete Schutzmaßnahmen abgesichert werden. Soweit erforderlich, müssen gesonderte Vereinbarungen zur Datenweitergabe oder Datenverarbeitung getroffen werden. Zusammengefasste und anonymisierte Berichte können berücksichtigt werden, sofern entsprechende Funktionen verfügbar sind."
+        },
+        {
+          "id": "bus-14",
+          "question": "Wer ist bei einer vom Unternehmen organisierten Veranstaltung für Sicherheit und Versicherung verantwortlich?",
+          "answer": "Das Unternehmen trägt die Verantwortung für die von ihm organisierten Aktivitäten. Dazu gehören die Einhaltung der geltenden Arbeits- und Sicherheitsvorschriften, die Betreuung der Teilnehmer, die Veranstaltungsstätte, die Gefährdungsbeurteilung und ein gegebenenfalls erforderlicher Versicherungsschutz. DoGood bleibt für die eigenen vereinbarten Dienstleistungen und gesetzlichen Verpflichtungen verantwortlich. Beide Parteien sollten ihre jeweiligen Zuständigkeiten schriftlich festhalten, bevor die Veranstaltung stattfindet."
+        },
+        {
+          "id": "bus-15",
+          "question": "Können wir DoGood in unsere Unternehmenssysteme integrieren?",
+          "answer": "Eine Integration oder individuelle Berichterstattung kann als mögliche zukünftige Zusammenarbeit besprochen werden. Verfügbarkeit, technischer Umfang, Kosten, Sicherheit und Datenschutz müssen gesondert geprüft werden. DoGood garantiert weder eine API noch Single Sign-on oder eine Integration in Unternehmenssysteme, sofern dies nicht ausdrücklich vereinbart und umgesetzt wurde."
+        },
+        {
+          "id": "bus-16",
+          "question": "Wie können wir eine Unternehmenspartnerschaft beginnen oder beenden?",
+          "answer": "Kontaktiert DoGood über den Support und gebt dabei Informationen zu eurem Unternehmen, der geplanten Aktivität und euren Zielen an. Wenn beide Seiten einer Zusammenarbeit zustimmen, sollten die Verantwortlichkeiten, Zahlungen, der geografische Geltungsbereich, die Berichterstattung und die Kündigungsbedingungen schriftlich festgehalten werden. Die Beendigung einer Partnerschaft hebt bereits entstandene Verpflichtungen nicht auf."
         }
       ]
     }

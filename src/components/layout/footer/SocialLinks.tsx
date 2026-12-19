@@ -6,11 +6,11 @@ import IcBaselineTelegram from '@/components/icons/IcBaselineTelegram';
 import RiInstagramLine from '@/components/icons/RiInstagramLine';
 
 const socialLinks = [
-  { icon: MdiLinkedin, url: 'https://www.linkedin.com' },
-  { icon: RiTwitterXLine, url: 'https://twitter.com' },
-  { icon: IcOutlineFacebook, url: 'https://facebook.com' },
-  { icon: IcBaselineTelegram, url: 'https://telegram.org' },
-  { icon: RiInstagramLine, url: 'https://instagram.com' },
+  { icon: MdiLinkedin, url: 'https://www.linkedin.com/company/dogood-impact' },
+  { icon: RiTwitterXLine, url: 'https://x.com/DoGoodImpact' },
+  { icon: IcOutlineFacebook, url: 'https://www.facebook.com/DoGoodImpact' },
+  { icon: IcBaselineTelegram, url: 'https://t.me/DoGoodCommunity' },
+  { icon: RiInstagramLine, url: 'https://www.instagram.com/dogoodimpact' },
 ];
 
 interface SocialLinksProps {
