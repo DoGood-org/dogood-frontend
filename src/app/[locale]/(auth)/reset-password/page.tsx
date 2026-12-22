@@ -1,20 +1,20 @@
 import { RequestToResetPageContent } from '@/components/main/auth/RequestResetPageContent';
-import { getPageMetadata } from '@/data/metadata';
+import { getPrivateMetadata, LocaleProps } from '@/data/metadata';
 import { Metadata } from 'next';
 import { JSX } from 'react';
 
-type Props = {
-  params: Promise<{ locale: string }>;
-};
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: LocaleProps): Promise<Metadata> {
   const { locale } = await params;
 
-  return getPageMetadata({
+  return getPrivateMetadata({
     locale,
     namespace: 'metadata.resetPassword',
-    path: '/reset-password',
-    noindex: true,
+    robots: {
+      index: false,
+      follow: false,
+    },
   });
 }
 

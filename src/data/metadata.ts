@@ -1,7 +1,12 @@
 // data/metadata.ts
 
+import { Tlocale } from '@/types';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+
+export type LocaleProps = {
+  params: Promise<{ locale: Tlocale }>;
+};
 
 type PageMetadataOptions = {
   locale: string;
@@ -9,6 +14,12 @@ type PageMetadataOptions = {
   path: string;
   values?: Record<string, string | number>;
   noindex?: boolean;
+};
+
+type PrivateMetadataOptions = {
+  locale: string;
+  namespace: string;
+  robots?: Metadata['robots'];
 };
 
 const BASE_URL = (process.env.BASE_URL || 'http://localhost:3000').replace(
@@ -137,5 +148,22 @@ export async function getPageMetadata({
           follow: false,
         }
       : undefined,
+  };
+}
+
+export async function getPrivateMetadata({
+  locale,
+  namespace,
+  robots,
+}: PrivateMetadataOptions): Promise<Metadata> {
+  const t = await getTranslations({
+    locale,
+    namespace,
+  });
+
+  return {
+    title: t('title'),
+    description: t('description'),
+    ...(robots && { robots }),
   };
 }

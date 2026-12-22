@@ -1,3 +1,5 @@
+'use client';
+
 import { JSX } from 'react';
 import { UserDescription } from './UserDescription';
 import { Section } from '@/components/ui/Section';
