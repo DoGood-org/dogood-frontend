@@ -1,0 +1,122 @@
+{
+  "home": {
+    "title": "DoGood - Sei der Funke. Mach Gutes sichtbar.",
+    "description": "DoGood verbindet Menschen, gemeinnützige Organisationen und Unternehmen, um gemeinsam positive gesellschaftliche Veränderungen zu bewirken. Entdecke Möglichkeiten für freiwilliges Engagement und unterstütze sinnvolle Projekte."
+  },
+  "about": {
+    "title": "Über uns",
+    "description": "Erfahre mehr über DoGood, unsere Mission und unsere Vision einer solidarischeren Welt durch freiwilliges Engagement, Zusammenarbeit und gesellschaftliche Wirkung."
+  },
+  "grants": {
+    "title": "Fördermöglichkeiten",
+    "description": "Entdecke Fördermöglichkeiten und Ressourcen für gemeinnützige Organisationen, lokale Initiativen und Projekte, die positive Veränderungen bewirken."
+  },
+  "support": {
+    "title": "DoGood unterstützen",
+    "description": "Erfahre, wie du DoGood unterstützen und dazu beitragen kannst, eine Gemeinschaft aufzubauen, in der Freundlichkeit, Hilfsbereitschaft und gemeinsames Handeln etwas bewegen."
+  },
+  "news": {
+    "title": "Neuigkeiten & Aktuelles",
+    "description": "Entdecke aktuelle Nachrichten, Geschichten, Initiativen und Neuigkeiten aus der DoGood-Community und dem Bereich des gesellschaftlichen Engagements."
+  },
+  "newsDetail": {
+    "title": "{title}",
+    "description": "Lies aktuelle Beiträge von DoGood und entdecke Nachrichten, Einblicke und Neuigkeiten rund um gesellschaftliches Engagement und soziale Initiativen."
+  },
+  "donate": {
+    "title": "Spenden",
+    "description": "Bewirke etwas mit deiner Spende. Unterstütze sinnvolle Initiativen und hilf Menschen und Organisationen dabei, positive Veränderungen in ihren Gemeinschaften zu schaffen."
+  },
+  "reviews": {
+    "title": "Erfahrungen & Bewertungen",
+    "description": "Lies Erfahrungsberichte und Rückmeldungen von Menschen und Organisationen aus der DoGood-Community, die gemeinsam etwas bewegen."
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung",
+    "description": "Erfahre, wie DoGood deine personenbezogenen Daten bei der Nutzung unserer Plattform erhebt, verarbeitet, speichert und schützt."
+  },
+  "cookies": {
+    "title": "Cookie-Richtlinie",
+    "description": "Erfahre, wie DoGood Cookies und ähnliche Technologien verwendet, welche Informationen dabei erfasst werden und wie du deine Einstellungen verwalten kannst."
+  },
+  "organization": {
+    "title": "{name}",
+    "description": "Entdecke {name} auf DoGood, erfahre mehr über die Mission, Aktivitäten und Initiativen der Organisation und finde Möglichkeiten, dich zu engagieren."
+  },
+  "organizationProfile": {
+    "title": "{name} – Organisationsprofil",
+    "description": "Entdecke das Profil von {name} und erfahre mehr über die Arbeit, Ziele und gesellschaftlichen Initiativen der Organisation auf DoGood."
+  },
+  "userProfile": {
+    "title": "{name} – Profil",
+    "description": "Entdecke das öffentliche Profil von {name} auf DoGood und erfahre mehr über das Engagement im Bereich Freiwilligenarbeit und soziale Initiativen."
+  },
+  "tasks": {
+    "title": "Aufgabe erstellen",
+    "description": "Erstelle und verwalte eine Aufgabe, um Aktivitäten zu organisieren und gemeinsame Initiativen mit deiner Community zu koordinieren."
+  },
+  "taskDetail": {
+    "title": "{title}",
+    "description": "Entdecke die Details dieser Initiative, ihre Ziele und Möglichkeiten, dich daran zu beteiligen."
+  },
+  "login": {
+    "title": "Anmelden",
+    "description": "Melde dich bei deinem DoGood-Konto an, um dich mit deiner Community zu vernetzen, deine Aktivitäten zu verwalten und dich weiterhin für positive Veränderungen einzusetzen."
+  },
+  "register": {
+    "title": "Konto erstellen",
+    "description": "Werde Teil von DoGood und schließe dich einer Community an, die Menschen und Organisationen zusammenbringt, um positive gesellschaftliche Veränderungen zu bewirken."
+  },
+  "resetPassword": {
+    "title": "Passwort zurücksetzen",
+    "description": "Setze das Passwort deines DoGood-Kontos zurück, um wieder Zugriff auf dein Konto zu erhalten."
+  },
+  "verify": {
+    "title": "Konto bestätigen",
+    "description": "Schließe die Bestätigung deines Kontos ab, um alle Funktionen von DoGood nutzen zu können."
+  },
+  "account": {
+    "title": "Mein Konto",
+    "description": "Verwalte dein DoGood-Konto, deine Aktivitäten, Ziele und persönlichen Einstellungen."
+  },
+  "chat": {
+    "title": "Nachrichten",
+    "description": "Sieh dir deine Unterhaltungen an und kommuniziere mit anderen Mitgliedern der DoGood-Community."
+  },
+  "goals": {
+    "title": "Meine Ziele",
+    "description": "Verwalte deine persönlichen Ziele, verfolge deine Fortschritte und bleibe motiviert, etwas zu bewegen."
+  },
+  "map": {
+    "title": "Community-Karte",
+    "description": "Entdecke auf der Karte Organisationen, Initiativen und Engagementmöglichkeiten innerhalb der DoGood-Community."
+  },
+  "settings": {
+    "title": "Kontoeinstellungen",
+    "description": "Verwalte deine persönlichen Daten, Kontoeinstellungen und Sicherheitsoptionen."
+  },
+  "admin": {
+    "title": "Administration",
+    "description": "Verwalte und betreue die administrativen Bereiche der DoGood-Plattform."
+  },
+  "adminUsers": {
+    "title": "Benutzerverwaltung",
+    "description": "Verwalte Benutzerkonten und überwache benutzerbezogene Aktivitäten auf der DoGood-Plattform."
+  },
+  "adminOrganizations": {
+    "title": "Organisationsverwaltung",
+    "description": "Verwalte registrierte Organisationen sowie deren Informationen und Aktivitäten auf DoGood."
+  },
+  "adminReports": {
+    "title": "Meldungen",
+    "description": "Prüfe und verwalte Meldungen, die von Nutzern der DoGood-Plattform eingereicht wurden."
+  },
+  "adminReviews": {
+    "title": "Bewertungsverwaltung",
+    "description": "Prüfe und moderiere Nutzerbewertungen und Erfahrungsberichte auf der DoGood-Plattform."
+  },
+  "adminSupport": {
+    "title": "Supportverwaltung",
+    "description": "Verwalte Supportanfragen und unterstütze die Nutzer der DoGood-Plattform."
+  }
+}
