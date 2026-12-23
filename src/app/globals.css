@@ -234,6 +234,8 @@
     radial-gradient(circle, rgba(26, 211, 170, 0.1) 2px, transparent 2px),
     linear-gradient(0deg, #2c8c8c, #2c8c8c);
   --font-size: 16px;
+
+  --toastify-z-index: 99999;
 }
 
 html {
@@ -986,4 +988,8 @@ html body[data-scroll-locked]:has([role='dialog']) {
 
 [data-radix-popper-content-wrapper] {
   z-index: 9999 !important;
+}
+
+.Toastify__toast-container {
+  z-index: 99999 !important;
 }

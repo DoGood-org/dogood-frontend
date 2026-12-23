@@ -61,7 +61,7 @@ export const ModalWrapper: React.FC<ModalWrapperProps> = ({
           <motion.div
             className={cn(
               backdropMarker,
-              'fixed inset-0 z-[9999] overflow-y-auto flex my-auto justify-center p-4',
+              'fixed inset-0 z-[9990] overflow-y-auto flex my-auto justify-center p-4',
               backdropClassName
             )}
             variants={backdropVariants}
