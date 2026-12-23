@@ -10,7 +10,7 @@ export async function generateMetadata({
 
   return getPageMetadata({
     locale,
-    namespace: 'matadata.privacy',
+    namespace: 'metadata.privacy',
     path: '/privacy',
   });
 }
