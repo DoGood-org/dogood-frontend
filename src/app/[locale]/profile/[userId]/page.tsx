@@ -4,20 +4,25 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { fetchUserById } from '@/facades/profileFacade';
 import { PublicAccount } from '@/components/publicAccount/PublicAccount';
+import { getPageMetadata } from '@/data/metadata';
 
 interface Props {
   params: Promise<{ userId: string; locale: Tlocale }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { userId } = await params;
+  const { locale, userId } = await params;
 
   const user = await fetchUserById(userId);
 
-  return {
-    title: `DoGood | ${user?.name}`,
-    description: `DoGood | ${user?.name}`,
-  };
+  return getPageMetadata({
+    locale,
+    namespace: 'metadata.userProfile',
+    path: `/profile/${userId}`,
+    values: {
+      name: user.name,
+    },
+  });
 }
 
 export default async function ProfilePage({

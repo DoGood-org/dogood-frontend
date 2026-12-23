@@ -20,6 +20,7 @@ type PrivateMetadataOptions = {
   locale: string;
   namespace: string;
   robots?: Metadata['robots'];
+  values?: Record<string, string | number>;
 };
 
 const BASE_URL = (process.env.BASE_URL || 'http://localhost:3000').replace(
@@ -155,15 +156,19 @@ export async function getPrivateMetadata({
   locale,
   namespace,
   robots,
+  values,
 }: PrivateMetadataOptions): Promise<Metadata> {
   const t = await getTranslations({
     locale,
     namespace,
   });
 
+  const title = t('title', values ?? {});
+  const description = t('description', values ?? {});
+
   return {
-    title: t('title'),
-    description: t('description'),
+    title,
+    description,
     ...(robots && { robots }),
   };
 }
