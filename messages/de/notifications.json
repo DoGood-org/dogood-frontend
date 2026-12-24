@@ -17,37 +17,48 @@
   },
   "modal": {
     "delete": "Löschen",
-    "types": {
-      "join_organization": {
-        "title": "Anfrage zum Beitritt der Organisation",
-        "description": "Sie werden <b>{orgName}</b> beitreten"
-      },
-      "task_completion": {
-        "title": "Aufgabe abgeschlossen",
-        "description": "Ihre Aufgabe <b>\"{taskName}\"</b> wurde abgeschlossen"
-      },
-      "review_confirmation": {
-        "title": "Bewertung bestätigt",
-        "description": "Sie haben eine Bewertung für <b>{revieweeName}</b> hinterlassen"
-      },
-      "review_canceling": {
-        "title": "Bewertung storniert",
-        "description": "Ihre Bewertung für <b>{revieweeName}</b> wurde storniert"
-      },
-      "private": {
-        "title": "Private Benachrichtigung",
-        "description": "<b>{senderName}</b> hat Ihnen eine private Nachricht gesendet"
-      },
-      "info": {
-        "title": "Info"
-      }
-    },
     "actions": {
-      "viewProfile": "Profil ansehen",
-      "accept": "Akzeptieren",
-      "provideFeedback": "Feedback geben",
-      "markAsRead": "Als gelesen markieren",
-      "viewReviews": "Bewertungen ansehen"
+      "markAsRead": "Als gelesen markieren"
+    },
+    "errors": {
+      "joinRequestMissing": "Diese Beitrittsanfrage ist nicht mehr verfügbar"
+    },
+    "variants": {
+      "joinRequest": {
+        "title": "Beitrittsanfrage zur Organisation",
+        "body": "Sie möchten der Organisation {orgName} beitreten",
+        "accept": "Annehmen",
+        "viewProfile": "Profil ansehen"
+      },
+      "taskCompletion": {
+        "title": "Aufgabenerledigung"
+      },
+      "task": {
+        "title": "Aufgabenbenachrichtigung",
+        "body": "Ihre Aufgabe \"{taskTitle}\" ist abgeschlossen",
+        "feedback": "Feedback geben"
+      },
+      "organization": {
+        "title": "Organisationsbenachrichtigung"
+      },
+      "review": {
+        "title": "Bewertungsbenachrichtigung",
+        "receivedTitle": "Private Benachrichtigung",
+        "approvedTitle": "Bestätigung der Bewertung",
+        "rejectedTitle": "Bewertung storniert",
+        "viewReviews": "Bewertungen ansehen",
+        "receivedBody": "{reviewerName} hat eine Bewertung über dich hinterlassen (und dir eine private Nachricht gesendet)",
+        "approvedBody": "Du hast eine Bewertung für {targetName} hinterlassen",
+        "rejectedBody": "Du hast eine Bewertung für {targetName} zurückgezogen",
+        "unknownAuthor": "Jemand",
+        "unknownTarget": "diese Person"
+      },
+      "chat": {
+        "title": "Neue Chat-Nachricht"
+      },
+      "system": {
+        "title": "Systembenachrichtigung"
+      }
     }
   }
 }

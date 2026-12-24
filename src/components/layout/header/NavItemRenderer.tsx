@@ -124,7 +124,7 @@ export const NavItemRenderer: React.FC<NavItemRendererProps> = ({
     <>
       {variant === 'desktop' && (
         <>
-          {navItem.type === 'icon' && (
+          {navItem.type === 'icon' && isLoggedIn && (
             <li className="h-[72px] flex items-center">
               <button
                 onClick={toggleNotifications}

@@ -9,15 +9,41 @@ export interface NotificationsResponse {
   limit: number;
 }
 
+interface ApiNotificationsResponse {
+  status: string;
+  data: Notification[];
+  pagination: {
+    total: number;
+    page: number;
+    limit: number;
+    pages: number;
+  };
+}
+
 export const getNotifications = async (
   page = 1,
   limit = 20
 ): Promise<FetchResult<NotificationsResponse>> => {
-  return fetchFromApi<NotificationsResponse>(apiRoutes.notifications.getAll, {
-    method: 'GET',
-    auth: true,
-    params: { page, limit },
-  });
+  const result = await fetchFromApi<ApiNotificationsResponse>(
+    apiRoutes.notifications.getAll,
+    {
+      method: 'GET',
+      auth: true,
+      params: { page, limit },
+    }
+  );
+
+  if (!result.ok) return result;
+
+  return {
+    ok: true,
+    data: {
+      notifications: result.data.data,
+      total: result.data.pagination.total,
+      page: result.data.pagination.page,
+      limit: result.data.pagination.limit,
+    },
+  };
 };
 
 export const markNotificationAsRead = async (

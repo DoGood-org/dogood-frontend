@@ -7,9 +7,17 @@ import {
   deleteNotification,
 } from '@/services/notificationService';
 import { useNotificationStore } from '@/zustand/stores/notificationStore';
+import { toast } from 'react-toastify';
 
 const NOTIFICATIONS_KEY = 'notifications';
 const PAGE_LIMIT = 20;
+
+const throwOnApiError = <T>(
+  result: { ok: true; data: T } | { ok: false; errorMessage: string }
+): T => {
+  if (!result.ok) throw new Error(result.errorMessage);
+  return result.data;
+};
 
 export const useNotifications = (): {
   isLoading: boolean;
@@ -62,20 +70,25 @@ export const useNotifications = (): {
   };
 
   const markAsRead = useMutation({
-    mutationFn: markNotificationAsRead,
+    mutationFn: async (id: string) =>
+      throwOnApiError(await markNotificationAsRead(id)),
     onMutate: (id) => useNotificationStore.getState().markAsRead(id),
+    onError: (error) => toast.error(error.message),
     onSettled: resetPages,
   });
 
   const markAllAsRead = useMutation({
-    mutationFn: markAllNotificationsAsRead,
+    mutationFn: async () => throwOnApiError(await markAllNotificationsAsRead()),
     onMutate: () => useNotificationStore.getState().markAllAsRead(),
+    onError: (error) => toast.error(error.message),
     onSettled: resetPages,
   });
 
   const remove = useMutation({
-    mutationFn: deleteNotification,
+    mutationFn: async (id: string) =>
+      throwOnApiError(await deleteNotification(id)),
     onMutate: (id) => useNotificationStore.getState().deleteNotification(id),
+    onError: (error) => toast.error(error.message),
     onSettled: resetPages,
   });
 

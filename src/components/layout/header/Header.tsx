@@ -6,9 +6,19 @@ import { Logo } from '@/components/ui/Logo';
 import { NotificationSidebar } from '@/components/notifications/NotificationSidebar';
 import { Navigation } from './Navigation';
 import { MobileMenu } from '../mobileMenu/MobileMenu';
+import { useAuth } from '@/hooks';
+import { useEffect } from 'react';
+import { useNotificationStore } from '@/zustand/stores/notificationStore';
 
 export const Header: React.FC = () => {
   const isDesktop = useMediaQuery('(min-width: 1440px)');
+  const { isLoggedIn } = useAuth();
+  const closeNotifications = useNotificationStore((s) => s.close);
+
+  useEffect(() => {
+    if (!isLoggedIn) closeNotifications();
+  }, [isLoggedIn, closeNotifications]);
+
   return (
     <>
       <header className="z-[9990] fixed mx-auto bg-header-bg w-full h-[80px] lg:h-[72px] shadow-xl overflow-visible">
@@ -19,7 +29,7 @@ export const Header: React.FC = () => {
           </div>
         </Container>
       </header>
-      <NotificationSidebar />
+      {isLoggedIn && <NotificationSidebar />}
     </>
   );
 };
