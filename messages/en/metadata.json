@@ -1,0 +1,122 @@
+{
+  "home": {
+    "title": "DoGood - Be the Spark. Make Kindness Visible.",
+    "description": "DoGood connects people, nonprofits, and companies to create positive social impact. Discover opportunities to volunteer, support meaningful causes, and make the world a better place."
+  },
+  "about": {
+    "title": "About Us",
+    "description": "Learn about DoGood, our mission, and our vision for building a more compassionate world through volunteering, collaboration, and social impact."
+  },
+  "grants": {
+    "title": "Grants",
+    "description": "Explore grant opportunities and discover resources that support nonprofits, community initiatives, and projects creating positive social change."
+  },
+  "support": {
+    "title": "Support DoGood",
+    "description": "Find out how you can support DoGood and help us build a global community where kindness, generosity, and meaningful action make a difference."
+  },
+  "news": {
+    "title": "News & Updates",
+    "description": "Discover the latest news, stories, initiatives, and updates from the DoGood community and the world of social impact."
+  },
+  "newsDetail": {
+    "title": "{title}",
+    "description": "Read the latest story from DoGood and discover news, insights, and updates about social impact and community initiatives."
+  },
+  "donate": {
+    "title": "Donate",
+    "description": "Make a difference with your donation. Support meaningful initiatives and help people and organizations create positive change in their communities."
+  },
+  "reviews": {
+    "title": "Reviews & Testimonials",
+    "description": "Read experiences and testimonials from people and organizations in the DoGood community who are making a difference together."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "description": "Learn how DoGood collects, processes, stores, and protects your personal information when you use our platform."
+  },
+  "cookies": {
+    "title": "Cookie Policy",
+    "description": "Learn how DoGood uses cookies and similar technologies, what information they collect, and how you can manage your preferences."
+  },
+  "organization": {
+    "title": "{name}",
+    "description": "Discover {name} on DoGood, learn about its mission, activities, and initiatives, and explore opportunities to make a positive impact."
+  },
+  "organizationProfile": {
+    "title": "{name} — Organization Profile",
+    "description": "Explore the profile of {name}, discover its work, goals, and community initiatives on DoGood."
+  },
+  "userProfile": {
+    "title": "{name} — Profile",
+    "description": "Discover {name}'s public profile on DoGood and explore their involvement in volunteering and social impact initiatives."
+  },
+  "tasks": {
+    "title": "Create a Task",
+    "description": "Create and manage a task to organize activities and coordinate meaningful initiatives with your community."
+  },
+  "taskDetail": {
+    "title": "{title}",
+    "description": "Discover the details of this initiative, its goals, and how you can get involved."
+  },
+  "login": {
+    "title": "Log In",
+    "description": "Log in to your DoGood account to connect with your community, manage your activities, and continue making a positive impact."
+  },
+  "register": {
+    "title": "Create an Account",
+    "description": "Join DoGood and become part of a community that brings people and organizations together to create positive social change."
+  },
+  "resetPassword": {
+    "title": "Reset Password",
+    "description": "Reset your DoGood account password to regain access to your account."
+  },
+  "verify": {
+    "title": "Verify Your Account",
+    "description": "Complete your account verification to access all the features of DoGood."
+  },
+  "account": {
+    "title": "My Account",
+    "description": "Manage your DoGood account, activities, goals, and personal settings."
+  },
+  "chat": {
+    "title": "Messages",
+    "description": "View your conversations and communicate with people in the DoGood community."
+  },
+  "goals": {
+    "title": "My Goals",
+    "description": "View and manage your personal goals, track your progress, and stay motivated to make a difference."
+  },
+  "map": {
+    "title": "Community Map",
+    "description": "Explore the map to discover organizations, initiatives, and opportunities within the DoGood community."
+  },
+  "settings": {
+    "title": "Account Settings",
+    "description": "Manage your personal information, account preferences, and security settings."
+  },
+  "admin": {
+    "title": "Administration",
+    "description": "Manage and oversee the DoGood platform administration."
+  },
+  "adminUsers": {
+    "title": "User Management",
+    "description": "Manage user accounts and oversee user-related activities on the DoGood platform."
+  },
+  "adminOrganizations": {
+    "title": "Organization Management",
+    "description": "Manage registered organizations and oversee their information and activities on DoGood."
+  },
+  "adminReports": {
+    "title": "Reports",
+    "description": "Review and manage reports submitted by users of the DoGood platform."
+  },
+  "adminReviews": {
+    "title": "Review Management",
+    "description": "Review and moderate user feedback and testimonials on the DoGood platform."
+  },
+  "adminSupport": {
+    "title": "Support Management",
+    "description": "Manage support requests and assist users of the DoGood platform."
+  }
+}
