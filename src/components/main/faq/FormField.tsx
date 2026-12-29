@@ -47,8 +47,7 @@ export const FormField = ({
         control={control}
         render={({ field, fieldState }) => {
           const error = fieldState.error?.message as
-            | ValidationErrorKey
-            | undefined;
+            ValidationErrorKey | undefined;
 
           const errorId = `${name}-error`;
 

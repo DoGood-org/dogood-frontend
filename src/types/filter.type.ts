@@ -11,10 +11,7 @@ export interface IPropsFilterPanel {
   selectedDistanceButtons: React.ReactElement[];
 }
 export type IExtendedCategoryFilter =
-  | MarkerCategoryEnum
-  | TaskCategoryEnum
-  | 'all'
-  | null;
+  MarkerCategoryEnum | TaskCategoryEnum | 'all' | null;
 export type IDistanceFilter = '1' | '3' | '5' | '10' | '30' | 'all' | null;
 
 export interface IDistanceItem {
