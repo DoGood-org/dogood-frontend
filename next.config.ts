@@ -36,10 +36,11 @@ const nextConfig: NextConfig = {
 };
 
 const withNextIntl = createNextIntlPlugin();
-export default withSentryConfig(withNextIntl(nextConfig), {
+// export default withSentryConfig(withNextIntl(nextConfig), {
+
+const sentryConfig = withSentryConfig(withNextIntl(nextConfig), {
   // For all available options, see:
   // https://www.npmjs.com/package/@sentry/webpack-plugin#options
-
   org: 'dogood-ink',
 
   project: 'javascript-nextjs',
@@ -73,3 +74,16 @@ export default withSentryConfig(withNextIntl(nextConfig), {
     // automaticVercelMonitors: true,
   },
 });
+
+const finalConfig: NextConfig = {
+  ...sentryConfig,
+  compiler: {
+    ...sentryConfig.compiler,
+    define: {
+      ...sentryConfig.compiler?.define,
+      __SENTRY_DEBUG__: 'false',
+    },
+  },
+};
+
+export default finalConfig;
