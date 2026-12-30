@@ -45,11 +45,6 @@ Sentry.init({
       }
     }
 
-    // Тимчасова діагностика
-    // if (event.message === 'API request failed') {
-    // console.log('[Sentry Edge Event Preview]', JSON.stringify(event, null, 2));
-    // }
-
     return event;
   },
 });
