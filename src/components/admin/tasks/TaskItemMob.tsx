@@ -3,9 +3,10 @@ import React from 'react';
 import { CategoryIcons } from './CategoryIcons';
 import { StatusIcon } from './StatusIcon';
 import { TaskAdminMenu } from './TaskAdminMenu';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { HighlightText } from '@/components/supportPage/HighlightText';
 import { IAdminTask } from '@/types/admin';
+import { useRouter } from '@/i18n/navigation';
 const TaskItemMob = ({
   task,
   searchQuery,
@@ -14,9 +15,14 @@ const TaskItemMob = ({
   searchQuery: string;
 }): React.JSX.Element => {
   const t = useTranslations('adminTasks');
+  const router = useRouter();
+  const locale = useLocale();
 
   return (
-    <div className="flex flex-col w-full bg-modal gap-2 rounded-md p-3 cursor-pointer">
+    <div
+      className="flex flex-col w-full bg-modal gap-2 rounded-md p-3 cursor-pointer"
+      onClick={() => router.push(`/${locale}/tasks/${task.id}`)}
+    >
       <span className="flex gap-2 items-baseline text-reg">
         <CategoryIcons categories={task.categories} sizeClassName="w-6 h-6" />
         <HighlightText text={task.title} highlight={searchQuery} />

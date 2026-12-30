@@ -16,10 +16,10 @@ export const getTaskStatusOptions = (
     ),
   },
   {
-    value: 'COMPLETED',
+    value: 'CREATED',
     label: (
       <span className="flex items-center gap-2">
-        <Approved /> {t('completed')}
+        <Approved /> {t('created')}
       </span>
     ),
   },

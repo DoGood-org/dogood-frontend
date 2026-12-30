@@ -5,8 +5,7 @@ import { RenderRow } from '../report/RenderRow';
 import { TargetTypeBadge } from './TargetTypeBadge';
 import { ReviewAdminMenu } from './ReviewAdminMenu';
 import { IAdminReviews } from '@/types/admin';
-import { ActionModal } from '@/components/ui/ActionModal';
-import { EditReviewFormMob } from './EditReviewFormMob';
+import { ReviewsModal } from './ReviewsModal';
 
 export const ReviewItemMob = ({
   review,
@@ -33,7 +32,7 @@ export const ReviewItemMob = ({
           className="bg-modal flex flex-col gap-3 mb-2 rounded-sm py-2.5 px-4.5 w-full cursor-pointer"
           onClick={handleRowClick}
         >
-          <RenderRow className="items-center justify-between">
+          <RenderRow className="items-center gap-2 justify-between">
             <TargetTypeBadge
               targetType={review.targetType}
               isTargetType={false}
@@ -41,9 +40,9 @@ export const ReviewItemMob = ({
             <RenderField
               label={t('id')}
               value={<span>{review.id}</span>}
-              className="flex-row items-center gap-2 !flex-none"
-              labelClassName="font-medium"
-              valueClassName="min-w-0"
+              className="flex-row items-center gap-2 !flex-none w-full"
+              labelClassName="font-medium  "
+              valueClassName="min-w-0 truncate flex w-[200px]"
             />
             <span className="w-10 h-10 shrink-0" aria-hidden="true" />
           </RenderRow>
@@ -76,13 +75,11 @@ export const ReviewItemMob = ({
         </div>
       </div>
       {isModalOpen && (
-        <ActionModal isOpen={isModalOpen} setIsOpen={setIsModalOpen}>
-          <EditReviewFormMob
-            review={review}
-            setIsOpen={setIsModalOpen}
-            isOpen={isModalOpen}
-          />
-        </ActionModal>
+        <ReviewsModal
+          isOpen={isModalOpen}
+          setIsOpen={setIsModalOpen}
+          review={review}
+        />
       )}
     </>
   );

@@ -1,3 +1,4 @@
+import { IReviewAuthor } from './admin';
 import { IUser } from './userReviewsType';
 
 export interface IReportItem {
@@ -33,11 +34,7 @@ export interface RenderRowProps {
 }
 
 export interface RenderUserProps {
-  user: {
-    id: string;
-    avatar?: string;
-    name: string;
-  };
+  user: IReviewAuthor;
   className?: string;
   imgClassName?: string;
   isRenderNameOnly?: boolean;

@@ -22,11 +22,11 @@ export const TaskAdminMenu = ({ task }: { task: IAdminTask }): JSX.Element => {
 
   const actions: ActionConfig[] = [
     {
-      id: 'completed',
+      id: 'created',
       icon: Approved,
-      label: t('completed'),
+      label: t('created'),
       action: (): void => {
-        void updateStatus({ taskId: task.id, status: TaskStatus.COMPLETED });
+        void updateStatus({ taskId: task.id, status: TaskStatus.CREATED });
       },
     },
     {

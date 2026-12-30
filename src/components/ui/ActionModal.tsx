@@ -18,7 +18,7 @@ export const ActionModal: React.FC<TaskActionModalProps> = ({
     <ModalWrapper
       isOpen={isOpen}
       onClose={() => setIsOpen(false)}
-      wrapperClassName="w-full md:max-w-[648px] lg:max-w-[679px] lg:translate-x-16 bg-card"
+      wrapperClassName="w-full max-w-[353px]  md:max-w-[648px] lg:max-w-[679px] lg:translate-x-16 bg-card"
       ignoreSelectors={[
         '[data-radix-popper-content-wrapper]',
         '[data-ignore-click-outside="true"]',

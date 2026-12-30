@@ -26,7 +26,6 @@ export const EditReviewFormDesk: React.FC<EditModalControls> = ({
   const [selectedStatus, setSelectedStatus] = useState<string>(review.status);
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const router = useRouter();
-
   const handleStatusChange = (value: string): void => {
     setSelectedStatus(value);
   };
@@ -52,7 +51,6 @@ export const EditReviewFormDesk: React.FC<EditModalControls> = ({
     setIsOpen(false);
     router.refresh();
   };
-
   return (
     <div className="flex flex-col gap-3 rounded-sm p-4 md:p-10 pb-20 w-full">
       <RenderRow className="justify-between items-center">
@@ -105,6 +103,15 @@ export const EditReviewFormDesk: React.FC<EditModalControls> = ({
         />
       </RenderRow>
       <RenderRow className="justify-between items-center">
+        <RenderField
+          label={t('relatedTo')}
+          value={
+            <RenderUser
+              user={review.targetName}
+              imgClassName="w-[20px] h-[20px]"
+            />
+          }
+        />
         <RenderField
           label={t('author')}
           value={

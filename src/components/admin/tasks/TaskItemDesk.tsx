@@ -3,9 +3,10 @@ import { CategoryIcons } from './CategoryIcons';
 import { StatusIcon } from './StatusIcon';
 import Image from 'next/image';
 import { TaskAdminMenu } from './TaskAdminMenu';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { HighlightText } from '@/components/supportPage/HighlightText';
 import { IAdminTask } from '@/types/admin';
+import { useRouter } from '@/i18n/navigation';
 
 export const TaskItemDesk = ({
   task,
@@ -15,8 +16,14 @@ export const TaskItemDesk = ({
   searchQuery: string;
 }): React.JSX.Element => {
   const t = useTranslations('adminTasks');
+  const router = useRouter();
+  const locale = useLocale();
   return (
-    <div className="flex w-full bg-modal gap-4 rounded-md p-6 hover:shadow-admin hover:border-[#00BC7D1A] focus:shadow-admin focus:border-[#00BC7D1A] cursor-pointer">
+    <div
+      className="flex w-full bg-modal gap-4 rounded-md p-6 hover:shadow-admin 
+    hover:border-[#00BC7D1A] focus:shadow-admin focus:border-[#00BC7D1A] cursor-pointer"
+      onClick={() => router.push(`/${locale}/tasks/${task.id}`)}
+    >
       <Image
         src={task.image ? task.image : '/account/avatar.png'}
         alt={task.title}

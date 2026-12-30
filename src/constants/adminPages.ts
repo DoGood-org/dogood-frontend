@@ -21,7 +21,7 @@ export const adminPages = [
     path: '/admin/reports',
   },
   {
-    label: 'User list',
+    label: 'Users & Tasks list',
     translationKey: 'userList',
     Icon: UserList,
     path: '/admin/users',

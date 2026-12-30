@@ -2,7 +2,7 @@
 
 import {
   Animal,
-  Clock,
+  ClockTask,
   DateIcon,
   Food,
   Location,
@@ -10,24 +10,20 @@ import {
   Nature,
 } from '@/components/icons';
 import { Button } from '@/components/ui/Button';
+import { useRouter } from '@/i18n/navigation';
 import { formatDate, formatTime } from '@/lib/formateDate';
-import { formatLocation } from '@/lib/formatLocation';
 import { TaskItemProps } from '@/types';
+import { authStore } from '@/zustand/stores/authStore';
 import { useLocale, useTranslations } from 'next-intl';
 import React from 'react';
 
 export const OrgTaskItem = ({ task }: TaskItemProps): React.JSX.Element => {
   const locale = useLocale();
   const t = useTranslations('organization');
-  const {
-    title,
-    description,
-    category,
-    startDate,
-    endDate,
-    startTime,
-    locationName,
-  } = task;
+  const router = useRouter();
+  const { user } = authStore();
+  const { title, description, category, startDate, endDate, locationName } =
+    task;
 
   const categoryList = {
     medicine: <Medicine className="size-6" />,
@@ -35,22 +31,23 @@ export const OrgTaskItem = ({ task }: TaskItemProps): React.JSX.Element => {
     animal: <Animal className="size-6" />,
     food: <Food className="size-6" />,
   };
-  const taskInfo = [
+  const taskInfo: { icon: React.JSX.Element; label: string }[] = [
     {
       icon: <DateIcon />,
-      label: `${formatDate(startDate!, locale).slice(0, -4)} - ${formatDate(endDate!, locale)}`,
+      label: `${formatDate(startDate!, locale).slice(0, -6)} - ${formatDate(endDate!, locale)}`,
     },
     {
-      icon: <Clock />,
-      label: formatTime(startTime!, locale),
+      icon: <ClockTask />,
+      label: formatTime(startDate!, locale),
     },
     {
       icon: <Location />,
-      label: formatLocation(locationName),
+      label: typeof locationName === 'string' ? locationName : '',
     },
   ];
   const reduceDescription =
     description.length > 50 ? description.slice(0, 50) + '...' : description;
+  console.log(user);
   return (
     <>
       <div className="bg-card p-6 rounded-lg flex flex-col justify-between">
@@ -77,15 +74,19 @@ export const OrgTaskItem = ({ task }: TaskItemProps): React.JSX.Element => {
           <Button
             variant="primary"
             className="w-[144px] md:w-[125px] lg:w-[174px]"
+            onClick={() => router.push('/donate')}
           >
             {t('tasks.donate')}
           </Button>
-          <Button
-            variant="secondary"
-            className="w-[144px] md:w-[125px] lg:w-[174px]"
-          >
-            {t('tasks.edit')}
-          </Button>
+          {user?.siteRole === 'ADMIN' && (
+            <Button
+              variant="secondary"
+              className="w-[144px] md:w-[125px] lg:w-[174px]"
+              onClick={() => router.push(`/tasks/${task.id}`)}
+            >
+              {t('tasks.edit')}
+            </Button>
+          )}
         </div>
       </div>
     </>

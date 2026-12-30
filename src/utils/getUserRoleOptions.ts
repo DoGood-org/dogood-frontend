@@ -5,4 +5,6 @@ export const getUserRoleOptions = (
 ): FilterOption[] => [
   { value: 'USER', label: t('roleUser') },
   { value: 'ADMIN', label: t('roleAdmin') },
+  { value: 'MODERATOR', label: t('roleModerator') },
+  { value: 'SUPPORT', label: t('roleSupport') },
 ];

@@ -11,6 +11,7 @@ import {
   Notebook,
   UserList,
   LockIcon,
+  ChangeRole,
 } from '@/components/icons';
 import { MenuAction } from '@/components/ui/MenuAction';
 import { useMediaQuery } from '@/hooks';
@@ -46,12 +47,22 @@ export const UserAdminMenu = ({ user }: { user: IAdminUser }): JSX.Element => {
     },
   };
 
+  const changeRoleAction: ActionConfig = {
+    id: 'change',
+    icon: ChangeRole,
+    label: t('changeRole'),
+    action: (): void => {
+      setIsDeleteModalOpen(true);
+      //add logic for changing role here
+    },
+  };
+
   const items = [
     // 1. Expandable "View account" item
     {
       id: 'view-account',
       content: (close: () => void): JSX.Element => (
-        <div className="flex flex-col w-full">
+        <div className="flex flex-col w-full py-3">
           <MenuAction
             icon={View}
             label={
@@ -98,7 +109,22 @@ export const UserAdminMenu = ({ user }: { user: IAdminUser }): JSX.Element => {
         </div>
       ),
     },
-    // 2. Block Action
+    // 2. Change Role Action
+    {
+      id: changeRoleAction.id,
+      content: (close: () => void): JSX.Element => (
+        <MenuAction
+          icon={changeRoleAction.icon}
+          label={changeRoleAction.label}
+          href={changeRoleAction.href}
+          onClick={() => {
+            close();
+            changeRoleAction.action?.();
+          }}
+        />
+      ),
+    },
+    // 3. Block Action
     {
       id: blockAction.id,
       content: (close: () => void): JSX.Element => (
@@ -113,14 +139,14 @@ export const UserAdminMenu = ({ user }: { user: IAdminUser }): JSX.Element => {
         />
       ),
     },
-    // 3. Divider (Under Block)
+    // 4. Divider (Under Block)
     {
       id: 'divider',
       content: (): JSX.Element => (
         <div className="flex w-40 h-px bg-[#CFCFCF] mx-auto" />
       ),
     },
-    // 4. Delete Action
+    // 5. Delete Action
     {
       id: deleteAction.id,
       content: (close: () => void): JSX.Element => (
@@ -147,9 +173,10 @@ export const UserAdminMenu = ({ user }: { user: IAdminUser }): JSX.Element => {
           translate-y-2
           md:translate-y-3
           md:-translate-x-[14px]
-          px-[30px] py-7
+          p-[18px]
           min-w-[200px]
         "
+        menuListClassName="gap-1"
       />
 
       <ActionModal isOpen={isDeleteModalOpen} setIsOpen={setIsDeleteModalOpen}>

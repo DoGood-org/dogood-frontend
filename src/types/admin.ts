@@ -69,7 +69,7 @@ export interface IReviewAuthor {
   id: string;
   name: string;
   avatar: string | null;
-  email: string | null;
+  email?: string | null;
 }
 export interface IReviewTargetName {
   id: string;
@@ -92,6 +92,11 @@ export interface IAdminReviews {
   author: IReviewAuthor;
 }
 
+export interface ModalReviewsControls {
+  isOpen: boolean;
+  setIsOpen: (arg0: boolean) => void;
+  review: IAdminReviews;
+}
 export interface ReviewsPageProps {
   searchParams: {
     page?: string;
@@ -343,6 +348,10 @@ export interface CustomDurationInputsProps {
     weeks: string;
     months: string;
   };
+}
+export interface IDeleteTaskResponse {
+  status: string;
+  code: string;
 }
 /** -------------------admin reports ------------------- */
 export type ReportStatus = 'PENDING' | 'REVIEWED' | 'RESOLVED';

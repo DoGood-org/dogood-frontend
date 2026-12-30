@@ -26,7 +26,6 @@ export const EditReviewFormMob: React.FC<EditModalControls> = ({
   const [isSaving, setIsSaving] = useState<boolean>(false);
 
   const router = useRouter();
-
   const handleStatusChange = (value: string): void => {
     setSelectedStatus(value);
   };
@@ -54,7 +53,7 @@ export const EditReviewFormMob: React.FC<EditModalControls> = ({
   };
 
   return (
-    <div className="flex flex-col gap-3 rounded-sm p-4 md:p-10 w-full ">
+    <div className="flex w-full flex-col gap-3 rounded-sm p-4 md:p-10  ">
       <RenderRow className="justify-between items-center">
         <TargetTypeBadge
           targetType={review.targetType}
@@ -65,7 +64,7 @@ export const EditReviewFormMob: React.FC<EditModalControls> = ({
           value={<span>{review.id}</span>}
           className="flex-none flex-row items-center gap-2"
           labelClassName="font-medium"
-          valueClassName="min-w-0"
+          valueClassName="min-w-0 truncate flex w-[250px]"
         />
         <CloseIcon
           className="w-6 h-6 cursor-pointer flex-shrink-0"
