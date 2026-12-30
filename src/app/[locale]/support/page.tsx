@@ -1,20 +1,18 @@
 import { SupportPage } from '@/components/supportPage/SupportPage';
-import { Tlocale } from '@/types';
+import { getPageMetadata, LocaleProps } from '@/data/metadata';
 import { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
 import React from 'react';
 
-interface Props {
-  params: Promise<{ locale: Tlocale }>;
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: LocaleProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'supportPage' });
-  return {
-    title: t('supportData.title'),
-    description: t('supportData.description'),
-  };
+
+  return getPageMetadata({
+    locale,
+    namespace: 'supportPage.supportData',
+    path: '/support',
+  });
 }
 
 const SupportMainPage: React.FC = () => {

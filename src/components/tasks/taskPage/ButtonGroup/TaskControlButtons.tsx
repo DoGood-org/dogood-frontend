@@ -144,6 +144,7 @@ export const TaskControlButtons: React.FC<TaskControlButtonsProps> = ({
       <DonationModal
         isOpen={donateModal.isOpen}
         onClose={donateModal.closeMenu}
+        scrollable
       />
     </div>
   );

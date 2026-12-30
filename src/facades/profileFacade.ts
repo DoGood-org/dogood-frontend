@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { cache } from 'react';
 
 export const fetchUserById = cache(
-  async (userId: string): Promise<UserDetailedProps | null> => {
+  async (userId: string): Promise<UserDetailedProps> => {
     const result = await getUserById(userId);
 
     if (!result.ok) notFound();

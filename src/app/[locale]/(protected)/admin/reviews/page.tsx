@@ -1,22 +1,19 @@
 import { ReviewsPage } from '@/components/admin/reviews/ReviewsPage';
+import { getPrivateMetadata, LocaleProps } from '@/data/metadata';
+import { Metadata } from 'next';
 import { JSX } from 'react';
 
-interface PageProps {
-  searchParams: Promise<{
-    page?: string;
-    limit?: string;
-    search?: string;
-    status?: string;
-    rating?: string;
-    registeredFrom?: string;
-    registeredTo?: string;
-    sort?: string;
-    sortDirection?: string;
-  }>;
+export async function generateMetadata({
+  params,
+}: LocaleProps): Promise<Metadata> {
+  const { locale } = await params;
+
+  return getPrivateMetadata({
+    locale,
+    namespace: 'metadata.adminReviews',
+  });
 }
-export default async function AdminReviewsPage({
-  searchParams,
-}: PageProps): Promise<JSX.Element> {
-  const sp = await searchParams;
-  return <ReviewsPage searchParams={sp} />;
+
+export default async function AdminReviewsPage(): Promise<JSX.Element> {
+  return <ReviewsPage />;
 }

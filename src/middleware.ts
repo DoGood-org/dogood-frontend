@@ -29,6 +29,7 @@ const PUBLIC_PAGES = new Set([
   '/privacy',
   '/reviews',
   '/support',
+  '/not-found',
 ]);
 
 function isTokenExpired(token: string): boolean {

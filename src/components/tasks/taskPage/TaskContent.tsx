@@ -1,8 +1,8 @@
 'use client';
 
 import { IconButtonGroup } from '@/components/tasks/taskPage/ButtonGroup/IconButtonGroup';
-import { LastNews } from '@/components/tasks/taskPage/LastNews/LastNews';
-import { INewsItem } from '@/types';
+// import { LastNews } from '@/components/tasks/taskPage/LastNews/LastNews';
+// import { INewsItem } from '@/types';
 import { useTranslations } from 'next-intl';
 import { Container } from '@/components/ui/Container';
 import { TaskControlButtons } from './ButtonGroup/TaskControlButtons';
@@ -30,7 +30,7 @@ const MAX_OTHER_TASKS = 36;
 
 interface TaskContentProps {
   slug: string;
-  newsItems: INewsItem[];
+  // newsItems: INewsItem[];
 }
 
 const safeTransform = (raw?: ITaskApi): ITaskDetails | null => {
@@ -52,7 +52,7 @@ const parseOtherTasks = (raw: ITaskApi[], slug: string): ITaskDetails[] =>
 
 export const TaskContent: React.FC<TaskContentProps> = ({
   slug,
-  newsItems,
+  // newsItems,
 }) => {
   const t = useTranslations('tasks');
 
@@ -218,7 +218,7 @@ export const TaskContent: React.FC<TaskContentProps> = ({
       </div>
 
       {listError ? null : <OtherTasksSection tasks={otherTasks} />}
-      <LastNews newsItems={newsItems} />
+      {/* <LastNews newsItems={newsItems} /> */}
     </Container>
   );
 };

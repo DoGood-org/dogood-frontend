@@ -3,6 +3,14 @@ import { getServerCurrentUser } from '@/lib/server/getCurrentUser';
 import type { HostUser } from '@/types/tasks.type';
 import CreateTaskPage from '@/components/tasks/createTaskPage/CreateTaskPage';
 import { isAdminOrModerator } from '@/lib/getUserRole';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 const TaskPage = async (): Promise<React.JSX.Element> => {
   const user = await getServerCurrentUser();

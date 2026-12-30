@@ -1,7 +1,15 @@
 // app/[locale]/(protected)/layout.tsx
 import { ProtectedLayoutContent } from '@/components/account/ProtectedLayoutContent/ProtectedLayoutContent';
 import { getServerCurrentUser } from '@/lib/server/getCurrentUser';
+import { Metadata } from 'next';
 import { redirect } from 'next/navigation';
+
+export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default async function ProtectedLayout({
   children,

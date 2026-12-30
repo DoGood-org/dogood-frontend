@@ -61,7 +61,7 @@ export const ModalWrapper: React.FC<ModalWrapperProps> = ({
           <motion.div
             className={cn(
               backdropMarker,
-              'fixed inset-0 z-50 flex items-center justify-center p-4',
+              'fixed inset-0 z-[9990] overflow-y-auto flex my-auto justify-center p-4',
               backdropClassName
             )}
             variants={backdropVariants}
@@ -75,7 +75,7 @@ export const ModalWrapper: React.FC<ModalWrapperProps> = ({
               ref={modalRef}
               tabIndex={-1}
               className={cn(
-                'relative w-full rounded-xl bg-[#fffcfc] dark:bg-[#303030] shadow-2xl outline-none',
+                'relative w-full h-fit my-auto rounded-xl bg-[#fffcfc] dark:bg-[#303030] shadow-2xl outline-none',
                 wrapperClassName
               )}
               variants={modalVariants}
