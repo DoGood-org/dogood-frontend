@@ -2,8 +2,7 @@ import { ReactElement } from 'react';
 import { TaskCategoryEnum } from './createTask.type';
 
 export type TaskOwnerValue =
-  | { type: 'USER' }
-  | { type: 'ORGANIZATION'; organizationId: string };
+  { type: 'USER' } | { type: 'ORGANIZATION'; organizationId: string };
 
 export interface HostUser {
   id: string;

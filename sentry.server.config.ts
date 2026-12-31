@@ -12,5 +12,39 @@ Sentry.init({
 
   // Enable sending user PII (Personally Identifiable Information)
   // https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/options/#sendDefaultPii
-  sendDefaultPii: true,
+  // sendDefaultPii: true,
+
+  // Do not collect personal or sensitive request data automatically.
+  sendDefaultPii: false,
+
+  dataCollection: {
+    userInfo: false,
+    cookies: false,
+    httpHeaders: false,
+    urlQueryParams: false,
+    httpBodies: [],
+  },
+
+  beforeSend(event) {
+    if (event.request) {
+      delete event.request.cookies;
+
+      if (event.request.headers) {
+        for (const key of Object.keys(event.request.headers)) {
+          if (
+            [
+              'cookie',
+              'set-cookie',
+              'authorization',
+              'proxy-authorization',
+            ].includes(key.toLowerCase())
+          ) {
+            delete event.request.headers[key];
+          }
+        }
+      }
+    }
+
+    return event;
+  },
 });
