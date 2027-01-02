@@ -1,29 +1,34 @@
-'use client';
-
 import { JSX } from 'react';
-
 import { Section } from '@/components/ui/Section';
-import mocks from './mock.json';
+import {
+  getServerAllUserReports,
+  getServerUserReports,
+} from '@/lib/server/getReports';
+import { ReportListSwitch } from './ReportListSwitch';
+import { UserReportsPageProps } from '@/types/admin/reports';
 
-import { useMediaQuery } from '@/hooks';
-import { IReportItem } from '@/types/reportType';
-import { ReportListDesk } from './ReportListDesk';
-import { ReportListMob } from './ReportListMob';
+export const ReportPage = async ({
+  searchParams,
+  userId,
+}: UserReportsPageProps & { userId?: string }): Promise<JSX.Element> => {
+  const PAGE_SIZE = 6;
+  const page = Math.max(1, Number(searchParams.page) || 1);
 
-export const ReportPage = (): JSX.Element => {
-  const reports: IReportItem[] = mocks.data;
-  const isMobile = useMediaQuery('(max-width: 767px)');
+  const query = { page, limit: PAGE_SIZE };
+
+  const res = userId
+    ? await getServerUserReports(userId, query) // 👈
+    : await getServerAllUserReports(query);
+
+  const reports = res?.data.reports ?? [];
+  const pagination = res?.pagination ?? null;
 
   return (
     <Section
       withContainer={false}
-      className="w-full p-4 min-h-[627px] md:min-h-[756px] mb-[63px] md:mb-8 lg:mb-0 rounded-lg bg-admin-background lg:p-6 pb-[42px] dark:shadow-none lg:shadow-admin"
+      className="w-full p-4 min-h-156.75 md:min-h-189 mb-15.75 md:mb-8 lg:mb-0 rounded-lg bg-admin-background lg:p-6 pb-[42px] dark:shadow-none lg:shadow-admin"
     >
-      {isMobile ? (
-        <ReportListMob reports={reports} />
-      ) : (
-        <ReportListDesk reports={reports} />
-      )}
+      <ReportListSwitch reports={reports} page={page} pagination={pagination} />
     </Section>
   );
 };

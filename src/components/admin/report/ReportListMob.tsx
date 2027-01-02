@@ -1,55 +1,52 @@
 'use client';
 
-import { IReportItem } from '@/types/reportType';
-import React, { JSX, useState } from 'react';
+import React, { JSX, useCallback } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { ReportItemMob } from './ReportItemMob';
-import { useTranslations } from 'next-intl';
-import { SearchInput } from './SearchInput';
+import { Pagination } from '@/components/ui/Pagination';
 import { OrgNoFound } from '../organizations/OrgNoFound';
+import { ReportListProps } from '@/types/admin/reports';
 
 export const ReportListMob = ({
   reports,
-}: {
-  reports: IReportItem[];
-}): JSX.Element => {
-  const t = useTranslations('adminReport');
-  const [filteredReports, setFilteredReports] =
-    useState<IReportItem[]>(reports);
+  page,
+  pagination,
+}: ReportListProps): JSX.Element => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
-  const handleSearch = (query: string): void => {
-    if (!query || !query.trim()) {
-      setFilteredReports(reports);
-      return;
-    }
+  const goToPage = useCallback(
+    (nextPage: number) => {
+      const params = new URLSearchParams(searchParams.toString());
+      params.set('page', String(nextPage));
+      router.push(`?${params.toString()}`, { scroll: false });
+    },
+    [router, searchParams]
+  );
 
-    const searchQuery = query.toLowerCase().trim();
-    const filtered = reports.filter((report) => {
-      return report.id.toLowerCase().includes(searchQuery);
-    });
-
-    setFilteredReports(filtered);
-  };
+  const showPagination = pagination !== null && pagination.totalPages > 1;
 
   return (
-    <div>
-      <div className="mb-2 w-full">
-        <SearchInput
-          onSearch={handleSearch}
-          placeholder={t('searchPlaceholder')}
-        />
-      </div>
-
-      {filteredReports.length === 0 ? (
+    <>
+      {reports.length === 0 ? (
         <OrgNoFound />
       ) : (
         <ul>
-          {filteredReports.map((report, index) => (
-            <li key={index}>
+          {reports.map((report) => (
+            <li key={report.id}>
               <ReportItemMob report={report} />
             </li>
           ))}
         </ul>
       )}
-    </div>
+
+      {showPagination && pagination && (
+        <Pagination
+          currentPage={page - 1}
+          totalPages={pagination.totalPages}
+          onPageChange={(newPage) => goToPage(newPage + 1)}
+        />
+      )}
+    </>
   );
 };

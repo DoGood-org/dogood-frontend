@@ -30,9 +30,13 @@ export const settingsSchema = yup.object().shape({
     .max(minBirthDate, `You must be at least ${MIN_AGE} years old`),
   phoneNumber: yup
     .string()
-    .matches(/^\+?[0-9\s\-\(\)]{7,}$/, 'Invalid phone number')
+    .nullable()
     .optional()
-    .nullable(),
+    .transform((value) => (value === '' ? null : value))
+    .matches(/^\+?[0-9\s\-\(\)]{7,}$/, {
+      message: 'Invalid phone number',
+      excludeEmptyString: true,
+    }),
   paymentOptionIds: yup
     .array()
     .of(yup.number().integer().positive('Invalid payment option'))

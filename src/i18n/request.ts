@@ -35,6 +35,8 @@ export async function loadMessages(locale: string): Promise<Messages> {
     'adminReport',
     'adminReviews',
     'metadata',
+    'adminTasks',
+    'adminUsers',
   ];
 
   const messages = Object.fromEntries(

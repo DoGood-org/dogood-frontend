@@ -1,9 +1,11 @@
 {
   "dashboard": "Dashboard",
   "reportList": "Meldungen",
-  "userList": "Benutzerliste",
+  "userList": "Nutzer & Aufgaben",
   "organizations": "Organisationsliste",
   "support": "Support",
   "reviews": "Bewertungen",
-  "logout": "Abmelden"
+  "logout": "Abmelden",
+  "users": "Benutzer",
+  "tasks": "Aufgaben"
 }

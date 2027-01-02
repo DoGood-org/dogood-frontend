@@ -10,6 +10,23 @@
   "pending": "Pending",
   "reviewed": "Reviewed",
   "resolved": "Resolved",
-  "reject": "Reject",
-  "approve": "Approve"
+  "rejected": "Reject",
+  "approved": "Approve",
+  "reasons": {
+    "INAPPROPRIATE_NICKNAME": "Inappropriate nickname",
+    "ADULT_CONTENT_PHOTO": "Adult content in photo",
+    "PROFANE_DESCRIPTION": "Profane description",
+    "FAKE_IDENTITY": "Fake identity",
+    "UNDERAGE_OR_COMPROMISED_ACCOUNT": "Underage or compromised account",
+    "FRAUD_SCAM_OR_PHISHING": "Fraud, scam or phishing",
+    "SPAM": "Spam",
+    "HARASSMENT_OR_THREATS": "Harassment or threats",
+    "HATE_SPEECH_OR_DISCRIMINATION": "Hate speech or discrimination",
+    "INAPPROPRIATE_CONTENT": "Inappropriate content",
+    "ILLEGAL_ACTIVITY": "Illegal activity",
+    "PRIVACY_OR_IP_VIOLATION": "Privacy or IP violation",
+    "OTHER": "Other"
+  },
+  "statusUpdateFailed": "Failed to update status",
+  "statusUpdateSuccess": "Status updated successfully"
 }

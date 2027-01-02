@@ -90,6 +90,21 @@ export const apiRoutes = {
 
   admin: {
     getAllOrg: '/admin/organizations',
+    getAllUsers: '/admin/users',
+    getAllReviews: '/reviews/admin/all',
+    getAllReports: '/admin/reports',
+    changeReportStatus: (reportId: string) =>
+      `/admin/reports/${reportId}/status`,
+    changeReviewStatus: (reviewId: string) =>
+      `/reviews/admin/${reviewId}/status`,
+    changeUserRole: (userId: string) => `/admin/users/${userId}`,
+    getAllTasks: '/admin/tasks',
+    deleteUser: (id: string | number) => `/admin/users/${id}`,
+    getUserTasks: (id: string) => `/admin/users/${id}/tasks`,
+    getUserReviews: (id: string) => `/admin/users/${id}/reviews`,
+    getUserReports: (id: string) => `/admin/users/${id}/reports`,
+    banUser: (id: string) => `/admin/users/${id}/ban`,
+    unbanUser: (id: string) => `/admin/users/${id}/ban`,
   },
 
   notifications: {

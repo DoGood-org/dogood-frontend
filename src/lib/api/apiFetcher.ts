@@ -110,6 +110,8 @@ export const fetchFromApi = async <T>(
     headers = {},
     auth = false,
   } = options;
+  console.log('OUTGOING HEADERS:', headers);
+  console.log('AUTH:', auth);
 
   try {
     const instance = getApiInstance(auth);
@@ -175,7 +177,6 @@ export const fetchFromApi = async <T>(
         errorType: 'unknown',
       });
     }
-
     return {
       ok: false,
       errorMessage,

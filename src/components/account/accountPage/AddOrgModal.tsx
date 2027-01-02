@@ -29,7 +29,6 @@ export const AddOrgModal: React.FC<AddModalControls> = ({
         lg:max-w-[1200px] 
         bg-card 
         overflow-y-auto 
-        max-h-[80vh]
       "
       backdropClassName="bg-black/50 backdrop-blur-sm modal-backdrop"
       ignoreSelectors={[

@@ -27,11 +27,7 @@ export const GrantsHero = (): JSX.Element => {
           />
         </p>
         <div className="flex flex-col gap-3 md:flex-row md:gap-4 lg:gap-8 justify-center">
-          <Button
-            asChild
-            variant="primary"
-            className="w-full md:w-39.75 lg:w-48.25"
-          >
+          <Button asChild variant="primary" className="w-full md:w-50">
             <a
               href={grantsFormUrl.applyGrant}
               target="_blank"
@@ -40,11 +36,7 @@ export const GrantsHero = (): JSX.Element => {
               {t('applyBtn')}
             </a>
           </Button>
-          <Button
-            asChild
-            variant="secondary"
-            className="w-full md:w-39.75 lg:w-48.25"
-          >
+          <Button asChild variant="secondary" className="w-full md:w-50">
             <a
               href={grantsFormUrl.becomeGrantor}
               target="_blank"

@@ -6,39 +6,54 @@ import { RenderField } from '../report/RenderField';
 import CloseIcon from '@/components/icons/CloseIcon';
 import { RenderRow } from '../report/RenderRow';
 import { TargetTypeBadge } from './TargetTypeBadge';
-import { FilterSelect } from './FilterSelect';
+import { FilterSelect } from '../../ui/FilterSelect';
 import { RenderUser } from '../report/RenderUser';
 import { Rating } from '@/components/ui/Rating';
 import { ButtonControls } from '../report/ButtonControls';
-import { getStatusOptions } from '@/utils/getStatusOptions';
+import { changeReviewStatusService } from '@/services/reviewsService';
+import { useRouter } from '@/i18n/navigation';
+import { toast } from 'react-toastify';
+import { getReviewsStatusOptions } from '@/utils/getReviewsStatusOption';
 
 export const EditReviewFormMob: React.FC<EditModalControls> = ({
   review,
   setIsOpen,
 }): JSX.Element => {
   const t = useTranslations('adminReviews');
-  const statusOptions = getStatusOptions(t);
+  const statusOptions = getReviewsStatusOptions(t);
 
   const [selectedStatus, setSelectedStatus] = useState<string>(review.status);
+  const [isSaving, setIsSaving] = useState<boolean>(false);
 
+  const router = useRouter();
   const handleStatusChange = (value: string): void => {
     setSelectedStatus(value);
   };
 
   const handleReject = (): void => {
-    //TODO: Add Reject Logic
-    console.log('Rejected report:', review.id);
     setIsOpen(false);
   };
 
-  const handleApprove = (): void => {
-    // TODO: Add Approve Logic
-    console.log('Approved report:', review.id);
+  const handleApprove = async (): Promise<void> => {
+    if (isSaving) return;
+    setIsSaving(true);
+
+    const result = await changeReviewStatusService(review.id, selectedStatus);
+
+    setIsSaving(false);
+
+    if (!result.ok) {
+      toast.error(t('errorEditReview'));
+      return;
+    }
+
+    toast.success(t('successEditReview'));
     setIsOpen(false);
+    router.refresh();
   };
 
   return (
-    <div className="flex flex-col gap-3 rounded-sm p-4 md:p-10 w-full ">
+    <div className="flex w-full flex-col gap-3 rounded-sm p-4 md:p-10  ">
       <RenderRow className="justify-between items-center">
         <TargetTypeBadge
           targetType={review.targetType}
@@ -49,7 +64,7 @@ export const EditReviewFormMob: React.FC<EditModalControls> = ({
           value={<span>{review.id}</span>}
           className="flex-none flex-row items-center gap-2"
           labelClassName="font-medium"
-          valueClassName="min-w-0"
+          valueClassName="min-w-0 truncate flex w-[250px]"
         />
         <CloseIcon
           className="w-6 h-6 cursor-pointer flex-shrink-0"
@@ -62,7 +77,7 @@ export const EditReviewFormMob: React.FC<EditModalControls> = ({
           value={selectedStatus}
           options={statusOptions}
           onValueChange={handleStatusChange}
-          triggerClassName="w-full"
+          triggerClassName="w-full border-foreground"
           contentClassName="w-full"
         />
       </RenderRow>
@@ -138,6 +153,7 @@ export const EditReviewFormMob: React.FC<EditModalControls> = ({
         onApprove={handleApprove}
         buttonClassName="md:w-[260px] lg:w-[290px]"
         rejectLabel={t('reject')}
+        disabled={isSaving}
         approveLabel={t('approve')}
       />
     </div>

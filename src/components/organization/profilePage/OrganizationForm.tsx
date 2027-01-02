@@ -239,19 +239,19 @@ export const OrganizationForm = ({
   const showDeleteSection = mode === 'update' && userRole === 'ADMIN';
 
   return (
-    <div className="m-5 custom-scrollbar-reviews max-h-[75vh] overflow-auto">
+    <div className="md:custom-scrollbar-reviews max-h-[95vh] overflow-auto">
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="flex flex-col space-y-12 rounded-xl bg-card w-full p-8"
       >
-        <h1 className="text-h2-d text-foreground mb-10">
+        <h2 className="text-h2 md:text-h2-d	 text-foreground mb-10">
           {mode === 'update' ? t('basic.titleSect') : t('basic.createSect')}
-        </h1>
+        </h2>
 
         <div className="flex flex-col lg:flex-row lg:justify-start lg:gap-25 justify-between bg-text-help p-8 rounded-xl">
           <div className="order-2 md:w-[477px]">
             <div className="space-y-4">
-              <h3 className="text-h3 text-white hidden lg:block">
+              <h3 className="text-lg text-white hidden lg:block">
                 {t('basic.title')}
               </h3>
 

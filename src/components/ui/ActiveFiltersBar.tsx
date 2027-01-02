@@ -3,8 +3,7 @@
 import React from 'react';
 import { useTranslations } from 'next-intl';
 import Star from '@/components/icons/Star';
-import { ActiveFiltersBarProps } from '@/types/reviewType';
-
+import { ActiveFiltersBarProps } from '@/types/admin/filters';
 export const ActiveFiltersBar: React.FC<ActiveFiltersBarProps> = ({
   activeFilters,
   onReset,
@@ -51,7 +50,7 @@ export const ActiveFiltersBar: React.FC<ActiveFiltersBarProps> = ({
           key={`${value}-${idx}`}
           type="button"
           onClick={() => onRemoveFilter?.(value)}
-          className="px-1 py-1.5 rounded-sm text-foreground font-medium flex items-center gap-1 cursor-pointer hover:opacity-70 transition-opacity"
+          className="px-1 py-1.5 rounded-sm text-foreground font-medium flex items-center gap-1 cursor-pointer hover:opacity-70 transition-opacity capitalize"
         >
           | {renderFilter(value)}
         </button>

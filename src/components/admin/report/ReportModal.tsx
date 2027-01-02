@@ -2,9 +2,9 @@
 import { ModalWrapper } from '@/components/ui/ModalWrapper';
 import { useEffect } from 'react';
 import { ReportDetailsMob } from './ReportDetailsMob';
-import { ModalReportControls } from '@/types/reportType';
 import { useMediaQuery } from '@/hooks';
 import { ReportDetailsDesk } from './ReportDetailsDesk';
+import { ModalReportControls } from '@/types/admin/reports';
 
 export const ReportModal: React.FC<ModalReportControls> = ({
   isOpen,
@@ -34,7 +34,7 @@ export const ReportModal: React.FC<ModalReportControls> = ({
         lg:max-w-[618px] 
         bg-modal
         overflow-y-auto 
-        max-h-[80vh]
+        max-h-[80vh]        
       "
       backdropClassName="bg-black/50 backdrop-blur-sm modal-backdrop"
       ignoreSelectors={[

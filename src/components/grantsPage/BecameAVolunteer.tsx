@@ -4,11 +4,12 @@ import { Section } from '../ui/Section';
 import { useTranslations } from 'next-intl';
 import { Button } from '../ui/Button';
 import { useRouter } from 'next/navigation';
+import { useAuth } from '@/hooks/useAuth';
 
 export const BecameAVolunteer = (): React.JSX.Element => {
   const t = useTranslations('grantsPage');
   const router = useRouter();
-
+  const { isLoggedIn } = useAuth();
   const handleRedirect = (): void => {
     router.push('/register');
   };
@@ -18,13 +19,15 @@ export const BecameAVolunteer = (): React.JSX.Element => {
         <h2 className="text-h2-m text-white mb-6 lg:mb-8 lg:text-h2 lg:w-213">
           {t('becomeVolunteer.title')}
         </h2>
-        <Button
-          variant="primary"
-          className="w-full bg-btn-hover text-base lg:text-h3 md:w-49.5 lg:w-68.75"
-          onClick={handleRedirect}
-        >
-          {t('becomeVolunteer.volunteerBtn')}
-        </Button>
+        {!isLoggedIn && (
+          <Button
+            variant="primary"
+            className="w-full bg-btn-hover text-base lg:text-h3 md:w-49.5 lg:w-68.75"
+            onClick={handleRedirect}
+          >
+            {t('becomeVolunteer.volunteerBtn')}
+          </Button>
+        )}
       </div>
     </Section>
   );

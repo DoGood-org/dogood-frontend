@@ -1,4 +1,4 @@
-import { RenderRowProps } from '@/types/reportType';
+import { RenderRowProps } from '@/types/admin/filters';
 import React, { JSX } from 'react';
 
 export const RenderRow = ({

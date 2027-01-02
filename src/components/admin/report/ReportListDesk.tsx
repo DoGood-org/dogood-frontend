@@ -1,23 +1,34 @@
 'use client';
 
-import React, { JSX, useState, useCallback } from 'react';
-import {
-  HeaderItem,
-  IReportItem,
-  ReportListDeskProps,
-} from '@/types/reportType';
+import React, { JSX, useCallback } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+
 import { ReportItemDesk } from './ReportItemDesk';
 import { Slider } from '@/components/ui/Slider';
-import { useTranslations } from 'next-intl';
-import { SearchInput } from './SearchInput';
+import { Pagination } from '@/components/ui/Pagination';
 import { OrgNoFound } from '../organizations/OrgNoFound';
+import { ReportListProps } from '@/types/admin/reports';
+import { HeaderItem } from '@/types/admin/shared';
 
 export const ReportListDesk = ({
   reports,
-}: ReportListDeskProps): JSX.Element => {
+  page,
+  pagination,
+  itemsPerSlide = 6,
+}: ReportListProps): JSX.Element => {
   const t = useTranslations('adminReport');
-  const [filteredReports, setFilteredReports] =
-    useState<IReportItem[]>(reports);
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const goToPage = useCallback(
+    (nextPage: number) => {
+      const params = new URLSearchParams(searchParams.toString());
+      params.set('page', String(nextPage));
+      router.push(`?${params.toString()}`, { scroll: false });
+    },
+    [router, searchParams]
+  );
 
   const HEADER_ITEMS: HeaderItem[] = [
     { label: t('id') },
@@ -28,33 +39,11 @@ export const ReportListDesk = ({
     { label: t('date') },
   ];
 
-  const handleSearch = useCallback(
-    (query: string): void => {
-      if (!query || !query.trim()) {
-        setFilteredReports(reports);
-        return;
-      }
-
-      const searchQuery = query.toLowerCase().trim();
-      const filtered = reports.filter((report) => {
-        return report.id.toLowerCase().includes(searchQuery);
-      });
-
-      setFilteredReports(filtered);
-    },
-    [reports]
-  );
+  const showPagination = pagination !== null && pagination.totalPages > 1;
 
   return (
     <>
-      <div className="flex items-center gap-2 mb-6 w-full">
-        <SearchInput
-          onSearch={handleSearch}
-          placeholder={t('searchPlaceholder')}
-        />
-      </div>
-
-      <ul className="lg:w-[1018px] overflow-hidden grid grid-cols-6 gap-2 lg:gap-4 mb-6 bg-card px-6 py-3 rounded-sm font-semibold list-none w-full md:grid-cols-[60px_130px_120px_80px_80px_60px] lg:grid-cols-[100px_200px_200px_150px_150px_80px]">
+      <ul className="lg:w-254.5 overflow-hidden grid grid-cols-6 gap-2 lg:gap-4 mb-6 bg-card px-6 py-3 rounded-sm font-semibold list-none w-full md:grid-cols-[60px_130px_120px_80px_80px_60px] lg:grid-cols-[100px_200px_200px_150px_150px_80px]">
         {HEADER_ITEMS.map((item, index) => (
           <li
             key={index}
@@ -68,19 +57,27 @@ export const ReportListDesk = ({
         ))}
       </ul>
 
-      {filteredReports.length === 0 ? (
+      {reports.length === 0 ? (
         <OrgNoFound />
       ) : (
         <Slider
           containerClassName="lg:max-w-[1018px]"
           itemClassName="p-0 w-full"
           listClassName="gap-6 w-full"
-          showPagination={true}
-          items={filteredReports}
-          itemsPerSlide={6}
+          showPagination={false}
+          items={reports}
+          itemsPerSlide={itemsPerSlide}
           renderItem={(report, idx) => (
             <ReportItemDesk key={`${idx}-${report.id}`} report={report} />
           )}
+        />
+      )}
+
+      {showPagination && pagination && (
+        <Pagination
+          currentPage={page - 1}
+          totalPages={pagination.totalPages}
+          onPageChange={(newPage) => goToPage(newPage + 1)}
         />
       )}
     </>

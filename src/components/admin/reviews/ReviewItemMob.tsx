@@ -1,16 +1,16 @@
-import { IReviewsItem } from '@/types';
 import { useTranslations } from 'next-intl';
 import React, { JSX, useState } from 'react';
 import { RenderField } from '../report/RenderField';
 import { RenderRow } from '../report/RenderRow';
 import { TargetTypeBadge } from './TargetTypeBadge';
 import { ReviewAdminMenu } from './ReviewAdminMenu';
-import { EditFormModal } from './EditFormModal';
+import { ReviewsModal } from './ReviewsModal';
+import { IAdminReviews } from '@/types/admin/reviews';
 
 export const ReviewItemMob = ({
   review,
 }: {
-  review: IReviewsItem;
+  review: IAdminReviews;
 }): JSX.Element => {
   const t = useTranslations('adminReviews');
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -32,7 +32,7 @@ export const ReviewItemMob = ({
           className="bg-modal flex flex-col gap-3 mb-2 rounded-sm py-2.5 px-4.5 w-full cursor-pointer"
           onClick={handleRowClick}
         >
-          <RenderRow className="items-center justify-between">
+          <RenderRow className="items-center gap-2 justify-between">
             <TargetTypeBadge
               targetType={review.targetType}
               isTargetType={false}
@@ -40,9 +40,9 @@ export const ReviewItemMob = ({
             <RenderField
               label={t('id')}
               value={<span>{review.id}</span>}
-              className="flex-row items-center gap-2 !flex-none"
-              labelClassName="font-medium"
-              valueClassName="min-w-0"
+              className="flex-row items-center gap-2 !flex-none w-full"
+              labelClassName="font-medium  "
+              valueClassName="min-w-0 truncate flex w-[200px]"
             />
             <span className="w-10 h-10 shrink-0" aria-hidden="true" />
           </RenderRow>
@@ -75,10 +75,10 @@ export const ReviewItemMob = ({
         </div>
       </div>
       {isModalOpen && (
-        <EditFormModal
-          review={review}
+        <ReviewsModal
           isOpen={isModalOpen}
           setIsOpen={setIsModalOpen}
+          review={review}
         />
       )}
     </>

@@ -1,4 +1,6 @@
+import { useRouter } from '@/i18n/navigation';
 import { OrganizationDetailedProps } from '@/types';
+import { useLocale } from 'next-intl';
 import Image from 'next/image';
 import { JSX } from 'react';
 
@@ -7,9 +9,14 @@ export const OrgSearchItem = ({
 }: {
   organization: OrganizationDetailedProps;
 }): JSX.Element => {
+  const router = useRouter();
+  const locale = useLocale();
   return (
     <>
-      <div className="relative w-[60px] h-[60px] flex-shrink-0">
+      <div
+        className="relative w-15 h-15 shrink-0"
+        onClick={() => router.push(`${locale}/organization/${organization.id}`)}
+      >
         <Image
           alt={organization.name}
           src={

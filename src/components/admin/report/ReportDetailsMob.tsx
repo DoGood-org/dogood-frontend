@@ -1,4 +1,3 @@
-import { IReportDetailsMob } from '@/types/reportType';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import { RenderUser } from './RenderUser';
@@ -6,47 +5,69 @@ import { RenderField } from './RenderField';
 import { RenderRow } from './RenderRow';
 import { CloseIcon } from '@/components/icons';
 import { ButtonControls } from './ButtonControls';
-import { FilterSelect } from '../reviews/FilterSelect';
+import { FilterSelect } from '../../ui/FilterSelect';
+import { format } from 'date-fns';
+import { toast } from 'react-toastify';
+import { changeReportStatusService } from '@/services/reportService';
+import { useRouter } from '@/i18n/navigation';
+import { ReportDetailsMobProps } from '@/types/admin/reports';
 
-export const ReportDetailsMob: React.FC<IReportDetailsMob> = ({
+export const ReportDetailsMob: React.FC<ReportDetailsMobProps> = ({
   setIsOpen,
   report,
 }): React.JSX.Element => {
   const t = useTranslations('adminReport');
+  const router = useRouter();
   const [selectedStatus, setSelectedStatus] = useState<string>(report.status);
+  const [isSaving, setIsSaving] = useState<boolean>(false);
 
   const statusOptions = [
-    { value: 'pending', label: t('pending') },
-    { value: 'reviewed', label: t('reviewed') },
-    { value: 'resolved', label: t('resolved') },
+    { value: 'PENDING', label: t('pending') },
+    { value: 'REVIEWED', label: t('reviewed') },
+    { value: 'RESOLVED', label: t('resolved') },
   ];
+  const reasonLabel = t.has(`reasons.${report.reason}`)
+    ? t(`reasons.${report.reason}`)
+    : report.reason;
+  const dateLabel = format(new Date(report.date), 'dd MMM yyyy');
 
   const handleStatusChange = (value: string): void => {
     setSelectedStatus(value);
   };
 
   const handleReject = (): void => {
-    //TODO: Add Reject Logic
-    console.log('Rejected report:', report.id);
+    setIsOpen(false);
   };
 
-  const handleApprove = (): void => {
-    // TODO: Add Approve Logic
-    console.log('Approved report:', report.id);
+  const handleApprove = async (): Promise<void> => {
+    if (isSaving) return;
+    setIsSaving(true);
+
+    const result = await changeReportStatusService(report.id, selectedStatus);
+
+    setIsSaving(false);
+
+    if (!result.ok) {
+      toast.error(t('statusUpdateFailed'));
+      return;
+    }
+    toast.success(t('statusUpdateSuccess'));
+    setIsOpen(false);
+    router.refresh();
   };
 
   return (
     <div className="flex flex-col gap-3 rounded-sm p-5 w-full">
-      <RenderRow className="justify-between items-center">
+      <RenderRow className="gap-12 items-center">
         <RenderField
           label={t('id')}
           value={<span>{report.id}</span>}
-          className="flex-row items-center gap-2"
+          className="truncate flex-row items-center gap-2"
           labelClassName="font-medium"
           valueClassName="min-w-0"
         />
         <CloseIcon
-          className="w-6 h-6 cursor-pointer flex-shrink-0"
+          className="w-6 h-6 cursor-pointer shrink-0"
           onClick={() => setIsOpen(false)}
         />
       </RenderRow>
@@ -65,15 +86,15 @@ export const ReportDetailsMob: React.FC<IReportDetailsMob> = ({
         <RenderField
           label={t('reason')}
           value={
-            <span className="truncate block " title={report.reason}>
-              {report.reason}
+            <span className="truncate block " title={reasonLabel}>
+              {reasonLabel}
             </span>
           }
           className="flex-2"
         />
         <RenderField
           label={t('date')}
-          value={<span className="whitespace-nowrap">{report.date}</span>}
+          value={<span className="whitespace-nowrap">{dateLabel}</span>}
           className="flex-1"
         />
       </RenderRow>
@@ -87,6 +108,7 @@ export const ReportDetailsMob: React.FC<IReportDetailsMob> = ({
             onValueChange={handleStatusChange}
             options={statusOptions}
             placeholder={t('selectStatus') || 'Select status'}
+            triggerClassName="bg-transparent mb-4 border-foreground"
           />
         }
       />

@@ -1,4 +1,5 @@
-import { IReviewsItem } from './reviewType';
+import { IAdminReviews } from './admin/reviews';
+import { IAdminUser } from './admin/users';
 
 export type IUser = {
   id: string;
@@ -30,13 +31,21 @@ export type DeleteModalControls = {
   setIsOpen: (arg0: boolean) => void;
   orgId?: string;
   revId?: string;
+  taskId?: string;
+  userId?: string;
 };
+export type TaskModalControls = DeleteModalControls & { taskId: string };
 export type AddModalControls = {
   isOpen: boolean;
   setIsOpen: (arg0: boolean) => void;
 };
 export type EditModalControls = {
-  isOpen: boolean;
+  isOpen?: boolean;
   setIsOpen: (arg0: boolean) => void;
-  review: IReviewsItem;
+  review: IAdminReviews;
+};
+export type ChangeRoleModalControls = {
+  isOpen?: boolean;
+  setIsOpen: (arg0: boolean) => void;
+  user: IAdminUser;
 };

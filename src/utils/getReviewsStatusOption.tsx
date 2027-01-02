@@ -2,13 +2,13 @@ import React from 'react';
 import Pending from '@/components/icons/Pending';
 import Approved from '@/components/icons/Approved';
 import Rejected from '@/components/icons/Rejected';
-import { FilterOption } from '@/types';
+import { FilterOption } from '@/types/admin/filters';
 
-export const getStatusOptions = (
+export const getReviewsStatusOptions = (
   t: (key: string) => string
 ): FilterOption[] => [
   {
-    value: 'Under consideration',
+    value: 'PENDING',
     label: (
       <span className="flex items-center gap-2">
         <Pending /> {t('pending')}
@@ -16,7 +16,7 @@ export const getStatusOptions = (
     ),
   },
   {
-    value: 'Confirmed',
+    value: 'APPROVED',
     label: (
       <span className="flex items-center gap-2">
         <Approved /> {t('approved')}
@@ -24,7 +24,7 @@ export const getStatusOptions = (
     ),
   },
   {
-    value: 'Rejected',
+    value: 'REJECTED',
     label: (
       <span className="flex items-center gap-2">
         <Rejected /> {t('rejected')}

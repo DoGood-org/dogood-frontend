@@ -24,7 +24,6 @@ export const OrganizationContent = ({
 
   const userViews = views.filter((view) => view.id !== 'requests');
   const visibleViews: ContentProps[] = canViewRequests ? views : userViews;
-
   const viewComponents: Record<string, React.ReactNode> = {
     tasks: <OrgTasksSection tasks={organization.tasks} role={userRole} />,
     members: (
@@ -42,7 +41,6 @@ export const OrganizationContent = ({
     ),
     more: <OrgMoreSection info={organization?.moreInfo} />,
   };
-
   return (
     <OrganizationContentPanel
       views={visibleViews}

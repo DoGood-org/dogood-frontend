@@ -4,7 +4,7 @@
     "description": "Das DoGood-Förderprogramm wurde ins Leben gerufen, um ehrenamtliche, soziale, ökologische und innovative Initiativen zu unterstützen.",
     "highlightText": "Das DoGood-Förderprogramm wurde"
   },
-  "applyBtn": "Beantragen Sie eine Förderung",
+  "applyBtn": "Förderung beantragen",
   "becomeBtn": "Werden Sie Stifter",
   "title": "Was sind DoGood-Zuschüsse? ",
   "description": "DoGood Grants bietet Menschen, Organisationen und Gemeinschaften, die positive Veränderungen vorantreiben, finanzielle und materielle Unterstützung. Unsere Mission ist es, Freundlichkeit für alle sichtbar, skalierbar und erreichbar zu machen.",
@@ -152,6 +152,6 @@
   },
   "becomeVolunteer": {
     "title": "“Gutes braucht Ressourcen. Wir stärken diejenigen, die die Welt verändern.“",
-    "volunteerBtn": "Werden Sie Freiwilliger"
+    "volunteerBtn": "Freiwillig werden"
   }
 }

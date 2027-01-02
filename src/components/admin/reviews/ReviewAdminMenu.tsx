@@ -6,14 +6,17 @@ import { MoreMenu } from '@/components/ui/MoreMenu';
 import { Gear, TrashBinChat } from '@/components/icons';
 import { MenuAction } from '@/components/ui/MenuAction';
 import { useMediaQuery } from '@/hooks';
-import { EditFormModal } from './EditFormModal';
-import { ActionConfig, IReviewsItem } from '@/types';
-import { DeleteReviewFormModal } from './DeleteReviewFormModal';
+import { ActionModal } from '@/components/ui/ActionModal';
+import { DeleteReviewForm } from './DeleteReviewForm';
+import { EditReviewFormMob } from './EditReviewFormMob';
+import { EditReviewFormDesk } from './EditReviewFormDesk';
+import { IAdminReviews } from '@/types/admin/reviews';
+import { ActionConfig } from '@/types/admin/filters';
 
 export const ReviewAdminMenu = ({
   review,
 }: {
-  review: IReviewsItem;
+  review: IAdminReviews;
 }): JSX.Element => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -66,16 +69,28 @@ export const ReviewAdminMenu = ({
           px-[30px] py-7
         "
       />
-      <DeleteReviewFormModal
-        revId={review.id}
-        isOpen={isDeleteModalOpen}
-        setIsOpen={setIsDeleteModalOpen}
-      />
-      <EditFormModal
-        review={review}
-        isOpen={isEditModalOpen}
-        setIsOpen={setIsEditModalOpen}
-      />
+      <ActionModal isOpen={isDeleteModalOpen} setIsOpen={setIsDeleteModalOpen}>
+        <DeleteReviewForm
+          revId={review.id}
+          isOpen={isDeleteModalOpen}
+          setIsOpen={setIsDeleteModalOpen}
+        />
+      </ActionModal>
+      <ActionModal isOpen={isEditModalOpen} setIsOpen={setIsEditModalOpen}>
+        {isMobile ? (
+          <EditReviewFormMob
+            review={review}
+            setIsOpen={setIsEditModalOpen}
+            isOpen={isEditModalOpen}
+          />
+        ) : (
+          <EditReviewFormDesk
+            review={review}
+            setIsOpen={setIsEditModalOpen}
+            isOpen={isEditModalOpen}
+          />
+        )}
+      </ActionModal>
     </div>
   );
 };

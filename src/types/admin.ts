@@ -3,7 +3,6 @@ import { UserOrganization } from './organization';
 import { ReviewProps } from './reviewType';
 import { FormLocation } from './settings';
 import { RefObject } from 'react';
-
 export interface IAdminOrganizations {
   id: string;
   name: string;
