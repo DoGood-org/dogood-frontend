@@ -69,11 +69,7 @@ export interface CustomDurationInputsProps {
 // ── ban / unban ────────────────────────────────────────────────
 
 export type BanType =
-  | 'THREE_DAYS'
-  | 'ONE_WEEK'
-  | 'ONE_MONTH'
-  | 'CUSTOM'
-  | 'PERMANENT';
+  'THREE_DAYS' | 'ONE_WEEK' | 'ONE_MONTH' | 'CUSTOM' | 'PERMANENT';
 
 export interface IBanUserRequest {
   banType: BanType;

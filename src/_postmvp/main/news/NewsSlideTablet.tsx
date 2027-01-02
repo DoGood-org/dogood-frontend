@@ -4,7 +4,7 @@ import { Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 
-import { NewsItem } from '@/components/main/news/NewsItem';
+import { NewsItem } from './NewsItem';
 import { INewsItem } from '@/types/news.interface';
 
 function chunk<T>(arr: T[], size: number): T[][] {

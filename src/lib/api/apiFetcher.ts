@@ -3,6 +3,7 @@ import { AxiosError } from 'axios';
 import { HTTP_METHOD } from 'next/dist/server/web/http';
 import * as Sentry from '@sentry/nextjs';
 import { getApiInstance } from './getApiInstanse';
+import { sanitizeApiEndpoint } from './sanitizeApiEndpoint';
 
 export interface ApiResponse<T> {
   data: T;
@@ -55,6 +56,49 @@ export type FetchFail = {
 
 export type FetchResult<T> = FetchSuccess<T> | FetchFail;
 
+interface CaptureApiErrorOptions {
+  endpoint: string;
+  method: HTTP_METHOD;
+  auth: boolean;
+  status?: number;
+  code?: string;
+  errorType: 'axios' | 'javascript' | 'unknown';
+}
+
+// Helper function for Sentry error reporting
+const captureApiError = ({
+  endpoint,
+  method,
+  auth,
+  status,
+  code,
+  errorType,
+}: CaptureApiErrorOptions): void => {
+  try {
+    Sentry.withScope((scope) => {
+      scope.setTag('scope', 'fetchFromApi');
+      scope.setTag('method', method);
+      scope.setTag('auth', String(auth));
+      scope.setTag('error.type', errorType);
+
+      scope.setTag('api.endpoint', sanitizeApiEndpoint(endpoint));
+
+      if (status !== undefined) {
+        scope.setTag('http.status_code', String(status));
+      }
+
+      if (code && /^[a-zA-Z0-9_.-]{1,64}$/.test(code)) {
+        scope.setTag('api.error_code', code);
+      }
+
+      Sentry.captureException(new Error('API request failed'));
+    });
+  } catch {
+    // Sentry reporting must not interrupt API error handling
+  }
+};
+
+// Main API function
 export const fetchFromApi = async <T>(
   endpoint: string,
   options: FetchFromApiOptions = {}
@@ -106,39 +150,31 @@ export const fetchFromApi = async <T>(
         axiosError.message ||
         'An unexpected error occurred';
 
-      Sentry.captureException(axiosError, {
-        tags: {
-          scope: 'fetchFromApi',
-          endpoint,
-          method,
-          auth: String(auth),
-        },
-        extra: {
-          status,
-          code,
-          details,
-          params,
-          rawError: errorData,
-        },
+      captureApiError({
+        endpoint,
+        method,
+        auth,
+        status,
+        code,
+        errorType: 'axios',
       });
     } else if (error instanceof Error) {
       errorMessage = error.message;
 
-      Sentry.captureException(error, {
-        tags: {
-          scope: 'fetchFromApi',
-          endpoint,
-          method,
-          auth: String(auth),
-        },
-        extra: { params },
+      captureApiError({
+        endpoint,
+        method,
+        auth,
+        errorType: 'javascript',
       });
     } else {
       errorMessage = 'Network error. Please check your Internet connection.';
 
-      Sentry.captureMessage('Unknown error in fetchFromApi', {
-        level: 'error',
-        extra: { endpoint, method, auth, params, error },
+      captureApiError({
+        endpoint,
+        method,
+        auth,
+        errorType: 'unknown',
       });
     }
     return {

@@ -1,13 +1,12 @@
 'use client';
 
-import { JSX } from 'react';
+import type { JSX } from 'react';
 import {
-  Controller,
+  useController,
   useFormContext,
-  Path,
-  ControllerRenderProps,
-  get,
-  FieldValues,
+  type Path,
+  type ControllerRenderProps,
+  type FieldValues,
 } from 'react-hook-form';
 import { Label } from '@/components/ui/Label';
 
@@ -24,16 +23,19 @@ export const FormField = <T extends FieldValues, TFieldName extends Path<T>>({
   children,
   required = false,
 }: FormFieldProps<T, TFieldName>): JSX.Element => {
-  const {
-    control,
-    formState: { errors },
-  } = useFormContext<T>();
+  const { control } = useFormContext<T>();
 
-  const error = get(errors, name)?.message;
+  const { field, fieldState } = useController({
+    name,
+    control,
+  });
+
+  const error = fieldState.error?.message;
 
   const labelClass = error
     ? 'mb-2 block text-error'
     : 'mb-2 block text-text-help dark:text-gray';
+
   const starClass = error ? 'text-error' : 'text-text-help dark:text-gray';
 
   return (
@@ -42,11 +44,9 @@ export const FormField = <T extends FieldValues, TFieldName extends Path<T>>({
         {label}
         {required && <span className={`ml-1 ${starClass}`}>*</span>}
       </Label>
-      <Controller
-        name={name}
-        control={control}
-        render={({ field }) => children(field)}
-      />
+
+      {children(field)}
+
       {error && <p className="text-sm font-medium text-error mt-1">{error}</p>}
     </div>
   );

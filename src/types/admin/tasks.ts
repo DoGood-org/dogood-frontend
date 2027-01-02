@@ -7,11 +7,7 @@ import type {
 } from './shared';
 
 export type TaskCategoryEnum =
-  | 'NATURE'
-  | 'ANIMAL'
-  | 'FOOD'
-  | 'MEDICINE'
-  | 'DONATION';
+  'NATURE' | 'ANIMAL' | 'FOOD' | 'MEDICINE' | 'DONATION';
 
 export interface IAdminTask {
   id: string;

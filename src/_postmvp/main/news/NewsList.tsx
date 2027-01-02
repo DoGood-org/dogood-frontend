@@ -1,5 +1,10 @@
 import React, { JSX } from 'react';
-import { SwiperList } from '@/components/main/news/SwiperList';
+
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import { SwiperList } from './SwiperList';
+
 import { LinkWithArrow } from '@/components/ui/LinkWithArrow';
 import { Section } from '@/components/ui/Section';
 import { getLocale, getTranslations } from 'next-intl/server';

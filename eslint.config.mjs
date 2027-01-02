@@ -51,7 +51,7 @@ export default (async () => {
       },
     },
     {
-      ignores: ['.eslintrc.cjs', 'src/components/icons/**'],
+      ignores: ['.eslintrc.cjs', 'src/components/icons/**', 'src/_postmvp/**'],
     },
   ];
 })();
