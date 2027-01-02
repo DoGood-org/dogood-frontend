@@ -4,7 +4,7 @@ import {
   IDeleteReviewResponse,
   IGetAllReviewsResponse,
   ReviewStatus,
-} from '@/types/admin';
+} from '@/types/admin/reviews';
 import { IReviewsListApiResponse } from '@/types/globalReviews';
 import { ReviewsFormData } from '@/types/globalReviews';
 

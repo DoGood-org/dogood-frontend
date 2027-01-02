@@ -5,8 +5,8 @@ import Image from 'next/image';
 import { TaskAdminMenu } from './TaskAdminMenu';
 import { useLocale, useTranslations } from 'next-intl';
 import { HighlightText } from '@/components/supportPage/HighlightText';
-import { IAdminTask } from '@/types/admin';
 import { useRouter } from '@/i18n/navigation';
+import { IAdminTask } from '@/types/admin/tasks';
 
 export const TaskItemDesk = ({
   task,
@@ -20,6 +20,7 @@ export const TaskItemDesk = ({
   const locale = useLocale();
   return (
     <div
+      tabIndex={0}
       className="flex w-full bg-modal gap-4 rounded-md p-6 hover:shadow-admin 
     hover:border-[#00BC7D1A] focus:shadow-admin focus:border-[#00BC7D1A] cursor-pointer"
       onClick={() => router.push(`/${locale}/tasks/${task.id}`)}

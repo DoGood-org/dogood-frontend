@@ -7,7 +7,7 @@ import {
   SelectValue,
 } from '@/components/ui/Select';
 import { JSX } from 'react';
-import { FilterSelectProps } from '@/types/admin';
+import { FilterSelectProps } from '@/types/admin/filters';
 
 export const FilterSelect = ({
   value,

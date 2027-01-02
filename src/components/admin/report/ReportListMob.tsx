@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { ReportItemMob } from './ReportItemMob';
 import { Pagination } from '@/components/ui/Pagination';
 import { OrgNoFound } from '../organizations/OrgNoFound';
-import { ReportListProps } from '@/types/admin';
+import { ReportListProps } from '@/types/admin/reports';
 
 export const ReportListMob = ({
   reports,

@@ -1,7 +1,7 @@
 import { JSX } from 'react';
 import { cn } from '@/lib/utils';
 import { getCategoryConfig } from '@/utils/getCategoryConfig';
-import { CategoryIconsProps } from '@/types/admin';
+import { CategoryIconsProps } from '@/types/admin/tasks';
 
 export const CategoryIcons = ({
   categories,

@@ -1,4 +1,5 @@
-import { IAdminReviews } from './admin';
+import { IAdminReviews } from './admin/reviews';
+import { IAdminUser } from './admin/users';
 
 export type IUser = {
   id: string;
@@ -42,4 +43,9 @@ export type EditModalControls = {
   isOpen?: boolean;
   setIsOpen: (arg0: boolean) => void;
   review: IAdminReviews;
+};
+export type ChangeRoleModalControls = {
+  isOpen?: boolean;
+  setIsOpen: (arg0: boolean) => void;
+  user: IAdminUser;
 };

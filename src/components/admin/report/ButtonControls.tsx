@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/Button';
-import { ButtonControlsProps } from '@/types/reportType';
+import { ButtonControlsProps } from '@/types/admin/filters';
 import { useTranslations } from 'next-intl';
 import React from 'react';
 

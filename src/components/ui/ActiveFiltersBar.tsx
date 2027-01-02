@@ -3,8 +3,7 @@
 import React from 'react';
 import { useTranslations } from 'next-intl';
 import Star from '@/components/icons/Star';
-import { ActiveFiltersBarProps } from '@/types/admin';
-
+import { ActiveFiltersBarProps } from '@/types/admin/filters';
 export const ActiveFiltersBar: React.FC<ActiveFiltersBarProps> = ({
   activeFilters,
   onReset,

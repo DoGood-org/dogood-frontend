@@ -1,4 +1,4 @@
-import { FilterOption } from '@/types';
+import { FilterOption } from '@/types/admin/filters';
 
 export const getCategoryOptions = (
   t: (key: string) => string

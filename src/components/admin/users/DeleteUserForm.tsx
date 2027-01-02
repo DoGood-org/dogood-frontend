@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import React, { JSX, useState } from 'react';
 import { toast } from 'react-toastify';
 import { Button } from '@/components/ui/Button';
-import { deleteTaskService } from '@/services/taskService';
+import { deleteUserService } from '@/services/usersService';
 
 export const DeleteUserForm: React.FC<DeleteModalControls> = ({
   userId,
@@ -19,7 +19,7 @@ export const DeleteUserForm: React.FC<DeleteModalControls> = ({
     setIsDeleting(true);
 
     try {
-      const result = await deleteTaskService(userId);
+      const result = await deleteUserService(userId);
 
       if (!result.ok) {
         toast.error(t('deleteErr'));

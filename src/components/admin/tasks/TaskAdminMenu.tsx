@@ -6,12 +6,13 @@ import { Approved, Rejected, TrashBinChat } from '@/components/icons';
 import { MenuAction } from '@/components/ui/MenuAction';
 import { useMediaQuery } from '@/hooks';
 import { JSX, useState } from 'react';
-import { ActionConfig, IAdminTask } from '@/types/admin';
 import { useTaskStatus } from '@/hooks/useTaskStatus';
 import { DeleteTaskForm } from './DeleteTaskForm';
 import { RejectTaskForm } from './RejectTaskForm';
 import { ActionModal } from '../../ui/ActionModal';
 import { TaskStatus } from '@/types/tasks.type';
+import { IAdminTask } from '@/types/admin/tasks';
+import { ActionConfig } from '@/types/admin/filters';
 
 export const TaskAdminMenu = ({ task }: { task: IAdminTask }): JSX.Element => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -60,7 +61,7 @@ export const TaskAdminMenu = ({ task }: { task: IAdminTask }): JSX.Element => {
   }));
 
   return (
-    <div className="rotate-90">
+    <div className="rotate-90" onClick={(e) => e.stopPropagation()}>
       <MoreMenu
         items={items}
         side={isMobile ? 'bottom' : 'left'}

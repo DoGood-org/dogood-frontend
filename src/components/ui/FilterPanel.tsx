@@ -1,11 +1,14 @@
-// components/ui/FilterPanel.tsx
 'use client';
 
 import React, { JSX, useEffect, useState } from 'react';
 import { FilterSelect } from './FilterSelect';
 import { DatePicker } from './DatePicker';
 import { DateRange } from 'react-day-picker';
-import { DateFilterConfig, FilterConfig, FilterValues } from '@/types/admin';
+import {
+  DateFilterConfig,
+  FilterConfig,
+  FilterValues,
+} from '@/types/admin/filters';
 
 export const FilterPanel = ({
   config,

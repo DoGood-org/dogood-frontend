@@ -2,21 +2,27 @@ import { Section } from '@/components/ui/Section';
 import { JSX } from 'react';
 import { AdminTabs } from '@/components/admin/navigation/AdminTabs';
 import { TasksList } from './TasksList';
-import { getServerAllTasks } from '@/lib/server/getTasks';
-import { IAdminTask, TasksPageProps } from '@/types/admin';
+import { getServerAllTasks, getServerUserTasks } from '@/lib/server/getTasks';
+import { IAdminTask, TasksPageProps } from '@/types/admin/tasks';
 
 export const TasksPage = async ({
   searchParams: sp,
-}: TasksPageProps): Promise<JSX.Element> => {
+  userId,
+}: TasksPageProps & { userId?: string }): Promise<JSX.Element> => {
   const page = Math.max(1, Number(sp.page) || 1);
   const limit = Number(sp.limit) || 6;
-  const data = await getServerAllTasks({
+
+  const query = {
     page,
     limit,
-    search: sp.search,
-    category: sp.category,
-    status: sp.status,
-  });
+    search: sp.search as string | undefined,
+    category: sp.category as string | undefined,
+    status: sp.status as string | undefined,
+  };
+
+  const data = userId
+    ? await getServerUserTasks(userId, query)
+    : await getServerAllTasks(query);
 
   const tasks: IAdminTask[] = data?.data?.tasks ?? [];
   const pagination = data?.pagination ?? null;

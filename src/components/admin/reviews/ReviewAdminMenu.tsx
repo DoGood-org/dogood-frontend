@@ -6,11 +6,12 @@ import { MoreMenu } from '@/components/ui/MoreMenu';
 import { Gear, TrashBinChat } from '@/components/icons';
 import { MenuAction } from '@/components/ui/MenuAction';
 import { useMediaQuery } from '@/hooks';
-import { ActionConfig, IAdminReviews } from '@/types/admin';
 import { ActionModal } from '@/components/ui/ActionModal';
 import { DeleteReviewForm } from './DeleteReviewForm';
 import { EditReviewFormMob } from './EditReviewFormMob';
 import { EditReviewFormDesk } from './EditReviewFormDesk';
+import { IAdminReviews } from '@/types/admin/reviews';
+import { ActionConfig } from '@/types/admin/filters';
 
 export const ReviewAdminMenu = ({
   review,

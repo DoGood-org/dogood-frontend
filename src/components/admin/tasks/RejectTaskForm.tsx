@@ -13,6 +13,7 @@ import React from 'react';
 import { Resolver, useForm } from 'react-hook-form';
 import { useTaskStatus } from '@/hooks/useTaskStatus';
 import { CloseIcon, Rejected } from '@/components/icons';
+import { TaskStatus } from '@/types/tasks.type';
 
 export const RejectTaskForm: React.FC<TaskModalControls> = ({
   taskId,
@@ -37,7 +38,7 @@ export const RejectTaskForm: React.FC<TaskModalControls> = ({
   const onSubmit = async (data: rejectTaskFormValues): Promise<void> => {
     const ok = await updateStatus({
       taskId,
-      status: 'REJECTED',
+      status: TaskStatus.REJECTED,
       rejectionReason: data.rejectionReason,
     });
 

@@ -1,9 +1,9 @@
 import { Section } from '@/components/ui/Section';
 import { JSX } from 'react';
 import { AdminTabs } from '@/components/admin/navigation/AdminTabs';
-import { IAdminUser, UsersPageProps } from '@/types/admin';
 import { UsersList } from './UsersList';
 import { getServerAllUsers } from '@/lib/server/getUsers';
+import { IAdminUser, UsersPageProps } from '@/types/admin/users';
 
 export const UsersPage = async ({
   searchParams: sp,

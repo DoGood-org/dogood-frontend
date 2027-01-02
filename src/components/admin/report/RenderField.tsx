@@ -1,4 +1,4 @@
-import { RenderFieldProps } from '@/types/reportType';
+import { RenderFieldProps } from '@/types/admin/filters';
 import React, { JSX } from 'react';
 
 export const RenderField = ({

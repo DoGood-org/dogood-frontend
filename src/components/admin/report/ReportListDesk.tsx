@@ -4,12 +4,12 @@ import React, { JSX, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
-import { HeaderItem } from '@/types/reportType';
 import { ReportItemDesk } from './ReportItemDesk';
 import { Slider } from '@/components/ui/Slider';
 import { Pagination } from '@/components/ui/Pagination';
 import { OrgNoFound } from '../organizations/OrgNoFound';
-import { ReportListProps } from '@/types/admin';
+import { ReportListProps } from '@/types/admin/reports';
+import { HeaderItem } from '@/types/admin/shared';
 
 export const ReportListDesk = ({
   reports,

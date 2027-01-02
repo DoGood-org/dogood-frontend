@@ -1,4 +1,5 @@
-import { FilterValues, IAdminReviews } from '@/types/admin';
+import { FilterValues } from '@/types/admin/filters';
+import { IAdminReviews } from '@/types/admin/reviews';
 import { isWithinInterval, startOfDay, endOfDay } from 'date-fns';
 
 export const applyReviewsFilters = (

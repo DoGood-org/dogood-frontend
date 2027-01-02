@@ -5,8 +5,8 @@ import { StatusIcon } from './StatusIcon';
 import { TaskAdminMenu } from './TaskAdminMenu';
 import { useLocale, useTranslations } from 'next-intl';
 import { HighlightText } from '@/components/supportPage/HighlightText';
-import { IAdminTask } from '@/types/admin';
 import { useRouter } from '@/i18n/navigation';
+import { IAdminTask } from '@/types/admin/tasks';
 const TaskItemMob = ({
   task,
   searchQuery,
@@ -20,6 +20,7 @@ const TaskItemMob = ({
 
   return (
     <div
+      tabIndex={0}
       className="flex flex-col w-full bg-modal gap-2 rounded-md p-3 cursor-pointer"
       onClick={() => router.push(`/${locale}/tasks/${task.id}`)}
     >

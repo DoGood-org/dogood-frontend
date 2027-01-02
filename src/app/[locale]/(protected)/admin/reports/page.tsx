@@ -1,9 +1,13 @@
-import { JSX } from 'react';
 import { ReportPage } from '@/components/admin/report/ReportPage';
 import { getPrivateMetadata, LocaleProps } from '@/data/metadata';
 import { Metadata } from 'next';
 import { JSX } from 'react';
-
+interface PageProps {
+  searchParams: Promise<{
+    page?: number;
+    limit?: number;
+  }>;
+}
 export async function generateMetadata({
   params,
 }: LocaleProps): Promise<Metadata> {

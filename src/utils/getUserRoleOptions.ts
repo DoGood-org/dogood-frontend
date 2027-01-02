@@ -1,4 +1,4 @@
-import { FilterOption } from '@/types/admin';
+import { FilterOption } from '@/types/admin/filters';
 
 export const getUserRoleOptions = (
   t: (key: string) => string

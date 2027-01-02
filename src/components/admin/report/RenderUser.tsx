@@ -1,7 +1,7 @@
-import { RenderUserProps } from '@/types/reportType';
 import Image from 'next/image';
 import React, { JSX } from 'react';
 import Link from 'next/link';
+import { RenderUserProps } from '@/types/admin/filters';
 
 export const RenderUser = ({
   user,
@@ -13,7 +13,7 @@ export const RenderUser = ({
     <Image
       src={user.avatar || '/account/avatar.png'}
       alt={user.name}
-      className={`rounded-full flex-shrink-0 w-[18px] h-[18px] ${imgClassName}`}
+      className={`rounded-full shrink-0 w-4.5 h-4.5 ${imgClassName}`}
       width={40}
       height={40}
     />

@@ -4,8 +4,8 @@ import { RenderField } from '../report/RenderField';
 import { RenderRow } from '../report/RenderRow';
 import { TargetTypeBadge } from './TargetTypeBadge';
 import { ReviewAdminMenu } from './ReviewAdminMenu';
-import { IAdminReviews } from '@/types/admin';
 import { ReviewsModal } from './ReviewsModal';
+import { IAdminReviews } from '@/types/admin/reviews';
 
 export const ReviewItemMob = ({
   review,

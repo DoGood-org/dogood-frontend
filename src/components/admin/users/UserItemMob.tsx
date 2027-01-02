@@ -1,9 +1,11 @@
-import { IAdminUser } from '@/types/admin';
 import React from 'react';
 import { UserAdminMenu } from './UserAdminMenu';
 import Image from 'next/image';
-import { useLocale, useTranslations } from 'next-intl'; // Import useLocale
+import { useLocale, useTranslations } from 'next-intl';
 import { HighlightText } from '@/components/supportPage/HighlightText';
+import { IAdminUser } from '@/types/admin/users';
+import { formatDate } from '@/lib/formateDate';
+import { useRouter } from 'next/navigation';
 
 export const UserItemMob = ({
   user,
@@ -14,15 +16,20 @@ export const UserItemMob = ({
 }): React.JSX.Element => {
   const locale = useLocale();
   const t = useTranslations('adminUsers');
+  const router = useRouter();
 
-  const formattedDate = new Intl.DateTimeFormat(locale, {
-    day: 'numeric',
-    month: 'long',
-  }).format(new Date(user.createdAt));
+  const formattedDate = formatDate(user.createdAt, locale);
 
   return (
-    <div className="flex flex-col gap-3 w-full bg-modal rounded-md p-3">
-      <div className="flex justify-between items-center w-full cursor-pointer">
+    <div
+      className="flex flex-col gap-3 w-full bg-modal rounded-md p-3"
+      tabIndex={0}
+      onClick={() => router.push(`/profile/${user.id}`)}
+    >
+      <div
+        className="flex justify-between items-center w-full cursor-pointer"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button className="flex w-25 justify-center items-center capitalize border border-foreground px-6 py-1 h-6 rounded-sm">
           <span>{user.role.toLowerCase()}</span>
         </button>

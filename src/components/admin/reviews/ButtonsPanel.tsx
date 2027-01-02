@@ -3,7 +3,7 @@
 import React, { JSX } from 'react';
 import { useTranslations } from 'next-intl';
 import { UserReview, Organizations, AboutUs } from '@/components/icons';
-import { ButtonsPanelProps } from '@/types/admin';
+import { ButtonsPanelProps } from '@/types/admin/filters';
 
 export const ButtonsPanel = ({
   activeTab,

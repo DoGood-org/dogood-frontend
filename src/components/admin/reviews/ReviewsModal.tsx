@@ -2,9 +2,9 @@
 import { ModalWrapper } from '@/components/ui/ModalWrapper';
 import { useEffect } from 'react';
 import { useMediaQuery } from '@/hooks';
-import { ModalReviewsControls } from '@/types/admin';
 import { EditReviewFormMob } from './EditReviewFormMob';
 import { EditReviewFormDesk } from './EditReviewFormDesk';
+import { ModalReviewsControls } from '@/types/admin/reviews';
 
 export const ReviewsModal: React.FC<ModalReviewsControls> = ({
   isOpen,

@@ -3,9 +3,9 @@ import { Star } from '@/components/icons';
 import { TargetTypeBadge } from './TargetTypeBadge';
 import { ReviewAdminMenu } from './ReviewAdminMenu';
 import { StatusIcon } from '../tasks/StatusIcon';
-import { IAdminReviews } from '@/types/admin';
 import { ActionModal } from '@/components/ui/ActionModal';
 import { EditReviewFormDesk } from './EditReviewFormDesk';
+import { IAdminReviews } from '@/types/admin/reviews';
 
 export const ReviewItemDesk = ({
   review,
@@ -57,7 +57,7 @@ export const ReviewItemDesk = ({
       key: 'rating',
       content: (
         <span
-          className="truncate block flex gap-1 items-center"
+          className="truncate flex gap-1 items-center"
           title={review.rating.toString()}
         >
           {review.rating} <Star className="fill-transparent h-5 w-5" />

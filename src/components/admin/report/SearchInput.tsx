@@ -5,7 +5,7 @@ import { Search } from '@/components/icons';
 import { Input } from '@/components/ui/Input';
 import { useDebounce } from '@/hooks/useDebounce';
 import { useTranslations } from 'next-intl';
-import { SearchInputProps } from '@/types/reportType';
+import { SearchInputProps } from '@/types/admin/filters';
 
 export const SearchInput = ({
   onSearch,

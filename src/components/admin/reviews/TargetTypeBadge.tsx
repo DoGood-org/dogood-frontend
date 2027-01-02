@@ -1,7 +1,7 @@
 import AboutUs from '@/components/icons/AboutUs';
 import Organizations from '@/components/icons/Organizations';
 import UserReview from '@/components/icons/UserReview';
-import { TargetTypeBadgeProps } from '@/types/admin';
+import { TargetTypeBadgeProps } from '@/types/admin/reviews';
 import { JSX } from 'react';
 
 type TargetType = 'USER' | 'ORGANIZATION' | 'PLATFORM';

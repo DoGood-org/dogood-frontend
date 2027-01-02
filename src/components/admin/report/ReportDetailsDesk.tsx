@@ -1,4 +1,3 @@
-import { IReportDetailsMob } from '@/types/reportType';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import { RenderUser } from './RenderUser';
@@ -11,7 +10,8 @@ import { format } from 'date-fns';
 import { useRouter } from '@/i18n/navigation';
 import { changeReportStatusService } from '@/services/reportService';
 import { toast } from 'react-toastify';
-export const ReportDetailsDesk: React.FC<IReportDetailsMob> = ({
+import { ReportDetailsMobProps } from '@/types/admin/reports';
+export const ReportDetailsDesk: React.FC<ReportDetailsMobProps> = ({
   setIsOpen,
   report,
 }): React.JSX.Element => {
@@ -65,7 +65,7 @@ export const ReportDetailsDesk: React.FC<IReportDetailsMob> = ({
           valueClassName="min-w-0"
         />
         <CloseIcon
-          className="w-6 h-6 cursor-pointer flex-shrink-0"
+          className="w-6 h-6 cursor-pointer shrink-0"
           onClick={() => setIsOpen(false)}
         />
       </RenderRow>
@@ -86,7 +86,7 @@ export const ReportDetailsDesk: React.FC<IReportDetailsMob> = ({
         />
       </RenderRow>
       <div className="flex gap-7 justify-between">
-        <div className="border border-text-gray w-[233px] p-[20px]">
+        <div className="border border-text-gray w-58.25 p-5">
           <RenderRow className="flex-col gap-10">
             <RenderField
               label={t('reportedUser')}
@@ -98,7 +98,7 @@ export const ReportDetailsDesk: React.FC<IReportDetailsMob> = ({
             />
           </RenderRow>
         </div>
-        <div className="border border-text-gray w-[260px] p-[10px]">
+        <div className="border border-text-gray w-65 p-2.5">
           <RenderField
             label={t('status')}
             labelClassName="mb-2"

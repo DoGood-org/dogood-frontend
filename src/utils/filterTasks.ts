@@ -1,5 +1,5 @@
-import { ITask } from '@/services/taskService';
-import { FilterValues } from '@/types/admin';
+import { FilterValues } from '@/types/admin/filters';
+import { IAdminTask } from '@/types/admin/tasks';
 
 const STATUS_MAP: Record<string, string> = {
   'Under consideration': 'PENDING',
@@ -14,10 +14,10 @@ const normalize = (s: string): string =>
     .trim();
 
 export const applyTasksFilters = (
-  tasks: ITask[],
+  tasks: IAdminTask[],
   currentFilters: FilterValues,
   searchQuery: string = ''
-): ITask[] => {
+): IAdminTask[] => {
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   return tasks.filter((task) => {

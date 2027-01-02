@@ -1,6 +1,9 @@
 import { fetchFromApi, FetchResult } from '@/lib/api/apiFetcher';
 import { apiRoutes } from '@/lib/server/apiRoutes';
-import { IUpdateUserReportStatusResponse, ReportStatus } from '@/types/admin';
+import {
+  IUpdateUserReportStatusResponse,
+  ReportStatus,
+} from '@/types/admin/reports';
 
 /**
  * Update a report's status.

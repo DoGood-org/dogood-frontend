@@ -2,9 +2,9 @@
 import { ModalWrapper } from '@/components/ui/ModalWrapper';
 import { useEffect } from 'react';
 import { ReportDetailsMob } from './ReportDetailsMob';
-import { ModalReportControls } from '@/types/reportType';
 import { useMediaQuery } from '@/hooks';
 import { ReportDetailsDesk } from './ReportDetailsDesk';
+import { ModalReportControls } from '@/types/admin/reports';
 
 export const ReportModal: React.FC<ModalReportControls> = ({
   isOpen,

@@ -1,6 +1,6 @@
 import { headers } from 'next/headers';
-import type { IGetAllUsersResponse, UsersQueryParams } from '@/types/admin';
 import { apiRoutes } from './apiRoutes';
+import { IGetAllUsersResponse, UsersQueryParams } from '@/types/admin/users';
 
 export const getServerAllUsers = async (
   params: UsersQueryParams = {}

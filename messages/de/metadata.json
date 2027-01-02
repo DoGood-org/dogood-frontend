@@ -118,5 +118,21 @@
   "adminSupport": {
     "title": "Supportverwaltung",
     "description": "Verwalte Supportanfragen und unterstütze die Nutzer der DoGood-Plattform."
+  },
+  "adminTasks": {
+    "title": "Aufgaben",
+    "description": "Überprüfen und verwalten Sie Aufgaben, die auf der DoGood-Plattform veröffentlicht wurden."
+  },
+  "adminUserTasks": {
+    "title": "Benutzeraufgaben",
+    "description": "Überprüfen und verwalten Sie Aufgaben, die von einem bestimmten Benutzer auf der DoGood-Plattform erstellt wurden."
+  },
+  "adminUserReviews": {
+    "title": "Benutzerbewertungen",
+    "description": "Überprüfen und moderieren Sie Feedback und Testimonials, die von einem bestimmten Benutzer auf der DoGood-Plattform verfasst wurden."
+  },
+  "adminUserReports": {
+    "title": "Benutzermeldungen",
+    "description": "Überprüfen und verwalten Sie Meldungen, die von einem bestimmten Benutzer auf der DoGood-Plattform eingereicht wurden."
   }
 }

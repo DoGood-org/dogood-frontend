@@ -1,34 +1,41 @@
 'use client';
 
-import React, { JSX, useCallback, useState } from 'react';
+import { JSX, useCallback, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { format } from 'date-fns';
-
 import { useMediaQuery } from '@/hooks';
 import { Slider } from '@/components/ui/Slider';
+import { Pagination } from '@/components/ui/Pagination';
 import { Star } from '@/components/icons';
-import { FilterPanel } from '@/components/ui/FilterPanel';
-import { ActiveFiltersBar } from '@/components/ui/ActiveFiltersBar';
 import { OrgNoFound } from '../organizations/OrgNoFound';
 import { ButtonsPanel } from './ButtonsPanel';
 import { ReviewItemDesk } from './ReviewItemDesk';
 import { ReviewItemMob } from './ReviewItemMob';
 
-import { HeaderItem } from '@/types/reportType';
-import { FilterConfig, FilterValues, ReviewsListProps } from '@/types/admin';
+import { useRouter } from '@/i18n/navigation';
+import { useSearchParams } from 'next/navigation';
+
 import { applyReviewsFilters } from '@/utils/filterReviews';
 import { getReviewsStatusOptions } from '@/utils/getReviewsStatusOption';
+import { activeFilterLabels, formatFilterLabel } from '@/utils/filterDisplay';
+
+import { ReviewsListProps } from '@/types/admin/reviews';
+import { FilterConfig, FilterValues } from '@/types/admin/filters';
+import { HeaderItem } from '@/types/admin/shared';
+import { FilterBar } from '@/components/ui/FilterBar';
 
 export const ReviewsList = ({
   reviews,
   itemsPerSlide = 6,
+  page,
+  pagination,
 }: ReviewsListProps): JSX.Element => {
   const t = useTranslations('adminReviews');
   const isMobile = useMediaQuery('(max-width: 767px)');
-
   const [activeTab, setActiveTab] = useState<string>('');
   const [filters, setFilters] = useState<FilterValues>({});
   const [resetKey, setResetKey] = useState(0);
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
   const HEADER_ITEMS: HeaderItem[] = [
     { label: t('id') },
@@ -74,13 +81,22 @@ export const ReviewsList = ({
 
   const filteredReviews = applyReviewsFilters(reviews, activeTab, filters);
 
+  const handleFilterChange = useCallback((newFilters: FilterValues): void => {
+    setFilters(newFilters);
+  }, []);
+
   const handleTabChange = useCallback((tab: string): void => {
     setActiveTab(tab);
   }, []);
 
-  const handleFilterChange = useCallback((newFilters: FilterValues): void => {
-    setFilters(newFilters);
-  }, []);
+  const goToPage = useCallback(
+    (nextPage: number) => {
+      const params = new URLSearchParams(searchParams.toString());
+      params.set('page', String(nextPage));
+      router.push(`?${params.toString()}`, { scroll: false });
+    },
+    [router, searchParams]
+  );
 
   const handleResetFilters = useCallback((): void => {
     setFilters({});
@@ -88,33 +104,9 @@ export const ReviewsList = ({
     setResetKey((prev) => prev + 1);
   }, []);
 
-  // ── display helpers ────────────────────────────────────────────────
+  // ── active filters ──────────────────────────────────────────────────
 
-  const formatFilterLabel = (
-    key: keyof FilterValues,
-    value: unknown
-  ): string => {
-    if (key === 'dateRange' && value && typeof value === 'object') {
-      const range = value as { from?: Date; to?: Date };
-      const from = range.from ? format(range.from, 'dd MMM') : '';
-      const to = range.to ? format(range.to, 'dd MMM') : '';
-      return from && to ? `${from} – ${to}` : from;
-    }
-    return String(value).toLowerCase();
-  };
-
-  const activeFilters = (
-    Object.entries(filters) as [keyof FilterValues, unknown][]
-  )
-    .filter(([, value]) => {
-      if (value == null) return false;
-      if (typeof value === 'string') return value.trim().length > 0;
-      if (typeof value === 'object' && 'from' in (value as object)) {
-        return Boolean((value as { from?: Date }).from);
-      }
-      return true;
-    })
-    .map(([key, value]) => formatFilterLabel(key, value));
+  const activeFilters = activeFilterLabels(filters);
 
   const handleRemoveFilter = (label: string): void => {
     const newFilters = { ...filters };
@@ -129,20 +121,25 @@ export const ReviewsList = ({
     }
   };
 
+  const showPagination = pagination !== null && pagination.totalPages > 1;
+
   return (
     <>
       <div className="flex flex-col gap-3 md:gap-6 lg:max-w-254.5">
         <ButtonsPanel activeTab={activeTab} onTabChange={handleTabChange} />
-        <FilterPanel
-          config={filterConfig}
+        <FilterBar
+          t={t}
+          filterConfig={filterConfig}
+          initialValues={filters}
+          onSearch={() => {
+            /* reviews has no text search */
+          }}
           onFilterChange={handleFilterChange}
-          key={resetKey}
-          className="md:gap-2"
-        />
-        <ActiveFiltersBar
           activeFilters={activeFilters}
-          onReset={handleResetFilters}
           onRemoveFilter={handleRemoveFilter}
+          onReset={handleResetFilters}
+          resetKey={resetKey}
+          showSearch={false}
         />
       </div>
 
@@ -175,12 +172,20 @@ export const ReviewsList = ({
           containerClassName="lg:max-w-[1018px]"
           itemClassName="p-0 w-full"
           listClassName="gap-6 w-full"
-          showPagination={true}
+          showPagination={false}
           items={filteredReviews}
           itemsPerSlide={itemsPerSlide}
           renderItem={(review) => (
             <ReviewItemDesk key={review.id} review={review} />
           )}
+        />
+      )}
+
+      {showPagination && pagination && (
+        <Pagination
+          currentPage={page - 1}
+          totalPages={pagination.totalPages}
+          onPageChange={(newPage) => goToPage(newPage + 1)}
         />
       )}
     </>

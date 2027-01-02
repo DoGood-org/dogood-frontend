@@ -118,5 +118,21 @@
   "adminSupport": {
     "title": "Support Management",
     "description": "Manage support requests and assist users of the DoGood platform."
+  },
+  "adminTasks": {
+    "title": "Tasks",
+    "description": "Review and manage tasks posted on the DoGood platform."
+  },
+  "adminUserTasks": {
+    "title": "User Tasks",
+    "description": "Review and manage tasks created by a specific user on the DoGood platform."
+  },
+  "adminUserReviews": {
+    "title": "User Reviews",
+    "description": "Review and moderate feedback and testimonials written by a specific user on the DoGood platform."
+  },
+  "adminUserReports": {
+    "title": "User Reports",
+    "description": "Review and manage reports submitted by a specific user on the DoGood platform."
   }
 }

@@ -1,4 +1,3 @@
-import { IReportDetailsMob } from '@/types/reportType';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import { RenderUser } from './RenderUser';
@@ -11,8 +10,9 @@ import { format } from 'date-fns';
 import { toast } from 'react-toastify';
 import { changeReportStatusService } from '@/services/reportService';
 import { useRouter } from '@/i18n/navigation';
+import { ReportDetailsMobProps } from '@/types/admin/reports';
 
-export const ReportDetailsMob: React.FC<IReportDetailsMob> = ({
+export const ReportDetailsMob: React.FC<ReportDetailsMobProps> = ({
   setIsOpen,
   report,
 }): React.JSX.Element => {
@@ -67,7 +67,7 @@ export const ReportDetailsMob: React.FC<IReportDetailsMob> = ({
           valueClassName="min-w-0"
         />
         <CloseIcon
-          className="w-6 h-6 cursor-pointer flex-shrink-0"
+          className="w-6 h-6 cursor-pointer shrink-0"
           onClick={() => setIsOpen(false)}
         />
       </RenderRow>

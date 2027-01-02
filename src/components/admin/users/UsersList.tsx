@@ -1,36 +1,36 @@
 'use client';
 
-import { Filter } from '@/components/icons';
-import { SearchFilter } from '@/components/supportPage/SearchFilter';
-import { ActiveFiltersBar } from '@/components/ui/ActiveFiltersBar';
-import { FilterPanel } from '@/components/ui/FilterPanel';
-import { Slider } from '@/components/ui/Slider';
-import { Pagination } from '@/components/ui/Pagination';
-import { useMediaQuery } from '@/hooks';
-import { FilterConfig, FilterValues, UsersListProps } from '@/types/admin';
-import { getUserRoleOptions } from '@/utils/getUserRoleOptions';
-import { getUserStatusOptions } from '@/utils/getUserStatusOptions';
+import { JSX, useCallback, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter, useSearchParams } from 'next/navigation';
-import React, { useCallback, useState } from 'react';
+import { endOfDay, parseISO, startOfDay } from 'date-fns';
+import type { DateRange } from 'react-day-picker';
+
+import { useMediaQuery } from '@/hooks';
+import { Slider } from '@/components/ui/Slider';
+import { Pagination } from '@/components/ui/Pagination';
 import { OrgNoFound } from '../organizations/OrgNoFound';
 import { UserItemMob } from './UserItemMob';
 import { UserItemDesk } from './UserItemDesk';
-import { format, startOfDay, endOfDay, parseISO, isValid } from 'date-fns';
-import type { DateRange } from 'react-day-picker';
+
+import { getUserRoleOptions } from '@/utils/getUserRoleOptions';
+import { getUserStatusOptions } from '@/utils/getUserStatusOptions';
+import { activeFilterLabels, formatRangeLabel } from '@/utils/filterDisplay';
+
+import { UsersListProps } from '@/types/admin/users';
+import { FilterConfig, FilterValues } from '@/types/admin/filters';
+import { FilterBar } from '@/components/ui/FilterBar';
 
 export const UsersList = ({
   users,
   page,
   pagination,
   itemsPerSlide = 6,
-}: UsersListProps): React.JSX.Element => {
+}: UsersListProps): JSX.Element => {
   const t = useTranslations('adminUsers');
   const isMobile = useMediaQuery('(max-width: 767px)');
   const router = useRouter();
   const searchParams = useSearchParams();
-
-  const [isFilterPanelOpen, setIsFilterPanelOpen] = useState<boolean>(false);
   const [resetKey, setResetKey] = useState(0);
 
   const searchQuery = searchParams.get('name') ?? '';
@@ -68,7 +68,7 @@ export const UsersList = ({
       placeholderKey: 'status',
       placeholder: t('status'),
       options: getUserStatusOptions(t),
-      triggerClassName: ' md:text-xs w-25 md:w-22 lg:w-40',
+      triggerClassName: 'md:text-xs w-25 md:w-22 lg:w-40',
     },
     {
       type: 'select',
@@ -76,7 +76,7 @@ export const UsersList = ({
       placeholderKey: 'role',
       placeholder: t('role'),
       options: getUserRoleOptions(t),
-      triggerClassName: ' md:text-xs w-25 md:w-22 lg:w-40',
+      triggerClassName: 'md:text-xs w-25 md:w-22 lg:w-40',
     },
     {
       type: 'date',
@@ -108,49 +108,27 @@ export const UsersList = ({
     setResetKey((prev) => prev + 1);
   };
 
-  // ── display helpers ────────────────────────────────────────────────
+  // ── active filters ──────────────────────────────────────────────────
 
-  const formatRangeLabel = (
-    fromISO: string | null,
-    toISO: string | null
-  ): string => {
-    const from = fromISO ? parseISO(fromISO) : null;
-    const to = toISO ? parseISO(toISO) : null;
-    const fromValid = from && isValid(from);
-    const toValid = to && isValid(to);
+  const activeFilters: string[] = activeFilterLabels({
+    ...(searchQuery ? { name: searchQuery } : {}),
+    ...(urlRole ? { role: urlRole } : {}),
+    ...(urlStatus ? { status: urlStatus } : {}),
+  });
 
-    if (fromValid && toValid) {
-      return `${format(from!, 'dd MMM')} – ${format(to!, 'dd MMM')}`;
-    }
-    if (fromValid) return `from ${format(from!, 'dd MMM')}`;
-    if (toValid) return `until ${format(to!, 'dd MMM')}`;
-    return '';
-  };
-
-  const formatFilterLabel = (
-    key: keyof FilterValues,
-    value: unknown
-  ): string => {
-    if (key === 'dateRange' && value && typeof value === 'object') {
-      const range = value as { from?: Date; to?: Date };
-      const from = range.from ? format(range.from, 'dd MMM') : '';
-      const to = range.to ? format(range.to, 'dd MMM') : '';
-      return from && to ? `${from} – ${to}` : from || to || '';
-    }
-    return String(value).toLowerCase();
-  };
-
-  const activeFilters: string[] = [];
-  if (searchQuery) activeFilters.push(searchQuery);
-  if (urlRole) activeFilters.push(formatFilterLabel('role', urlRole));
-  if (urlStatus) activeFilters.push(formatFilterLabel('status', urlStatus));
   const rangeLabel = urlFrom || urlTo ? formatRangeLabel(urlFrom, urlTo) : '';
   if (rangeLabel) activeFilters.push(rangeLabel);
 
   const handleRemoveFilter = (label: string): void => {
-    if (label === searchQuery) return updateQuery({ name: undefined });
-    if (label === urlRole) return updateQuery({ role: undefined });
-    if (label === urlStatus) return updateQuery({ status: undefined });
+    if (label === searchQuery.toLowerCase()) {
+      return updateQuery({ name: undefined });
+    }
+    if (label === urlRole.toLowerCase()) {
+      return updateQuery({ role: undefined });
+    }
+    if (label === urlStatus.toLowerCase()) {
+      return updateQuery({ status: undefined });
+    }
     if (rangeLabel && label === rangeLabel) {
       return updateQuery({
         registeredFrom: undefined,
@@ -158,6 +136,8 @@ export const UsersList = ({
       });
     }
   };
+
+  // ── initial values for FilterPanel ──────────────────────────────────
 
   const initialDateRange: DateRange | undefined =
     urlFrom || urlTo
@@ -171,50 +151,21 @@ export const UsersList = ({
 
   return (
     <>
-      <div className="flex flex-col gap-2 md:gap-6 lg:max-w-254.5">
-        <div className="flex flex-col gap-2 md:flex-row md:gap-4">
-          <div className="flex justify-between">
-            {isMobile && (
-              <button
-                className="w-12 h-12 rounded-md bg-card flex items-center justify-center mr-3"
-                onClick={() => setIsFilterPanelOpen(!isFilterPanelOpen)}
-              >
-                <Filter
-                  className={`w-5.25 h-6 ${
-                    isFilterPanelOpen ? 'text-btn' : 'textforeground'
-                  }`}
-                />
-              </button>
-            )}
-            <SearchFilter
-              handleFilterChange={handleSearch}
-              isLabelVisible={false}
-              t={t}
-              labelClassName="md:w-[304px] lg:w-[501px]"
-            />
-          </div>
-          <div className="flex w-full">
-            {(isFilterPanelOpen || !isMobile) && (
-              <FilterPanel
-                config={filterConfig}
-                onFilterChange={handleFilterChange}
-                key={resetKey}
-                initialValues={{
-                  role: urlRole,
-                  status: urlStatus,
-                  dateRange: initialDateRange,
-                }}
-                className="md:gap-2"
-              />
-            )}
-          </div>
-        </div>
-        <ActiveFiltersBar
-          activeFilters={activeFilters}
-          onReset={handleResetFilters}
-          onRemoveFilter={handleRemoveFilter}
-        />
-      </div>
+      <FilterBar
+        t={t}
+        filterConfig={filterConfig}
+        initialValues={{
+          role: urlRole,
+          status: urlStatus,
+          dateRange: initialDateRange,
+        }}
+        onSearch={handleSearch}
+        onFilterChange={handleFilterChange}
+        activeFilters={activeFilters}
+        onRemoveFilter={handleRemoveFilter}
+        onReset={handleResetFilters}
+        resetKey={resetKey}
+      />
 
       {users.length === 0 ? (
         <OrgNoFound />
